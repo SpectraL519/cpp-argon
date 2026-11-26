@@ -140,13 +140,13 @@ For each example project, a binary with the same name as the example directory n
 #### Bazel
 
 ```shell
-bazel build //examples:all_examples
+bazel build //examples
 ```
 
 To run a specific example:
 
 ```shell
-bazel run //examples/<example_name>:<example_name>
+bazel run //examples:<example-name>
 ```
 
 <br/>

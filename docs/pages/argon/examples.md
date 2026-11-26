@@ -44,11 +44,11 @@ This generates executable files in the `build/examples/` directory. To run an ex
 Alternatively, you can build all examples with [Bazel](https://bazel.build/) from the repository root:
 
 ```bash
-bazel build //examples:all_examples
+bazel build //examples
 ```
 
 To run a specific example target directly with Bazel:
 
 ```bash
-bazel run //examples/<project_name>:<project_name> -- [arguments]
+bazel run //examples:<example-name> -- [arguments]
 ```

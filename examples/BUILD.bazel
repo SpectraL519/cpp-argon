@@ -1,19 +1,27 @@
-alias(
-    name = "all_examples",
-    actual = ":examples",
-    visibility = ["//visibility:public"],
-)
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+_EXAMPLES = {
+    "argon-git": ["argon_git/main.cpp"],
+    "file-merger": ["file_merger/main.cpp"],
+    "logging-mode": ["logging_mode/main.cpp"],
+    "message-logger": ["message_logger/main.cpp"],
+    "numbers-converter": ["numbers_converter/main.cpp"],
+    "power-calculator": ["power_calculator/main.cpp"],
+    "verbosity": ["verbosity/main.cpp"],
+}
+
+[
+    cc_binary(
+        name = name,
+        srcs = srcs,
+        deps = ["//:cpp-argon"],
+        visibility = ["//visibility:public"],
+    )
+    for name, srcs in _EXAMPLES.items()
+]
 
 filegroup(
     name = "examples",
-    srcs = [
-        "//examples/argon_git:argon_git",
-        "//examples/file_merger:file_merger",
-        "//examples/logging_mode:logging_mode",
-        "//examples/message_logger:message_logger",
-        "//examples/numbers_converter:numbers_converter",
-        "//examples/power_calculator:power_calculator",
-        "//examples/verbosity:verbosity",
-    ],
+    srcs = [":" + name for name in _EXAMPLES],
     visibility = ["//visibility:public"],
 )

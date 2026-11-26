@@ -40,7 +40,7 @@ jobs:
 
       - name: Build cpp-argon-examples (Bazel)
         run: |
-          bazel build //examples:all_examples
+          bazel build //examples
 
   build-examples-windows:
     name: Build cpp-argon examples (Windows)
@@ -64,4 +64,4 @@ jobs:
 
       - name: Build cpp-argon-examples (Bazel)
         run: |
-          bazel build //examples:all_examples
+          bazel build //examples

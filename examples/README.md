@@ -52,13 +52,13 @@ This will generate an executable for each example in `build/examples/`:
 Alternatively, you can build all examples with [Bazel](https://bazel.build/) from the repository root:
 
 ```shell
-bazel build //examples:all_examples
+bazel build //examples
 ```
 
 To execute a specific example program:
 
 ```shell
-bazel run //examples/<example-name>:<example-name> -- <command-line args>
+bazel run //examples:<example-name> -- <command-line args>
 ```
 
 > [!IMPORTANT]
