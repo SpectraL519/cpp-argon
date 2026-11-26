@@ -1,1 +1,1 @@
-make_example(logging-mode logging_mode_run)
+make_example(logging-mode)

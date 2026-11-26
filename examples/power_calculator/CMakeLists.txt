@@ -1,1 +1,1 @@
-make_example(power-calculator power_calculator_run)
+make_example(power-calculator)

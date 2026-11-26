@@ -35,10 +35,10 @@ cmake -B build -DBUILD_EXAMPLES=ON
 cmake --build build/ # -j <njobs>
 ```
 
-This will generate a `run` executable in each of the `build/examples/<example-name>` directories:
+This will generate an executable for each example in `build/examples/`:
 
 ```shell
-./build/examples/<example-name>/run <command-line args>
+./build/examples/<example-name> <command-line args>
 ```
 
 > [!NOTE]

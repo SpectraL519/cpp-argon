@@ -33,10 +33,10 @@ cmake -B build -DBUILD_EXAMPLES=ON
 cmake --build build/ # -j<njobs>
 ```
 
-This generates executable files named `run` in each `build/examples/<project_name>/` directory. To run an example, execute its binary:
+This generates executable files in the `build/examples/` directory. To run an example, execute its binary:
 
 ```bash
-./build/examples/<project_name>/run [arguments]
+./build/examples/<project_name> [arguments]
 ```
 
 ### Bazel

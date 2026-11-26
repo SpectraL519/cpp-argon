@@ -1,1 +1,1 @@
-make_example(verbosity verbosity_run)
+make_example(verbosity)

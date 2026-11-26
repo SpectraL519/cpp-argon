@@ -1,4 +1,4 @@
-name: CPP-ARGON Examples
+name: Examples
 on:
   push:
     branches:
@@ -16,7 +16,7 @@ on:
 
 jobs:
   build-examples-linux:
-    name: Build cpp-argon-examples (Linux)
+    name: Build cpp-argon examples (Linux)
     runs-on: ubuntu-24.04
 
     steps:
@@ -43,7 +43,7 @@ jobs:
           bazel build //examples:all_examples
 
   build-examples-windows:
-    name: Build cpp-argon-examples (Windows)
+    name: Build cpp-argon examples (Windows)
     runs-on: windows-2022
 
     steps:

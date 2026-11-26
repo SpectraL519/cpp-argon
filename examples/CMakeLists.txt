@@ -16,22 +16,29 @@ message(STATUS "[OUT_DIR = ${OUT_DIR}]")
 message(STATUS "[CMAKE_CXX_FLAGS = ${CMAKE_CXX_FLAGS}]")
 
 # Helper macro to register an example project
-macro(make_example PROJECT_NAME TARGET_NAME)
-    add_executable(${TARGET_NAME} main.cpp)
-    set_target_properties(${TARGET_NAME} PROPERTIES
-        OUTPUT_NAME "run" # don't do that - go up a dir and create the binary with the example name
+macro(make_example EXAMPLE_NAME)
+    add_executable(${EXAMPLE_NAME} main.cpp)
+    set_target_properties(${EXAMPLE_NAME} PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${OUT_DIR}"
+        OUTPUT_NAME "${EXAMPLE_NAME}"
         CXX_STANDARD 20
         CXX_STANDARD_REQUIRED YES
         CXX_EXTENSIONS NO
     )
-    target_link_libraries(${TARGET_NAME} PRIVATE cpp-argon)
+    target_link_libraries(${EXAMPLE_NAME} PRIVATE cpp-argon)
 endmacro()
 
 # Build projects
-add_subdirectory(argon_git)
-add_subdirectory(file_merger)
-add_subdirectory(logging_mode)
-add_subdirectory(message_logger)
-add_subdirectory(numbers_converter)
-add_subdirectory(power_calculator)
-add_subdirectory(verbosity)
+set(EXAMPLES
+    argon_git
+    file_merger
+    logging_mode
+    message_logger
+    numbers_converter
+    power_calculator
+    verbosity
+)
+
+foreach(EXAMPLE ${EXAMPLES})
+    add_subdirectory(${EXAMPLE} ${CMAKE_CURRENT_BINARY_DIR}/_build/${EXAMPLE})
+endforeach()

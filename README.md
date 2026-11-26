@@ -135,8 +135,7 @@ cmake -B build -DBUILD_EXAMPLES=ON
 cmake --build build/ # -j<njobs>
 ```
 
-The resulting binaries will be located in `build/examples/<example_name>/run`.
-<!-- TODO: create build/examples/<example_name> binaries -->
+For each example project, a binary with the same name as the example directory name will be located in 'build/examples'.
 
 #### Bazel
 
