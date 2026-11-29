@@ -21,6 +21,7 @@ namespace argon {
 class argument_parser;
 
 /// @brief Argument class interface
+/// @ingroup core
 class argument_base {
 public:
     virtual ~argument_base() = default;
@@ -99,6 +100,7 @@ protected:
 };
 
 /// @brief Strongly-typed intermediate argument interface
+/// @ingroup core
 template <traits::c_argument_value_type T>
 class typed_argument_base : public argument_base {
 public:

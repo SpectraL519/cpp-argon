@@ -25,6 +25,7 @@ struct argument_test_fixture;
 namespace argon {
 
 /// @brief A discriminator type used to specify the type of an argument within the @ref argon::argument class.
+/// @ingroup core
 enum class argument_type : bool { positional, optional };
 
 /// @brief Represents a command-line argument, either positional or optional.
@@ -51,6 +52,7 @@ enum class argument_type : bool { positional, optional };
 ///
 /// @tparam ArgT The argument type, either @ref argon::argument_type::positional or @ref argon::argument_type::optional.
 /// @tparam T The value type accepted by the argument (defaults to std::string).
+/// @ingroup core
 template <argument_type ArgT, traits::c_argument_value_type T = std::string>
 class argument : public typed_argument_base<T> {
 public:

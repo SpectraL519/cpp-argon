@@ -11,12 +11,13 @@ nav:
       - Argument Groups: pages/argon/groups.md
       - Parsing & Values: pages/argon/parsing.md
       - Subparsers: pages/argon/subparsers.md
-  # - API Reference:
-  #     - Overview: cpp-argon/group__Argon.md
-  #     - Core Components: cpp-argon/group__Argon-Core.md
-  #     - Actions & Traits: cpp-argon/group__Argon-Traits.md
-  #     - Exceptions: cpp-argon/group__Argon-Exceptions.md
-  #     - Utility: cpp-argon/group__Argon-Util.md
+      - API Reference:
+          - Overview: pages/api/group__argon.md
+          - Core Components: pages/api/group__core.md
+          - Traits & Concepts: pages/api/group__traits.md
+          - Actions: pages/api/group__actions.md
+          - Utility: pages/api/group__util.md
+          - Exceptions: pages/api/group__exceptions.md
   - API Index:
       - Classes & Structs: pages/api/annotated.md
       - Class Hierarchy: pages/api/hierarchy.md

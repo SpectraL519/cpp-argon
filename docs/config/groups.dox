@@ -4,11 +4,36 @@
  */
 
 /**
- * @defgroup util Utility
- * @brief Helper functions, types, concepts, etc.
+ * @defgroup argon CPP-ARGON
+ * @brief Complete API reference for the CPP-ARGON library.
  */
 
- /**
+/**
+ * @defgroup core Core Components
+ * @ingroup argon
+ * @brief Core parser, argument, group, naming, nargs, and configuration types.
+ */
+
+/**
+ * @defgroup actions Actions
+ * @ingroup argon
+ * @brief Action category tags, predefined actions, and action helpers.
+ */
+
+/**
  * @defgroup traits Traits & Concepts
- * @brief Type trait and concept definitions.
+ * @ingroup argon
+ * @brief Type trait and C++20 concept definitions.
+ */
+
+/**
+ * @defgroup exceptions Exceptions
+ * @ingroup argon
+ * @brief Exception hierarchy thrown by the library.
+ */
+
+/**
+ * @defgroup util Utility
+ * @ingroup argon
+ * @brief General helper functions and type utilities.
  */
