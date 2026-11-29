@@ -2196,4 +2196,38 @@ TEST_CASE_FIXTURE(
     free_argv(argc, argv);
 }
 
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "Calling parse_args() multiple times without reset() should preserve and accumulate state"
+) {
+    sut.add_flag("verbose", "v");
+    sut.add_optional_argument<std::string>("tag", "t").nargs(argon::nargs::any());
+    sut.add_optional_argument<std::string>("config", "c").required();
+
+    // Pass 1: base configuration (satisfies required --config)
+    const std::vector<std::string> base_args{"--config=base.cfg", "-v", "--tag", "alpha"};
+    sut.parse_args(base_args);
+
+    CHECK(sut.invoked());
+    CHECK(sut.finalized());
+    CHECK_EQ(sut.count("verbose"), 1ull);
+    CHECK_EQ(sut.value("config"), "base.cfg");
+    CHECK_EQ(sut.values("tag"), std::vector<std::string>{"alpha"});
+
+    // Pass 2: overrides / additional flags without calling reset()
+    const std::vector<std::string> override_args{"-vv", "--tag", "beta", "gamma"};
+    sut.parse_args(override_args);
+
+    CHECK_EQ(sut.count("verbose"), 3ull);
+    CHECK_EQ(sut.value("config"), "base.cfg");
+    CHECK_EQ(sut.values("tag"), std::vector<std::string>{"alpha", "beta", "gamma"});
+
+    // Pass 3: re-specifying a single-value optional argument in a subsequent pass accumulates values
+    const std::vector<std::string> extra_config{"--config=override.cfg"};
+    sut.parse_args(extra_config);
+    CHECK_EQ(sut.count("config"), 2ull);
+    CHECK_EQ(sut.value("config"), "base.cfg");
+    CHECK_EQ(sut.values("config"), std::vector<std::string>{"base.cfg", "override.cfg"});
+}
+
 TEST_SUITE_END(); // test_argument_parser_parse_args;

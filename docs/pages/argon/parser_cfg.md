@@ -156,3 +156,24 @@ Calling `reset()` performs a deep clean of the runtime state while keeping your 
 > [!NOTE]
 >
 > The parser does **not** call `reset()` automatically when you invoke `parse_args()`. This deliberate design choice preserves the parser's state across multiple calls, enabling advanced multi-pass parsing workflows (for example, parsing a string of base configurations first, and then parsing user CLI overrides to accumulate values). If your intent is to start a completely fresh parsing run, you must call `reset()` explicitly.
+
+### Multi-Pass Parsing (Without `reset()`)
+
+Because `parse_args()` does not reset existing state, you can layer multiple argument sources sequentially—for instance, loading base flags before applying command-line arguments:
+
+```cpp
+argon::argument_parser parser("app");
+parser.add_flag("verbose", "v");
+parser.add_optional_argument<std::string>("tag", "t").nargs(argon::nargs::any());
+
+// Pass 1: base configuration
+std::vector<std::string> base_args{"-v", "--tag", "release"};
+parser.parse_args(base_args);
+
+// Pass 2: CLI overrides (accumulates counts and values)
+std::vector<std::string> cli_args{"-vv", "--tag", "v5"};
+parser.parse_args(cli_args);
+
+// parser.count("verbose") == 3
+// parser.values("tag") == {"release", "v5"}
+```
