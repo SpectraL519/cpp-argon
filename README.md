@@ -92,6 +92,26 @@ Built as a modern alternative to legacy solutions like `boost::program_options`,
 
 ## Developer Notes
 
+### Python Environment (uv)
+
+Project helper scripts, formatting tools, and the documentation toolchain are managed with [uv](https://docs.astral.sh/uv/) (requires Python `>= 3.10`, as specified in `pyproject.toml`).
+
+1. Install `uv`:
+
+```shell
+pip install uv
+```
+
+2. Sync the project's virtual environment and dependencies from `pyproject.toml`:
+
+```shell
+uv sync
+```
+
+All project Python scripts should then be executed via `uv run` (e.g. `uv run python scripts/<script>.py`).
+
+<br/>
+
 ### Building and Testing
 
 > [!NOTE]
@@ -132,27 +152,34 @@ See [examples/README.md](examples/README.md) for the list of example projects an
 
 ### Formatting
 
+#### C++
+
 > [!NOTE]
 >
 > The project uses `clang-format-18` which is natively available on the `Ubuntu-24.04 LTS` system.
 >
 > If the `llvm-18` toolchain isn't available on your system, the installation instructions can be found on the [llvm apt](https://apt.llvm.org/) page. After installing the toolchain run `sudo apt install clang-format-18`.
 
-You can format the code manually using `clang-format-18` or you can use the prepared python script:
+You can format the C++ code manually using `clang-format-18` or you can use the prepared python script:
 
 ```shell
-python scripts/format.py
+uv run python scripts/format.py
 ```
 
 To inspect all the script's options and usage, run:
 
 ```shell
-python scripts/format.py --help
+uv run python scripts/format.py --help
 ```
 
-> [!NOTE]
->
-> The script requires `python >= 3.9`.
+#### Python
+
+Python scripts are formatted using [Ruff](https://docs.astral.sh/ruff/). You can format or check Python files with:
+
+```shell
+uv run ruff format
+uv run ruff format --check # check only
+```
 
 <br/>
 
@@ -180,19 +207,7 @@ The documentation for this project is built using a modern toolchain combining:
 sudo apt update && sudo apt install doxygen -y
 ```
 
-2. **uv**: Install the `uv` Python package manager:
-
-```shell
-pip install uv
-```
-
-#### Setup
-
-Before building the documentation for the first time, install and sync the required Python dependencies defined in `pyproject.toml`:
-
-```shell
-uv sync
-```
+2. **uv**: Ensure the Python environment is set up as described in [Python Environment (uv)](#python-environment-uv).
 
 #### Building and Serving Locally
 

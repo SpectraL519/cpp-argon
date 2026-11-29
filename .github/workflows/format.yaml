@@ -28,7 +28,7 @@ jobs:
       - name: Set up python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Install Python dependencies (uv)
         run: |
@@ -38,7 +38,7 @@ jobs:
       - name: Test C++ formatting
         shell: bash
         run: |
-          python3 scripts/format.py --check -exe clang-format-18
+          uv run python scripts/format.py --check -exe clang-format-18
 
       - name: Test Python formatting
         shell: bash
