@@ -256,7 +256,7 @@ parser.add_optional_argument<int>("number", "n");
 parser.add_optional_argument("string", "s");
 ```
 
-You can use the assignment character with primary flags, secondary flags, and even at the end of [compound flags](#6-parsing-compound-arguments):
+You can use the assignment character with primary flags, secondary flags, and even at the end of [compound flags](#parsing-compound-arguments):
 
 ```txt
 > ./program --number=42 -s=hello

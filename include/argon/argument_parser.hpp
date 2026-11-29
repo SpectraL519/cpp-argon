@@ -157,6 +157,7 @@ void add_default_argument(const default_argument, argument_parser&) noexcept;
 ///
 ///     return 0;
 /// }
+/// @endcode
 /// @ingroup argon-core
 class argument_parser {
 public:
