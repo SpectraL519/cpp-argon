@@ -19,7 +19,7 @@
 <div align="center" markdown="1">
 
 [![Code Formatting](https://github.com/SpectraL519/cpp-argon/actions/workflows/format.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/format)
-[![CPP-ARGON Examples](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples)
+[![Examples](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples)
 [![Documentation](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation)
 [![Changelog](https://img.shields.io/badge/changelog-blue.svg?logo=github)](https://github.com/SpectraL519/cpp-argon/releases)
 

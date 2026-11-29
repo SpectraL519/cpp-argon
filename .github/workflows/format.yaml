@@ -5,7 +5,9 @@ on:
       - "*"
     paths:
       - .github/workflows/format.yaml
-      - scripts/format.py
+      - pyproject.toml
+      - scripts/**
+      - docs/scripts/**
       - include/**
       - tests/include/**
       - tests/source/**
@@ -28,7 +30,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Test formatting
+      - name: Install Python dependencies (uv)
+        run: |
+          pip install uv
+          uv sync
+
+      - name: Test C++ formatting
         shell: bash
         run: |
           python3 scripts/format.py --check -exe clang-format-18
+
+      - name: Test Python formatting
+        shell: bash
+        run: |
+          uv run ruff format --check

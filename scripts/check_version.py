@@ -1,5 +1,3 @@
-# TODO: align
-
 import argparse
 import re
 import sys
