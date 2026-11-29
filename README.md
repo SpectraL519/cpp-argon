@@ -4,7 +4,7 @@
   </a>
 </p>
 
-<br />
+<br/>
 
 <div align="center">
 
@@ -17,29 +17,41 @@
 <div align="center">
 
 [![Code Formatting](https://github.com/SpectraL519/cpp-argon/actions/workflows/format.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/format)
-[![CPP-ARGON Demo](https://github.com/SpectraL519/cpp-argon/actions/workflows/demo.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/demo)
+[![Examples](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples)
 [![Documentation](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation)
 [![Changelog](https://img.shields.io/badge/changelog-blue.svg?logo=github)](https://github.com/SpectraL519/cpp-argon/releases)
 
 </div>
 
-<br />
+<br/>
+
+## Documentation
+
+The complete, versioned documentation, including tutorials, and the full API reference, is hosted online:
+
+**[Explore the CPP-ARGON Documentation](https://spectral519.github.io/cpp-argon/latest/)**
+
+<br/>
+<br/>
 
 ## Overview
 
-`CPP-ARGON` is a lightweight and feature-rich command-line argument parsing library for the C++20 and newer standards, designed as an alternative to `boost::program_options`. It offers a modern and intuitive interface allowing for straightforward argument configuration and parsing.
+`CPP-ARGON` is a lightweight, concept-driven command-line argument parsing library for C++20 and newer standards.
+
+Built as a modern alternative to legacy solutions like `boost::program_options`, CPP-ARGON leverages C++20 features to deliver a highly intuitive, fluent API. It abstracts away the boilerplate of building command-line interfaces, offering robust parsing, type-safe value extraction, and automatic help-message generation without the overhead of heavy external dependencies.
 
 > [!CAUTION]
-> Versions of the `CPP-ARGON` library up to prior to `v4.0.0` were developed under the name `CPP-AP`.
+>
+> Versions of the `CPP-ARGON` library prior to `v4.0.0` were developed under the name `CPP-AP`.
 >
 > **Legacy Support:** The deprecated URLs (`https://github.com/SpectraL519/cpp-ap` and `.../cpp-ap-demo`) automatically redirect to the new locations, and build targets defined in previous versions remain fully functional.
 >
 > **Action Required:**
+>
 > - **Repositories:** We highly recommend updating your remote references and submodules to the new canonical URLs:
+>
 >   - Library: https://github.com/SpectraL519/cpp-argon
 >   - Demo: https://github.com/SpectraL519/cpp-argon-demo
-> - **Documentation:** The old documentation URL (`.../cpp-ap/<version>/`) is **no longer active**. Please use the new address:
->   - https://spectral519.github.io/cpp-argon/latest/
 
 > [!NOTE]
 >
@@ -49,76 +61,180 @@
 >
 > Field of study: *Algorithmic Computer Science*
 >
-> The project has received the 1st place at the 2024 CreatiWITy competition organized by the faculty. The article in Polish can be found on the [faculty website](https://wit.pwr.edu.pl/aktualnosci/oto-laureaci-konkursu-creatiwity-273.html). Please note that this is not a technical article :)
+> The project received the 1st place at the 2024 CreatiWITy competition organized by the faculty. The article in Polish can be found on the [faculty website](https://wit.pwr.edu.pl/aktualnosci/oto-laureaci-konkursu-creatiwity-273.html). Please note that this is not a technical article :)
 
-<br />
+<br/>
+<br/>
 
-## Related Pages
+## Core Features
 
-- [Tutorial](/docs/tutorial.md#tutorial)
-  - [Setting Up CPP-ARGON](/docs/tutorial.md#setting-up-cpp-argon)
-    - [CMake Integration](/docs/tutorial.md#cmake-integration)
-    - [Bazel Build System](/docs/tutorial.md#bazel-build-system)
-    - [Downloading the Library](/docs/tutorial.md#downloading-the-library)
-  - [The Parser Class](/docs/tutorial.md#the-parser-class)
-    - [Program Name](/docs/tutorial.md#program-name)
-    - [Version and Description](/docs/tutorial.md#version-and-description)
-    - [Help Message Formatting](/docs/tutorial.md#help-message-formatting)
-    - [Flag Character](/docs/tutorial.md#flag-character)
-    - [Verbosity](/docs/tutorial.md#verbosity)
-    - [Unknown Arguments Policy](/docs/tutorial.md#unknown-arguments-policy)
-  - [Adding Arguments](/docs/tutorial.md#adding-arguments)
-    - [Syntax](/docs/tutorial.md#syntax)
-    - [Names](/docs/tutorial.md#names)
-    - [Value Types](/docs/tutorial.md#value-types)
-    - [Boolean Flags](/docs/tutorial.md#boolean-flags)
-  - [Argument Parameters](/docs/tutorial.md#argument-parameters)
-    - [Common Parameters](/docs/tutorial.md#common-parameters)
-    - [Parameters Specific for Optional Arguments](/docs/tutorial.md#parameters-specific-for-optional-arguments)
-  - [Predefined Parameter Values](/docs/tutorial.md#predefined-parameter-values)
-    - [Actions](/docs/tutorial.md#actions)
-  - [Default Arguments](/docs/tutorial.md#default-arguments)
-  - [Argument Groups](/docs/tutorial.md#argument-groups)
-    - [Creating New Groups](/docs/tutorial.md#creating-new-groups)
-    - [Adding Arguments to Groups](/docs/tutorial.md#adding-arguments-to-groups)
-    - [Group Attributes](/docs/tutorial.md#group-attributes)
-    - [Inspecting Group Attributes](/docs/tutorial.md#inspecting-group-attributes)
-    - [Complete Example](/docs/tutorial.md#complete-example)
-    - [Suppressing Argument Group Checks](/docs/tutorial.md#suppressing-argument-group-checks)
-  - [Parsing Arguments](/docs/tutorial.md#parsing-arguments)
-    - [Basic Argument Parsing Rules](/docs/tutorial.md#basic-argument-parsing-rules)
-    - [Compound Arguments](/docs/tutorial.md#compound-arguments)
-    - [Parsing Known Arguments](/docs/tutorial.md#parsing-known-arguments)
-  - [Retrieving Argument Values](/docs/tutorial.md#retrieving-argument-values)
-    - [Using the Parser](/docs/tutorial.md#using-the-parser)
-    - [Using Argument References](/docs/tutorial.md#using-argument-references)
-    - [Using Argument Groups](/docs/tutorial.md#using-argument-groups)
-  - [Subparsers](/docs/tutorial.md#subparsers)
-    - [Creating Subparsers](/docs/tutorial.md#creating-subparsers)
-    - [Using Multiple Subparsers](/docs/tutorial.md#using-multiple-subparsers)
-    - [Parsing Arguments with Subparsers](/docs/tutorial.md#parsing-arguments-with-subparsers)
-    - [Tracking Parser State](/docs/tutorial.md#tracking-parser-state)
-    - [Suppressing Argument Group Checks](/docs/tutorial.md#suppressing-argument-group-checks)
-  - [Resetting Parser State](/docs/tutorial.md#resetting-parser-state)
-  - [Examples](/docs/tutorial.md#examples)
-  - [Common Utility](/docs/tutorial.md#common-utility)
-- [Dev notes](/docs/dev_notes.md#dev-notes)
-  - [Building and testing](/docs/dev_notes.md#building-and-testing)
-  - [Formatting](/docs/dev_notes.md#formatting)
-  - [Documentation](/docs/dev_notes.md#documentation)
+- **Fluent & Expressive API:** Chainable configuration methods make defining the parser's attributes, declaring arguments, and setting constraints incredibly simple and intuitive.
+- **Highly Generic Argument Types:** Extensively utilizes C++20 concepts to support virtually any custom argument value type, provided it satisfies basic semiregular constraints and is constructible from a `std::string` or overloads the standard extraction operator (`operator>>`).
+- **Advanced Argument Grouping:** Organize arguments into logical sections (groups) with strict validation rules, such as `mutually_exclusive()` or `required()`. Apply naming modifiers (prefixes/suffixes) to easily sandbox related flags.
+- **Hierarchical Subparsers:** Build complex, nested command-line tools. Each subparser maintains its own independent state, argument groups, and descriptions.
+- **Powerful Validation & Actions:** Automatically enforce parameter counts (`nargs`), restrict inputs to specific `choices`, or bind custom C++ callables to observe or modify values on the fly.
+- **Flexible Parsing Semantics:** Natively supports POSIX-style short flags, long flags, compound arguments (e.g., `-vvn=5`), inline assignments (e.g., `--number=42`), negative flags (e.g. `--disable-option`), and greedy parsing for variadic inputs.
+- **Customizable Unknown Argument Policies:** Choose exactly how the parser reacts to unrecognized flags—fail strictly, warn the user, ignore them entirely, or capture them as values.
 
-<br />
+<br/>
+<br/>
 
-## Compiler Compatibilty
+## Compiler Compatibility
 
 | Compiler | Min Version |
-| :-: | :-: |
-| GNU G++ | 13 |
-| Clang | 17 |
-| MSVC | 19.44 (Visual Studio 2022) |
+| :---: | :---: |
+| **GNU G++** | 13 |
+| **Clang** | 17 |
+| **MSVC** | 19.44 (Visual Studio 2022) |
 
-<br />
+<br/>
+<br/>
+
+## Developer Notes
+
+### Python Environment (uv)
+
+Project helper scripts, formatting tools, and the documentation toolchain are managed with [uv](https://docs.astral.sh/uv/) (requires Python `>= 3.10`, as specified in `pyproject.toml`).
+
+1. Install `uv`:
+
+```shell
+pip install uv
+```
+
+2. Sync the project's virtual environment and dependencies from `pyproject.toml`:
+
+```shell
+uv sync
+```
+
+All project Python scripts should then be executed via `uv run` (e.g. `uv run python scripts/<script>.py`).
+
+<br/>
+
+### Building and Testing
+
+> [!NOTE]
+>
+> The project uses the [doctest](https://github.com/doctest/doctest) framework for unit testing, however it is already installed in the `tests/external/` directory, so there is no need to install it separately.
+
+#### Build the Testing Executable
+
+```shell
+cmake -B build -DBUILD_TESTS=ON
+cmake --build build/ # -j<njobs>
+```
+
+This will build a `run_uts` executables in the `build/tests/` directory.
+
+#### Running the Tests
+
+To run the project's unit tests, simply execute the testing binary:
+
+```shell
+./build/tests/run_uts
+```
+
+> [!TIP]
+>
+> Each test file defines its unique test suite with the same name as the test file. To run tests within a specific test suite, execute:
+> ```shell
+> ./build/tests/run_uts -ts=<test-suite-name>
+> ```
+
+<br/>
+
+### Examples
+
+See [examples/README.md](examples/README.md) for the list of example projects and instructions on building and running them with CMake or Bazel.
+
+<br/>
+
+### Formatting
+
+#### C++
+
+> [!NOTE]
+>
+> The project uses `clang-format-18` which is natively available on the `Ubuntu-24.04 LTS` system.
+>
+> If the `llvm-18` toolchain isn't available on your system, the installation instructions can be found on the [llvm apt](https://apt.llvm.org/) page. After installing the toolchain run `sudo apt install clang-format-18`.
+
+You can format the C++ code manually using `clang-format-18` or you can use the prepared python script:
+
+```shell
+uv run python scripts/format.py
+```
+
+To inspect all the script's options and usage, run:
+
+```shell
+uv run python scripts/format.py --help
+```
+
+#### Python
+
+Python scripts are formatted using [Ruff](https://docs.astral.sh/ruff/). You can format or check Python files with:
+
+```shell
+uv run ruff format
+uv run ruff format --check # check only
+```
+
+<br/>
+
+### Documentation
+
+> [!NOTE]
+>
+> You can view the online documentation for the latest version [here](https://spectral519.github.io/cpp-argon/latest/).
+> To view the documentation for previous versions, use the following URL pattern:
+> ```txt
+> [https://spectral519.github.io/cpp-argon/](https://spectral519.github.io/cpp-argon/)<version>
+> ```
+
+The documentation for this project is built using a modern toolchain combining:
+
+- **Doxygen** (to parse C++ sources into XML), 
+- **MkDocs** (with the Material theme and `mkdoxy` plugin to generate the site), 
+- **mike** (to handle versioning).
+
+#### Prerequisites
+
+1. **Doxygen**: Ensure Doxygen is installed on your system. For example, on Ubuntu:
+
+```shell
+sudo apt update && sudo apt install doxygen -y
+```
+
+2. **uv**: Ensure the Python environment is set up as described in [Python Environment (uv)](#python-environment-uv).
+
+#### Building and Serving Locally
+
+The project includes a `Makefile` to completely automate the documentation generation and deployment process.
+
+To build the documentation, deploy it to your local Git history under the `dev` alias, and serve it with live-reloading, run:
+
+```shell
+make clean
+make docs # uses TAGS="dev" by default
+make serve-docs
+```
+
+This will start a local server. You can view the documentation by navigating your browser to `http://localhost:8000/dev/`.
+
+#### Makefile Targets
+
+Here are the available Make targets for managing the documentation:
+
+- `make build-docs`: Builds the documentation directly into the `site/` directory without deploying it (useful for quick CI validations).
+- `make docs TAGS="<tags>"`: Builds and deploys the documentation to the local `gh-pages` branch using `mike`.
+- `make serve-docs`: Starts the local `mike` web server.
+- `make clean` (or `make clean-docs`): Removes all generated build directories (`docs/cpp-argon/`, `site/`, and `documentation/`).
+
+<br/>
+<br/>
 
 ## License
 
-The `CPP-ARGON` project uses the [MIT License](https://mit-license.org/) which can be found in the [LICENSE](/LICENSE.md#mit-license) file
+The `CPP-ARGON` project uses the [MIT License](https://mit-license.org/) which can be found in the [LICENSE](LICENSE.md) file.

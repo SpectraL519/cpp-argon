@@ -12,22 +12,24 @@
 
 namespace argon {
 
-/**
- * @brief A type representing the absence of a value.
- * This type is used for arguments that should not store any values
- * or as a fallback type for conditionally defined types.
- */
+/// @brief A type representing the absence of a value.
+/// This type is used for arguments that should not store any values
+/// or as a fallback type for conditionally defined types.
+/// @ingroup argon-core
 struct none_type {};
 
 /// @brief Tag type used to enable dynamic program name deduction.
+/// @ingroup argon-core
 struct dynamic_name_t {
     explicit dynamic_name_t() = default;
 };
 
 /// @brief Tag value that enables dynamic deduction of the program name.
+/// @ingroup argon-core
 inline constexpr dynamic_name_t dynamic_name{};
 
 /// @brief Configuration options for formatting the parser's help output.
+/// @ingroup argon-core
 struct format_config {
     std::uint8_t indent_width = 2u; ///< The number of spaces to prepend to sections.
     std::size_t max_line_width =

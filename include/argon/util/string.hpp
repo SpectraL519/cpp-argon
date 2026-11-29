@@ -18,9 +18,9 @@
 namespace argon::util {
 
 /// @brief Converts a value to `std::string`.
-/// @tparam T The value type (must satisfy the @ref argon::traits::c_writable concept).
+/// @tparam T The value type (must satisfy the [c_writable](../argon_concepts/#argon-traits-c-writable) concept).
 /// @param value The value to convert.
-/// @ingroup util
+/// @ingroup argon-util
 template <traits::c_writable T>
 [[nodiscard]] std::string as_string(T&& value) noexcept {
     std::ostringstream oss;
@@ -34,12 +34,12 @@ template <traits::c_writable T>
 }
 
 /// @brief Joins elements of a range into a single string with a delimiter.
-/// @tparam R The type of the value range. The value type of R must satisfy the @ref c_writable concept.
+/// @tparam R The type of the value range. The value type of R must satisfy the [c_writable](../argon_concepts/#argon-traits-c-writable) concept.
 /// @param range The input range to join.
 /// @param delimiter The separator string to insert between elements.
 /// @return A single string with all elements joined by the delimiter.
 /// @note This function applies the `std::boolalpha` to the string stream used within it.
-/// @ingroup util
+/// @ingroup argon-util
 template <std::ranges::range R>
 requires(traits::c_writable<std::ranges::range_value_t<R>>)
 [[nodiscard]] std::string join(R&& range, const std::string_view delimiter = ", ") {
@@ -67,7 +67,7 @@ requires(traits::c_writable<std::ranges::range_value_t<R>>)
 /// @param text The input text to be wrapped.
 /// @param max_width The maximum number of characters allowed per line (0 disables wrapping).
 /// @return A vector of strings, where each element represents a single line of the wrapped text.
-/// @ingroup util
+/// @ingroup argon-util
 [[nodiscard]] inline std::vector<std::string> wrap_text(
     const std::string_view text, const std::size_t max_width
 ) {

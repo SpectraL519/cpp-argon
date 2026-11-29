@@ -15,6 +15,7 @@
 namespace argon::traits {
 
 /// @brief Validates that `AC` is a valid action category tag (`action::value` or `action::on_flag`).
+/// @ingroup argon-traits
 template <typename AC>
 concept c_action_category = c_one_of<AC, action::value, action::on_flag>;
 
@@ -22,6 +23,7 @@ concept c_action_category = c_one_of<AC, action::value, action::on_flag>;
 
 /// @brief Validates that `F` is a valid *observe* callable for value type `T` (`void(const T&)`).
 /// @note Safely rejects callables taking non-const `T&`.
+/// @ingroup argon-traits
 template <typename F, typename T>
 concept c_observe_callable =
     c_argument_value_type<T> and std::invocable<std::remove_cvref_t<F>&, const T&>
@@ -29,6 +31,7 @@ concept c_observe_callable =
 
 /// @brief Validates that `F` is a valid *modify* callable for value type `T` (`void(T&)`).
 /// @note Rejects callables taking `const T&` or `T` by value to prevent accidental no-op modifications.
+/// @ingroup argon-traits
 template <typename F, typename T>
 concept c_modify_callable =
     c_argument_value_type<T> and std::invocable<std::remove_cvref_t<F>&, T&>
@@ -36,18 +39,21 @@ concept c_modify_callable =
     and std::same_as<std::invoke_result_t<std::remove_cvref_t<F>&, T&>, void>;
 
 /// @brief Validates that `F` is a valid value action callable (either observer or modifier) for value type `T`.
+/// @ingroup argon-traits
 template <typename F, typename T>
 concept c_value_action = c_observe_callable<F, T> or c_modify_callable<F, T>;
 
 // --- State Action Concepts ---
 
 /// @brief Concept validating if a type is a predefined state action tag.
+/// @ingroup argon-traits
 template <typename T>
 concept c_state_action_specifier =
     c_one_of<std::remove_cvref_t<T>, action::discard_parsed_t, action::discard_all_t>
     or c_instantiation_of<std::remove_cvref_t<T>, action::store_t>;
 
 /// @brief Concept validating if a type is a valid state action (a specifier tag or a `void()` invocable callable).
+/// @ingroup argon-traits
 template <typename F>
 concept c_state_action =
     c_state_action_specifier<F>

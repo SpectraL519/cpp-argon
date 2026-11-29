@@ -36,6 +36,7 @@ namespace argon {
 ///      .help("Print output to the console");
 /// @endcode
 /// Here `out_opts` is a mutually exclusive group, so using both arguments at the same time would cause an error.
+/// @ingroup argon-core
 class argument_group {
 public:
     argument_group() = delete;

@@ -20,14 +20,17 @@ std::ostream& operator<<(std::ostream& os, const argument_parser&) noexcept;
 namespace action {
 
 /// @brief A predefined state action tag that discards the parsed values.
+/// @ingroup argon-actions
 inline constexpr action::discard_parsed_t discard_parsed{};
 
 /// @brief A predefined state action tag that discards all parsed, default, and implicit values.
+/// @ingroup argon-actions
 inline constexpr action::discard_all_t discard_all{};
 
 /// @brief A factory function returning a state action tag that injects specific values.
 /// @param val The primary value to store.
 /// @param vals Additional variadic values to store.
+/// @ingroup argon-actions
 template <typename V, typename... Vs>
 requires traits::c_argument_value_type<std::remove_cvref_t<V>>
 inline action::store_t<std::remove_cvref_t<V>> store(V&& val, Vs&&... vals) noexcept {
@@ -43,6 +46,7 @@ inline action::store_t<std::remove_cvref_t<V>> store(V&& val, Vs&&... vals) noex
 
 /// @brief A factory function returning a state action tag that injects a range of values.
 /// @param range A range of values to store.
+/// @ingroup argon-actions
 template <std::ranges::range R>
 requires(not traits::c_argument_value_type<std::remove_cvref_t<R>>)
     and traits::c_argument_value_type<std::remove_cvref_t<std::ranges::range_value_t<R>>>
@@ -64,6 +68,7 @@ inline action::store_t<std::remove_cvref_t<std::ranges::range_value_t<R>>> store
 /// @param parser Argument parser instance the help message of which will be printed.
 /// @param exit_code The exit code with which `std::exit` will be called (if not `std::nullopt`).
 /// @param os The output stream to which the help message will be printed.
+/// @ingroup argon-actions
 inline util::state_callable_type print_help(
     const argument_parser& parser,
     const std::optional<int> exit_code = std::nullopt,
@@ -77,6 +82,7 @@ inline util::state_callable_type print_help(
 }
 
 /// @brief Returns a value action callable which checks whether a file with the given path exists.
+/// @ingroup argon-actions
 inline auto check_file_exists() noexcept {
     return [](const std::string& file_path) {
         if (not std::filesystem::exists(file_path))
@@ -91,6 +97,7 @@ inline auto check_file_exists() noexcept {
 /// @brief Returns a value action callable which checks if a parsed value is greater than the given bound.
 /// @tparam T The *arithmetic* value type.
 /// @param lower_bound The exclusive lower bound to validate against.
+/// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
 auto gt(const T lower_bound) noexcept {
     return [lower_bound](const T& value) {
@@ -104,6 +111,7 @@ auto gt(const T lower_bound) noexcept {
 /// @brief Returns a value action callable which checks if a parsed value is greater than or equal to the given bound.
 /// @tparam T The *arithmetic* value type.
 /// @param lower_bound The inclusive lower bound to validate against.
+/// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
 auto geq(const T lower_bound) noexcept {
     return [lower_bound](const T& value) {
@@ -117,6 +125,7 @@ auto geq(const T lower_bound) noexcept {
 /// @brief Returns a value action callable which checks if a parsed value is less than the given bound.
 /// @tparam T The *arithmetic* value type.
 /// @param upper_bound The exclusive upper bound to validate against.
+/// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
 auto lt(const T upper_bound) noexcept {
     return [upper_bound](const T& value) {
@@ -130,6 +139,7 @@ auto lt(const T upper_bound) noexcept {
 /// @brief Returns a value action callable which checks if a parsed value is less than or equal to the given bound.
 /// @tparam T The *arithmetic* value type.
 /// @param upper_bound The inclusive upper bound to validate against.
+/// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
 auto leq(const T upper_bound) noexcept {
     return [upper_bound](const T& value) {
@@ -149,6 +159,7 @@ auto leq(const T upper_bound) noexcept {
 /// @tparam RightInclusive Whether the upper bound is inclusive (`]`) or exclusive (`)`) - default: true.
 /// @param lower_bound The lower bound of the interval.
 /// @param upper_bound The upper bound of the interval.
+/// @ingroup argon-actions
 template <traits::c_arithmetic T, bool LeftInclusive = true, bool RightInclusive = true>
 auto within(const T lower_bound, const T upper_bound) noexcept {
     return [lower_bound, upper_bound](const T& value) {

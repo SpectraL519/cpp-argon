@@ -13,10 +13,15 @@ bazel-*
 *.bazel.lock
 
 # documentation files
-/documentation
+documentation/
+site/
+mike-*.yml
+docs/pages/api/
 
 # python temporary files
 **/__pycache__/
+.ruff_cache/
+.venv/
 
 # other
 *tmp*/

@@ -1,0 +1,27 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+_EXAMPLES = {
+    "argon-git": ["argon_git/main.cpp"],
+    "file-merger": ["file_merger/main.cpp"],
+    "logging-mode": ["logging_mode/main.cpp"],
+    "message-logger": ["message_logger/main.cpp"],
+    "numbers-converter": ["numbers_converter/main.cpp"],
+    "power-calculator": ["power_calculator/main.cpp"],
+    "verbosity": ["verbosity/main.cpp"],
+}
+
+[
+    cc_binary(
+        name = name,
+        srcs = srcs,
+        deps = ["//:cpp-argon"],
+        visibility = ["//visibility:public"],
+    )
+    for name, srcs in _EXAMPLES.items()
+]
+
+filegroup(
+    name = "examples",
+    srcs = [":" + name for name in _EXAMPLES],
+    visibility = ["//visibility:public"],
+)

@@ -5,11 +5,13 @@ on:
       - "*"
     paths:
       - .github/workflows/license.yaml
-      - scripts/check_licence.py
+      - pyproject.toml
+      - scripts/check_license.py
       - include/**
   pull_request:
     branches:
       - master
+      - cpp-argon-v*
 
 jobs:
   build:
@@ -23,9 +25,14 @@ jobs:
       - name: Set up python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
-      - name: Test licence
+      - name: Install Python dependencies (uv)
+        run: |
+          pip install uv
+          uv sync
+
+      - name: Test license
         shell: bash
         run: |
-          python3 scripts/check_license.py
+          uv run python scripts/check_license.py
