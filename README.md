@@ -124,30 +124,9 @@ To run the project's unit tests, simply execute the testing binary:
 
 <br/>
 
-### Building Examples
+### Examples
 
-The repository includes example projects under the `examples/` directory demonstrating various features of `CPP-ARGON`.
-
-#### CMake
-
-```shell
-cmake -B build -DBUILD_EXAMPLES=ON
-cmake --build build/ # -j<njobs>
-```
-
-For each example project, a binary with the same name as the example directory name will be located in 'build/examples'.
-
-#### Bazel
-
-```shell
-bazel build //examples
-```
-
-To run a specific example:
-
-```shell
-bazel run //examples:<example-name>
-```
+See [examples/README.md](examples/README.md) for the list of example projects and instructions on building and running them with CMake or Bazel.
 
 <br/>
 

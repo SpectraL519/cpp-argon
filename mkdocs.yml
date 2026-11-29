@@ -11,7 +11,6 @@ nav:
       - Argument Groups: pages/argon/groups.md
       - Parsing & Values: pages/argon/parsing.md
       - Subparsers: pages/argon/subparsers.md
-      - Examples: pages/argon/examples.md
   # - API Reference:
   #     - Overview: cpp-argon/group__Argon.md
   #     - Core Components: cpp-argon/group__Argon-Core.md
