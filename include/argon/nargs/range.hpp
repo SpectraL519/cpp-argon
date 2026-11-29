@@ -16,15 +16,15 @@ namespace argon::nargs {
 using count_type = std::size_t;
 
 /// @brief The minimum bound for the `nargs::range` class.
-/// @ingroup core
+/// @ingroup argon-core
 constexpr count_type min_bound = std::numeric_limits<count_type>::min();
 
 /// @brief The maximum bound for the `nargs::range` class.
-/// @ingroup core
+/// @ingroup argon-core
 constexpr count_type max_bound = std::numeric_limits<count_type>::max();
 
 /// @brief Argument's number of values managing class.
-/// @ingroup core
+/// @ingroup argon-core
 class range {
 public:
     /// @brief Default constructor: creates an unbound range.
@@ -122,7 +122,7 @@ private:
 /// @brief `range` class builder function. Creates a range [n, inf).
 /// @param n The lower bound.
 /// @return Built `range` class instance.
-/// @ingroup core
+/// @ingroup argon-core
 [[nodiscard]] constexpr range at_least(const count_type n) {
     return range(n, max_bound);
 }
@@ -130,7 +130,7 @@ private:
 /// @brief `range` class builder function. Creates a range [n + 1, inf).
 /// @param n The lower bound.
 /// @return Built `range` class instance.
-/// @ingroup core
+/// @ingroup argon-core
 [[nodiscard]] constexpr range more_than(const count_type n) {
     return range(n + 1ull, max_bound);
 }
@@ -138,7 +138,7 @@ private:
 /// @brief `range` class builder function. Creates a range [0, n - 1].
 /// @param n The upper bound
 /// @return Built `range` class instance.
-/// @ingroup core
+/// @ingroup argon-core
 [[nodiscard]] constexpr range less_than(const count_type n) {
     return range(min_bound, n - 1ull);
 }
@@ -146,14 +146,14 @@ private:
 /// @brief `range` class builder function. Creates a range [0, n].
 /// @param n The upper bound
 /// @return Built `range` class instance.
-/// @ingroup core
+/// @ingroup argon-core
 [[nodiscard]] constexpr range up_to(const count_type n) {
     return range(min_bound, n);
 }
 
 /// @brief `range` class builder function. Creates a range [0, inf].
 /// @return Built `range` class instance.
-/// @ingroup core
+/// @ingroup argon-core
 [[nodiscard]] constexpr range any() {
     return range(min_bound, max_bound);
 }

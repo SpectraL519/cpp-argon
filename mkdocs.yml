@@ -13,11 +13,11 @@ nav:
       - Subparsers: pages/argon/subparsers.md
       - API Reference:
           - Overview: pages/api/group__argon.md
-          - Core Components: pages/api/group__core.md
-          - Traits & Concepts: pages/api/group__traits.md
-          - Actions: pages/api/group__actions.md
-          - Utility: pages/api/group__util.md
-          - Exceptions: pages/api/group__exceptions.md
+          - Core Components: pages/api/group__argon-core.md
+          - Traits & Concepts: pages/api/group__argon-traits.md
+          - Actions: pages/api/group__argon-actions.md
+          - Utility: pages/api/group__argon-util.md
+          - Exceptions: pages/api/group__argon-exceptions.md
   - API Index:
       - Classes & Structs: pages/api/annotated.md
       - Class Hierarchy: pages/api/hierarchy.md

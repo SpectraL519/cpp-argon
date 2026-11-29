@@ -15,14 +15,14 @@
 namespace argon {
 
 /// @brief Base type for the argument parser functionality errors/exceptions.
-/// @ingroup exceptions
+/// @ingroup argon-exceptions
 struct argument_parser_exception : public std::runtime_error {
     /// @param message A descriptive message providing information about the exception.
     explicit argument_parser_exception(const std::string& message) : std::runtime_error(message) {}
 };
 
 /// @brief Exception type used for invalid configuration of an argument parser or its arguments.
-/// @ingroup exceptions
+/// @ingroup argon-exceptions
 struct invalid_configuration : public argument_parser_exception {
     explicit invalid_configuration(const std::string& message)
     : argument_parser_exception(message) {}
@@ -41,7 +41,7 @@ struct invalid_configuration : public argument_parser_exception {
 };
 
 /// @brief Exception type used for errors encountered during the argument parsing operation.
-/// @ingroup exceptions
+/// @ingroup argon-exceptions
 struct parsing_failure : public argument_parser_exception {
     explicit parsing_failure(const std::string& message) : argument_parser_exception(message) {}
 
@@ -69,7 +69,7 @@ struct parsing_failure : public argument_parser_exception {
 };
 
 /// @brief Exception type used for type-related errors.
-/// @ingroup exceptions
+/// @ingroup argon-exceptions
 struct type_error : public argument_parser_exception {
     explicit type_error(const std::string& message) : argument_parser_exception(message) {}
 
@@ -94,7 +94,7 @@ struct type_error : public argument_parser_exception {
 };
 
 /// @brief Exception type used for element lookup errors.
-/// @ingroup exceptions
+/// @ingroup argon-exceptions
 struct lookup_failure : public argument_parser_exception {
     explicit lookup_failure(const std::string& message) : argument_parser_exception(message) {}
 

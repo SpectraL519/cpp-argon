@@ -20,7 +20,7 @@ namespace argon::util {
 /// @return A string view representing the demangled name of type `T`.
 /// @note - The function uses compiler-specific macros to extract the type name.
 /// @note - Supported compilers: GCC, Clang, MSVC.
-/// @ingroup util
+/// @ingroup argon-util
 template <typename T>
 constexpr std::string_view demangled_type_name() {
 #if defined(__clang__) || defined(__GNUC__)

@@ -16,7 +16,7 @@
 namespace argon {
 
 /// @brief Class holding the argument's name.
-/// @ingroup core
+/// @ingroup argon-core
 class argument_name {
 public:
     /// @brief Specifies the type of argument name match.
@@ -189,7 +189,7 @@ private:
 
 /// @brief Argument name member discriminator.
 /// This discriminator type is used in the argument initializing methods of the `argument_parser` class.
-/// @ingroup core
+/// @ingroup argon-core
 enum class argument_name_discriminator : bool {
     n_primary, ///< Represents the primary name (used with a long flag prefix --).
     n_secondary ///< Represents the secondary name (used with a short flag prefix --).

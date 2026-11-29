@@ -31,7 +31,7 @@ namespace argon {
 class argument_parser;
 
 /// @brief The enumeration of default arguments provided by the library.
-/// @ingroup core
+/// @ingroup argon-core
 enum class default_argument : std::uint8_t {
     /// @brief A positional argument representing a single input file path.
     /// Equivalent to:
@@ -111,7 +111,7 @@ enum class default_argument : std::uint8_t {
 };
 
 /// @brief The enumeration of policies for handling unknown arguments.
-/// @ingroup core
+/// @ingroup argon-core
 enum class unknown_policy : std::uint8_t {
     fail, ///< Throw an exception when an unknown argument is encountered.
     warn, ///< Issue a warning when an unknown argument is encountered.
@@ -157,7 +157,7 @@ void add_default_argument(const default_argument, argument_parser&) noexcept;
 ///
 ///     return 0;
 /// }
-/// @ingroup core
+/// @ingroup argon-core
 class argument_parser {
 public:
     argument_parser(const argument_parser&) = delete;

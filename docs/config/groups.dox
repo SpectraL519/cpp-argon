@@ -1,39 +1,70 @@
-/**
- * @file groups.dox
- * @brief Defines custom groups for documentation.
- */
+/// @file groups.dox
+/// @brief Defines custom Doxygen module groups for the CPP-ARGON documentation.
 
-/**
- * @defgroup argon CPP-ARGON
- * @brief Complete API reference for the CPP-ARGON library.
- */
+/// @defgroup argon CPP-ARGON
+/// @brief The top-level module defining the C++20 command-line argument parsing library.
+///
+/// CPP-ARGON is a lightweight, concept-driven command-line argument parsing library built around
+/// modern C++20 paradigms. It provides a fluent, type-safe API for defining positional and
+/// optional arguments, organizing mutually exclusive or required argument groups, nesting
+/// hierarchical subparsers, and validating or transforming parsed values through composable
+/// actions.
 
-/**
- * @defgroup core Core Components
- * @ingroup argon
- * @brief Core parser, argument, group, naming, nargs, and configuration types.
- */
+/// @defgroup argon-core Core Components
+/// @ingroup argon
+/// @brief Fundamental parser, argument, grouping, naming, and cardinality types.
+///
+/// This group establishes the primary user-facing interface of the library, centered around the
+/// `argon::argument_parser` class. It encompasses the argument abstractions
+/// (@ref argon::argument_base "argument_base", @ref argon::typed_argument_base "typed_argument_base",
+/// and @ref argon::argument "argument"), logical argument sections (@ref argon::argument_group
+/// "argument_group"), flag/name representation (@ref argon::argument_name "argument_name"), and
+/// value-count constraints (@ref argon::nargs::range "nargs::range" and its builder helpers).
+///
+/// It also defines core configuration types and discriminators such as `argon::default_argument`,
+/// `argon::unknown_policy`, @ref argon::format_config, and @ref argon::none_type.
 
-/**
- * @defgroup actions Actions
- * @ingroup argon
- * @brief Action category tags, predefined actions, and action helpers.
- */
+/// @defgroup argon-actions Actions
+/// @ingroup argon
+/// @brief Action category tags, predefined state/value actions, and validation factories.
+///
+/// Actions allow users to attach custom behavior directly to arguments during parsing. This module
+/// defines the two action category tags—@ref argon::action::value "action::value" for per-value
+/// observation or mutation, and @ref argon::action::on_flag "action::on_flag" for flag-triggered
+/// state callbacks—alongside predefined state specifiers such as @ref argon::action::discard_parsed
+/// and @ref argon::action::discard_all.
+///
+/// In addition, it provides ready-to-use action factories for common validation and control-flow
+/// tasks, including range checks (`gt`, `geq`, `lt`, `leq`, `within`), set membership (`one_of`),
+/// filesystem validation (`check_file_exists`), value injection (`store`), and help printing
+/// (`print_help`).
 
-/**
- * @defgroup traits Traits & Concepts
- * @ingroup argon
- * @brief Type trait and C++20 concept definitions.
- */
+/// @defgroup argon-traits Traits & Concepts
+/// @ingroup argon
+/// @brief Type traits, template constraints, and compile-time metaprogramming utilities.
+///
+/// Encapsulating the `argon::traits` namespace, these components form the strict conceptual
+/// backbone of the library. They are used extensively to constrain template parameters, verify
+/// argument value types at compile time, and enforce valid action and range contracts.
+///
+/// @section concepts_link Detailed Concept Specifications
+/// For a detailed list of all CPP-ARGON concepts and their formal requirements, please refer to
+/// the [ARGON Concepts Documentation](concepts.md#argon-concepts-documentation) page.
 
-/**
- * @defgroup exceptions Exceptions
- * @ingroup argon
- * @brief Exception hierarchy thrown by the library.
- */
+/// @defgroup argon-exceptions Exceptions
+/// @ingroup argon
+/// @brief Library exception hierarchy for configuration, parsing, type, and lookup errors.
+///
+/// All runtime errors emitted by CPP-ARGON derive from @ref argon::argument_parser_exception
+/// "argument_parser_exception", allowing callers to either catch errors uniformly or handle
+/// specific failure categories—invalid parser/argument setup (@ref argon::invalid_configuration),
+/// malformed CLI input (@ref argon::parsing_failure), type mismatches (@ref argon::type_error), and
+/// missing argument lookups (@ref argon::lookup_failure).
 
-/**
- * @defgroup util Utility
- * @ingroup argon
- * @brief General helper functions and type utilities.
- */
+/// @defgroup argon-util Utility
+/// @ingroup argon
+/// @brief General-purpose string, type-demangling, and action-dispatch helpers.
+///
+/// While originally engineered to support internal parser formatting, type diagnostics, and
+/// action visitation, these utilities in `argon::util` and `argon::action::util` provide
+/// clean, reusable helpers for string conversion and compile-time type inspection.

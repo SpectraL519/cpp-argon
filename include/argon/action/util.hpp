@@ -16,7 +16,7 @@
 namespace argon::action::util {
 
 /// @brief State action callable type alias.
-/// @ingroup util
+/// @ingroup argon-util
 using state_callable_type = typename action::on_flag::type;
 
 /// @brief Variant type used to store different value action signatures.
@@ -28,7 +28,7 @@ using value_action_variant_type = std::variant<
 
 /// @brief A visitor structure used to apply *value* actions.
 /// @tparam T The argument's value type
-/// @ingroup util
+/// @ingroup argon-util
 template <traits::c_argument_value_type T>
 struct apply_visitor {
     using value_type = T;
