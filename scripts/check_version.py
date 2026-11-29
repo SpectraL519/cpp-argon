@@ -33,13 +33,16 @@ def get_doxy_version(doxyfile_path: Path) -> str:
     )
 
 
-
 def get_bazel_version(bazel_module_file_path: Path) -> str:
     text = bazel_module_file_path.read_text()
-    match = re.search(rf'module\s*\([^)]*?\bversion\s*=\s*"{VERSION_REGEX}"', text, re.DOTALL)
+    match = re.search(
+        rf'module\s*\([^)]*?\bversion\s*=\s*"{VERSION_REGEX}"', text, re.DOTALL
+    )
     if match:
         return match.group(1)
-    raise ValueError(f"[Bazel] Could not find a valid module version in {bazel_module_file_path}")
+    raise ValueError(
+        f"[Bazel] Could not find a valid module version in {bazel_module_file_path}"
+    )
 
 
 def get_pyproject_version(pyproject_path: Path) -> str:
@@ -70,37 +73,44 @@ def main(cmake: Path, doxygen: Path, bazel: Path, pyproject: Path):
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
-
     if not all_equal(project_versions.values()):
-        version_msg_entries = [f"{source}: {version}" for source, version in project_versions.items()]
-        print(f"Error: Project version mismatch:\n  {'\n  '.join(version_msg_entries)}", file=sys.stderr)
+        version_msg_entries = [
+            f"{source}: {version}" for source, version in project_versions.items()
+        ]
+        print(
+            f"Error: Project version mismatch:\n  {'\n  '.join(version_msg_entries)}",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
-    print(project_versions['CMake']) # print the version to stdout for shell capture
+    print(project_versions["CMake"])  # print the version to stdout for shell capture
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-c", "--cmake",
+        "-c",
+        "--cmake",
         type=Path,
         default="CMakeLists.txt",
         nargs=1,
-        help="Path to the root CMake file"
+        help="Path to the root CMake file",
     )
     parser.add_argument(
-        "-d", "--doxygen",
+        "-d",
+        "--doxygen",
         type=Path,
         default="Doxyfile",
         nargs=1,
-        help="Path to the Doxygen config file"
+        help="Path to the Doxygen config file",
     )
     parser.add_argument(
-        "-b", "--bazel",
+        "-b",
+        "--bazel",
         type=Path,
         default="MODULE.bazel",
         nargs=1,
-        help="Path to the Bazel module/workspace file"
+        help="Path to the Bazel module/workspace file",
     )
     parser.add_argument(
         "-p",
