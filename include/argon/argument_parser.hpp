@@ -9,6 +9,7 @@
 
 #include "argon/argument.hpp"
 #include "argon/argument_group.hpp"
+#include "argon/detail/ansi.hpp"
 #include "argon/detail/argument_token.hpp"
 #include "argon/types.hpp"
 
@@ -921,17 +922,20 @@ public:
     /// @param verbose The verbosity mode value.
     /// @param os The output stream.
     void print_help(const bool verbose, std::ostream& os = std::cout) const noexcept {
-        os << "Program: " << this->_full_name;
+        std::string header = "Program: " + this->_full_name;
         if (not this->_version.empty())
-            os << ' ' << this->_version;
-        os << '\n';
+            header += ' ' + this->_version;
+        os << detail::apply_style(header, this->_format_cfg.header_style) << '\n';
 
         if (not this->_description.empty()) {
             os << '\n'
-               << util::align_text(
-                      this->_description,
-                      this->_format_cfg.indent_width,
-                      this->_format_cfg.max_line_width
+               << detail::apply_style(
+                      util::align_text(
+                          this->_description,
+                          this->_format_cfg.indent_width,
+                          this->_format_cfg.max_line_width
+                      ),
+                      this->_format_cfg.base_style
                   )
                << '\n';
         }
@@ -1539,7 +1543,7 @@ private:
         if (this->_subparsers.empty())
             return;
 
-        os << "\nCommands:\n";
+        os << '\n' << detail::apply_style("Commands:", this->_format_cfg.header_style) << '\n';
 
         std::vector<detail::help_builder> builders;
         builders.reserve(this->_subparsers.size());
@@ -1570,30 +1574,38 @@ private:
         if (std::ranges::empty(visible_args))
             return;
 
-        os << '\n' << group._name << ':';
+        os << '\n' << detail::apply_style(group._name + ':', this->_format_cfg.header_style);
 
         std::vector<std::string_view> group_attrs;
         if (group._required)
             group_attrs.emplace_back("required");
         if (group._mutually_exclusive)
             group_attrs.emplace_back("mutually exclusive");
-        if (not group_attrs.empty())
-            os << " (" << util::join(group_attrs) << ')';
+        if (not group_attrs.empty()) {
+            os << detail::apply_style(
+                " (" + util::join(group_attrs) + ')', this->_format_cfg.base_style
+            );
+        }
         os << '\n';
 
         if (not group._description.empty()) {
             os << '\n'
-               << util::align_text(
-                      group._description,
-                      this->_format_cfg.indent_width,
-                      this->_format_cfg.max_line_width
+               << detail::apply_style(
+                      util::align_text(
+                          group._description,
+                          this->_format_cfg.indent_width,
+                          this->_format_cfg.max_line_width
+                      ),
+                      this->_format_cfg.base_style
                   )
                << '\n';
         }
 
         if (verbose) {
             for (const auto& arg : visible_args)
-                os << '\n' << arg->help_builder(verbose).build(this->_format_cfg) << '\n';
+                os << '\n' << arg->help_builder(verbose).build(this->_format_cfg);
+
+            os << '\n';
         }
         else {
             std::vector<detail::help_builder> builders;

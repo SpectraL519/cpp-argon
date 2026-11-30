@@ -63,23 +63,35 @@ parser.version("v1.0.0")
 
 ## Help Message Formatting
 
-You can customize the layout of the parser's automatically generated help message by passing an `argon::format_config` object to the `formatting()` method. This allows you to control the indentation of argument descriptions and enable automatic text wrapping for long help messages.
+You can customize the layout and visual styling of the parser's automatically generated help message by passing an `argon::format_config` object to the `formatting()` method. This allows you to control indentation, automatic text wrapping, and ANSI terminal colors/decorations for different parts of the help output.
 
 ```cpp
 parser.formatting({
-    .indent_width = 4u,      // (1)!
-    .max_line_width = 80ull  // (2)!
+    .indent_width = 4u,                                         // (1)!
+    .max_line_width = 80ull,                                    // (2)!
+    .base_style = {.fg = {{190, 195, 200}}},                    // (3)!
+    .header_style = {.fg = {{95, 175, 115}}, .bold = true},     // (4)!
+    .arg_style = {.fg = {{45, 135, 140}}, .bold = true},        // (5)!
+    .param_style = {.italic = true, .dim = true}                // (6)!
 });
-
 ```
 
 1. Set section indentation to 4 spaces (default: 2).
 2. Wrap help text at 80 characters (default: 120).
+3. Style applied to general help text, descriptions, and separators.
+4. Style applied to section headers (`Program:`, `Commands:`, and group names).
+5. Style applied to argument and subparser names.
+6. Style applied to argument parameter metadata (shown in verbose mode or compact parameter summaries).
+
+Each `*_style` member is an `argon::text_style` supporting:
+- `fg` / `bg`: Optional 24-bit RGB colors (`std::optional<argon::rgb_color>`).
+- `bold`, `italic`, `underline`, `dim`: Boolean text decoration flags.
 
 > [!NOTE]
 >
-> - Setting `max_line_width` to `0` disables automatic text wrapping entirely. 
+> - Setting `max_line_width` to `0` disables automatic text wrapping entirely.
 > - Manual line breaks (`\n`) in your help strings are always respected and properly aligned regardless of the `max_line_width` setting.
+> - When a `text_style` is left default-initialized (empty), no ANSI escape sequences are emitted for that element.
 
 ---
 
