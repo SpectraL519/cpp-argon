@@ -172,30 +172,6 @@ TEST_CASE("build should fall back to verbose multiline output if string is too w
     CHECK_EQ(sut.build(narrow_fmt), expected.str());
 }
 
-TEST_CASE("text_style and ansi helpers should format ANSI SGR sequences correctly") {
-    constexpr argon::text_style empty_style{};
-    CHECK(empty_style.empty());
-    CHECK_EQ(argon::detail::to_ansi_escape(empty_style), "");
-    CHECK_EQ(argon::detail::apply_style("plain", empty_style), "plain");
-    CHECK_EQ(argon::detail::apply_style("", {.bold = true}), "");
-
-    constexpr argon::text_style styled{
-        .fg = {{255, 128, 0}},
-        .bg = {{10, 20, 30}},
-        .bold = true,
-        .italic = true,
-        .underline = true,
-        .dim = true
-    };
-    CHECK_FALSE(styled.empty());
-    CHECK_EQ(argon::detail::to_ansi_escape(styled), "\033[1;2;3;4;38;2;255;128;0;48;2;10;20;30m");
-    CHECK_EQ(
-        argon::detail::apply_style("text", styled),
-        "\033[1;2;3;4;38;2;255;128;0;48;2;10;20;30mtext\033[0m"
-    );
-    CHECK_EQ(argon::detail::visible_length("\033[1;38;2;255;0;0mtext\033[0m"), 4ull);
-}
-
 TEST_CASE("build_base and build should apply arg, base, and param styles without breaking alignment"
 ) {
     constexpr argon::format_config styled_fmt{

@@ -1603,7 +1603,9 @@ private:
 
         if (verbose) {
             for (const auto& arg : visible_args)
-                os << '\n' << arg->help_builder(verbose).build(this->_format_cfg) << '\n';
+                os << '\n' << arg->help_builder(verbose).build(this->_format_cfg);
+
+            os << '\n';
         }
         else {
             std::vector<detail::help_builder> builders;
