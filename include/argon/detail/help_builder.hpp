@@ -8,6 +8,7 @@
 #pragma once
 
 #include "argon/argument_name.hpp"
+#include "argon/detail/ansi.hpp"
 #include "argon/traits.hpp"
 #include "argon/util/string.hpp"
 
@@ -59,13 +60,13 @@ public:
         const std::size_t name_width = std::max(align_to, this->name.length());
         const std::size_t prefix_len = fmt.indent_width + name_width + 3; // + len(" : ")
 
-        oss << std::string(fmt.indent_width, ' ') << std::left
-            << std::setw(static_cast<int>(name_width)) << this->name;
+        oss << std::string(fmt.indent_width, ' ') << detail::apply_style(this->name, fmt.arg_style)
+            << std::string(name_width - this->name.length(), ' ');
 
         if (this->help.empty())
             return oss.str();
 
-        oss << " : ";
+        oss << detail::apply_style(" : ", fmt.base_style);
 
         std::size_t text_width = 0;
         if (fmt.max_line_width > prefix_len)
@@ -73,10 +74,10 @@ public:
 
         const auto lines = util::wrap_text(this->help, text_width);
         if (not lines.empty()) {
-            oss << lines.front();
+            oss << detail::apply_style(lines.front(), fmt.base_style);
             const std::string padding(prefix_len, ' ');
             for (std::size_t i = 1; i < lines.size(); ++i)
-                oss << '\n' << padding << lines[i];
+                oss << '\n' << padding << detail::apply_style(lines[i], fmt.base_style);
         }
 
         return oss.str();
@@ -94,7 +95,7 @@ public:
             std::istringstream iss(single_line_str);
             std::string line;
             while (std::getline(iss, line))
-                max_actual_len = std::max(max_actual_len, line.length());
+                max_actual_len = std::max(max_actual_len, detail::visible_length(line));
 
             if (max_actual_len <= fmt.max_line_width)
                 return single_line_str;
@@ -114,10 +115,14 @@ private:
         oss << this->build_base(fmt, align_to);
 
         if (not this->params.empty()) {
-            oss << " (" << util::join(this->params | std::views::transform([](const auto& param) {
-                                          return std::format("{}: {}", param.name, param.value);
-                                      }))
-                << ")";
+            const std::string joined =
+                util::join(this->params | std::views::transform([&](const auto& param) {
+                               return detail::apply_style(
+                                   std::format("{}: {}", param.name, param.value), fmt.param_style
+                               );
+                           }));
+            oss << detail::apply_style(" (", fmt.base_style) << joined
+                << detail::apply_style(")", fmt.base_style);
         }
 
         return oss.str();
@@ -134,9 +139,12 @@ private:
 
         for (const auto& param : this->params) {
             oss << '\n'
-                << std::string(fmt.indent_width * 2, ' ') << "- "
-                << std::setw(static_cast<int>(max_param_name_len)) << std::left << param.name
-                << " = " << param.value;
+                << std::string(fmt.indent_width * 2, ' ')
+                << detail::apply_style("- ", fmt.base_style)
+                << detail::apply_style(param.name, fmt.param_style)
+                << std::string(max_param_name_len - param.name.size(), ' ')
+                << detail::apply_style(" = ", fmt.base_style)
+                << detail::apply_style(param.value, fmt.param_style);
         }
 
         return oss.str();

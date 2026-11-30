@@ -183,4 +183,44 @@ TEST_CASE_FIXTURE(test_argument_parser_cfg, "assign_char() getter should return 
     CHECK_EQ(argon::argument_parser::assign_char(), '=');
 }
 
+// --- formatting ---
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_cfg, "formatting() should apply styles in print_help() output"
+) {
+    constexpr argon::format_config cfg{
+        .indent_width = 2u,
+        .max_line_width = 80ull,
+        .base_style = {.fg = {{200, 200, 200}}},
+        .header_style = {.fg = {{255, 200, 0}}, .bold = true},
+        .arg_style = {.fg = {{0, 255, 255}}}
+    };
+    sut.description("Sample parser description.");
+    sut.add_positional_argument("input").help("Input file");
+    sut.formatting(cfg);
+
+    CHECK_EQ(sut.formatting().header_style, cfg.header_style);
+    CHECK_EQ(sut.formatting().arg_style, cfg.arg_style);
+
+    std::ostringstream oss;
+    sut.print_help(false, oss);
+    const std::string output = oss.str();
+
+    CHECK(
+        output.find(
+            argon::detail::apply_style(std::format("Program: {}", program_name), cfg.header_style)
+        )
+        != std::string::npos
+    );
+    CHECK(
+        output.find(argon::detail::apply_style("  Sample parser description.", cfg.base_style))
+        != std::string::npos
+    );
+    CHECK(
+        output.find(argon::detail::apply_style("Positional Arguments:", cfg.header_style))
+        != std::string::npos
+    );
+    CHECK(output.find(argon::detail::apply_style("input", cfg.arg_style)) != std::string::npos);
+}
+
 TEST_SUITE_END(); // test_argument_parser_cfg

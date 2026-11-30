@@ -172,4 +172,91 @@ TEST_CASE("build should fall back to verbose multiline output if string is too w
     CHECK_EQ(sut.build(narrow_fmt), expected.str());
 }
 
+TEST_CASE("text_style and ansi helpers should format ANSI SGR sequences correctly") {
+    constexpr argon::text_style empty_style{};
+    CHECK(empty_style.empty());
+    CHECK_EQ(argon::detail::to_ansi_escape(empty_style), "");
+    CHECK_EQ(argon::detail::apply_style("plain", empty_style), "plain");
+    CHECK_EQ(argon::detail::apply_style("", {.bold = true}), "");
+
+    constexpr argon::text_style styled{
+        .fg = {{255, 128, 0}},
+        .bg = {{10, 20, 30}},
+        .bold = true,
+        .italic = true,
+        .underline = true,
+        .dim = true
+    };
+    CHECK_FALSE(styled.empty());
+    CHECK_EQ(argon::detail::to_ansi_escape(styled), "\033[1;2;3;4;38;2;255;128;0;48;2;10;20;30m");
+    CHECK_EQ(
+        argon::detail::apply_style("text", styled),
+        "\033[1;2;3;4;38;2;255;128;0;48;2;10;20;30mtext\033[0m"
+    );
+    CHECK_EQ(argon::detail::visible_length("\033[1;38;2;255;0;0mtext\033[0m"), 4ull);
+}
+
+TEST_CASE("build_base and build should apply arg, base, and param styles without breaking alignment"
+) {
+    constexpr argon::format_config styled_fmt{
+        .indent_width = 2u,
+        .max_line_width = 45ull,
+        .base_style = {.fg = {{180, 180, 180}}},
+        .arg_style = {.fg = {{100, 220, 255}}, .bold = true},
+        .param_style = {.italic = true}
+    };
+
+    sut_type sut(arg_name, help_msg);
+    sut.add_param("default", "42");
+
+    // Plain visible length of: "  test-arg : test-arg help message (default: 42)" is 48 > 45,
+    // whereas without params: "  test-arg : test-arg help message" is 34 <= 45.
+    // Check aligned build_base preserves padding outside the ANSI codes:
+    const std::string base = sut.build_base(styled_fmt, align_to);
+    const std::string expected_arg =
+        argon::detail::apply_style(arg_name, styled_fmt.arg_style)
+        + std::string(align_to - arg_name.length(), ' ');
+    const std::string expected_base =
+        std::string(styled_fmt.indent_width, ' ') + expected_arg
+        + argon::detail::apply_style(" : ", styled_fmt.base_style)
+        + argon::detail::apply_style(help_msg, styled_fmt.base_style);
+    CHECK_EQ(base, expected_base);
+
+    // Compact build should stay compact when visible length <= max_line_width,
+    // even if ANSI escape sequences push raw string length over max_line_width.
+    constexpr argon::format_config compact_styled_fmt{
+        .indent_width = 2u,
+        .max_line_width = 50ull,
+        .base_style = styled_fmt.base_style,
+        .arg_style = styled_fmt.arg_style,
+        .param_style = styled_fmt.param_style
+    };
+    const std::string compact = sut.build(compact_styled_fmt);
+    CHECK_EQ(
+        compact,
+        std::string(compact_styled_fmt.indent_width, ' ')
+            + argon::detail::apply_style(arg_name, compact_styled_fmt.arg_style)
+            + argon::detail::apply_style(" : ", compact_styled_fmt.base_style)
+            + argon::detail::apply_style(help_msg, compact_styled_fmt.base_style)
+            + argon::detail::apply_style(" (", compact_styled_fmt.base_style)
+            + argon::detail::apply_style("default: 42", compact_styled_fmt.param_style)
+            + argon::detail::apply_style(")", compact_styled_fmt.base_style)
+    );
+
+    // Verbose build should style param name and value while keeping alignment padding unstyled
+    const std::string verbose = sut.build(styled_fmt);
+    CHECK_EQ(
+        verbose,
+        std::string(styled_fmt.indent_width, ' ')
+            + argon::detail::apply_style(arg_name, styled_fmt.arg_style)
+            + argon::detail::apply_style(" : ", styled_fmt.base_style)
+            + argon::detail::apply_style(help_msg, styled_fmt.base_style) + "\n"
+            + std::string(styled_fmt.indent_width * 2, ' ')
+            + argon::detail::apply_style("- ", styled_fmt.base_style)
+            + argon::detail::apply_style("default", styled_fmt.param_style)
+            + argon::detail::apply_style(" = ", styled_fmt.base_style)
+            + argon::detail::apply_style("42", styled_fmt.param_style)
+    );
+}
+
 TEST_SUITE_END(); // test_help_builder
