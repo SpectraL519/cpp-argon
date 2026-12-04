@@ -1,6 +1,6 @@
 # CPP-ARGON demo: ARGON-GIT
 
-This demo project demonstrates how to build a **multi-command CLI application** with `argon::argument_parser` using **subparsers**, **argument groups**, and **default arguments**.
+This demo project demonstrates how to build a **multi-command CLI application** with `argon::argument_parser` using **subparsers**, **post-parsing handlers**, **argument groups**, and **default arguments**.
 It mimics a minimal subset of Git’s command-line interface.
 
 <br />

@@ -87,6 +87,16 @@ Each `*_style` member is an `argon::text_style` supporting:
 - `fg` / `bg`: Optional 24-bit RGB colors (`std::optional<argon::rgb_color>`).
 - `bold`, `italic`, `underline`, `dim`: Boolean text decoration flags.
 
+**Example rendered help output:**
+
+<div class="highlight"><pre><span></span><code><span id="__span-help-1"><span style="color: var(--argon-help-header); font-weight: bold;">Program: app v1.0.0</span></span>
+<span id="__span-help-2">&nbsp;</span>
+<span id="__span-help-3">    <span style="color: var(--argon-help-base);">An example application</span></span>
+<span id="__span-help-4">&nbsp;</span>
+<span id="__span-help-5"><span style="color: var(--argon-help-header); font-weight: bold;">Optional Arguments:</span></span>
+<span id="__span-help-6">&nbsp;</span>
+<span id="__span-help-7">    <span style="color: var(--argon-help-arg); font-weight: bold;">--help, -h</span> <span style="color: var(--argon-help-base);">: Display the help message</span> <span style="color: var(--argon-help-base);">(</span><span style="color: var(--argon-help-param); font-style: italic; opacity: 0.7;">nargs: 0</span><span style="color: var(--argon-help-base);">)</span></span></code></pre></div>
+
 > [!NOTE]
 >
 > - Setting `max_line_width` to `0` disables automatic text wrapping entirely.
