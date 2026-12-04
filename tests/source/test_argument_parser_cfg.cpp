@@ -223,4 +223,26 @@ TEST_CASE_FIXTURE(
     CHECK(output.find(argon::detail::apply_style("input", cfg.arg_style)) != std::string::npos);
 }
 
+// --- handler ---
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_cfg, "handler() getter should return an empty function by default"
+) {
+    CHECK_FALSE(static_cast<bool>(sut.handler()));
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_cfg, "handler() setter should update and clear the handler callback"
+) {
+    bool called = false;
+    sut.handler([&](argon::argument_parser&) { called = true; });
+    REQUIRE(static_cast<bool>(sut.handler()));
+
+    sut.handler()(sut);
+    CHECK(called);
+
+    sut.handler(nullptr);
+    CHECK_FALSE(static_cast<bool>(sut.handler()));
+}
+
 TEST_SUITE_END(); // test_argument_parser_cfg

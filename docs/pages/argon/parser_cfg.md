@@ -189,3 +189,28 @@ parser.parse_args(cli_args);
 // parser.count("verbose") == 3
 // parser.values("tag") == {"release", "v5"}
 ```
+
+---
+
+## Post-Parsing Handlers
+
+You can attach a callback to any `argument_parser` (including [subparsers](subparsers.md)) using `.handler()`, which accepts a callable with signature `void(argon::argument_parser&)`:
+
+```cpp
+argon::argument_parser parser("app");
+
+auto& build = parser.add_subparser("build");
+build.add_flag("release", "r");
+build.handler([](argon::argument_parser& p) {
+    if (p.value<bool>("release"))
+        std::cout << "Building in release mode...\n";
+});
+
+parser.try_parse_args(argc, argv); // automatically invokes `build`'s handler if selected
+```
+
+> [!NOTE]
+>
+> - Only the handler of the **deepest invoked parser** (`resolved_parser()`) is executed, and only after parsing and validation complete without errors.
+> - If a subparser is invoked and has no handler configured, its parent parser's handler is **not** called.
+> - Calling `reset()` preserves configured handlers. Passing `nullptr` to `handler()` clears an existing handler.

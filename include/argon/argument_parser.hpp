@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <format>
+#include <functional>
 #include <iostream>
 #include <ranges>
 #include <span>
@@ -294,6 +295,23 @@ public:
     /// @return The configured help formatting options.
     [[nodiscard]] const format_config& formatting() const noexcept {
         return this->_format_cfg;
+    }
+
+    /// @brief Set a handler callback to be invoked automatically after parsing finishes for this parser.
+    ///
+    /// When parsing completes, only the handler of the deepest invoked parser (i.e. `resolved_parser()`)
+    /// is called, if defined. Passing `nullptr` or an empty `std::function` clears the handler.
+    ///
+    /// @param fn The handler callable with signature `void(argument_parser&)`.
+    /// @return Reference to the argument parser.
+    argument_parser& handler(std::function<void(argument_parser&)> fn) noexcept {
+        this->_handler = std::move(fn);
+        return *this;
+    }
+
+    /// @return The configured post-parsing handler callback.
+    [[nodiscard]] const std::function<void(argument_parser&)>& handler() const noexcept {
+        return this->_handler;
     }
 
     /// @brief Add default arguments to the argument parser.
@@ -660,6 +678,8 @@ public:
             throw parsing_failure(std::format(
                 "Failed to deduce the argument for values [{}]", util::join(state.unknown_args)
             ));
+
+        this->_invoke_handler();
     }
 
     /// @brief Parses the command-line arguments and exits on error.
@@ -746,6 +766,8 @@ public:
 
         parsing_state state(*this, true);
         this->_parse_args_impl(std::ranges::begin(argv_rng), std::ranges::end(argv_rng), state);
+        this->_invoke_handler();
+
         return std::move(state.unknown_args);
     }
 
@@ -1118,6 +1140,12 @@ private:
             throw std::logic_error(std::format(
                 "An argument group '{}' does not belong to the given parser.", group._name
             ));
+    }
+
+    void _invoke_handler() {
+        auto& resolved = this->resolved_parser();
+        if (resolved._handler)
+            resolved._handler(resolved);
     }
 
     template <traits::c_forward_iterator_of<std::string, traits::type_validator::convertible> AIt>
@@ -1638,6 +1666,7 @@ private:
     std::string _primary_flag_prefix = "--";
 
     format_config _format_cfg{};
+    std::function<void(argument_parser&)> _handler{};
 
     // --- parsing cfg & state ---
 

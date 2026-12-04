@@ -2230,4 +2230,122 @@ TEST_CASE_FIXTURE(
     CHECK_EQ(sut.values("config"), std::vector<std::string>{"base.cfg", "override.cfg"});
 }
 
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "parse_args() should invoke the root parser handler when no subparser is invoked"
+) {
+    sut.add_positional_argument<int>("count");
+
+    int captured_count = 0;
+    argon::argument_parser* called_on = nullptr;
+    sut.handler([&](argon::argument_parser& parser) {
+        called_on = &parser;
+        captured_count = parser.value<int>("count");
+    });
+
+    const std::vector<std::string> args{"42"};
+    sut.parse_args(args);
+
+    CHECK_EQ(called_on, &sut);
+    CHECK_EQ(captured_count, 42);
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "parse_args() should invoke only the deepest invoked subparser handler"
+) {
+    bool root_called = false;
+    bool mid_called = false;
+    bool leaf_called = false;
+    std::string leaf_arg;
+
+    sut.handler([&](argon::argument_parser&) { root_called = true; });
+
+    auto& mid = sut.add_subparser("mid");
+    mid.handler([&](argon::argument_parser&) { mid_called = true; });
+
+    auto& leaf = mid.add_subparser("leaf");
+    leaf.add_optional_argument("name", "n");
+    leaf.handler([&](argon::argument_parser& parser) {
+        leaf_called = true;
+        leaf_arg = parser.value("name");
+    });
+
+    const std::vector<std::string> args{"mid", "leaf", "--name", "argon"};
+    sut.parse_args(args);
+
+    CHECK_FALSE(root_called);
+    CHECK_FALSE(mid_called);
+    CHECK(leaf_called);
+    CHECK_EQ(leaf_arg, "argon");
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "parse_args() should not invoke parent handler when resolved subparser has no handler"
+) {
+    bool root_called = false;
+    sut.handler([&](argon::argument_parser&) { root_called = true; });
+    sut.add_subparser("sub");
+
+    const std::vector<std::string> args{"sub"};
+    sut.parse_args(args);
+
+    CHECK_FALSE(root_called);
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args, "parse_args() should not invoke handler when parsing fails"
+) {
+    bool called = false;
+    sut.add_positional_argument("req").required();
+    sut.handler([&](argon::argument_parser&) { called = true; });
+
+    CHECK_THROWS_AS(sut.parse_args(std::vector<std::string>{}), argon::parsing_failure);
+    CHECK_FALSE(called);
+
+    CHECK_THROWS_AS(
+        sut.parse_args(std::vector<std::string>{"ok", "--unknown"}), argon::parsing_failure
+    );
+    CHECK_FALSE(called);
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "parse_known_args() should invoke resolved parser handler and return unknown args"
+) {
+    bool called = false;
+    std::string known_val;
+
+    auto& sub = sut.add_subparser("run");
+    sub.add_optional_argument("mode", "m");
+    sub.handler([&](argon::argument_parser& parser) {
+        called = true;
+        known_val = parser.value("mode");
+    });
+
+    const std::vector<std::string> args{"run", "--mode", "fast", "--extra", "123"};
+    const auto unknown = sut.parse_known_args(args);
+
+    CHECK(called);
+    CHECK_EQ(known_val, "fast");
+    CHECK_EQ(unknown, std::vector<std::string>{"--extra", "123"});
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "reset() should preserve the configured handler across multiple parse_args() calls"
+) {
+    int call_count = 0;
+    sut.add_flag("flag", "f");
+    sut.handler([&](argon::argument_parser&) { ++call_count; });
+
+    sut.parse_args(std::vector<std::string>{"-f"});
+    REQUIRE_EQ(call_count, 1);
+
+    sut.reset();
+    sut.parse_args(std::vector<std::string>{});
+    CHECK_EQ(call_count, 2);
+}
+
 TEST_SUITE_END(); // test_argument_parser_parse_args;
