@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="group__argon-exceptions" kind="group">
+    <compoundname>argon-exceptions</compoundname>
+    <title>Exceptions</title>
+    <innerclass refid="structargon_1_1argument__parser__exception" prot="public">argon::argument_parser_exception</innerclass>
+    <innerclass refid="structargon_1_1invalid__configuration" prot="public">argon::invalid_configuration</innerclass>
+    <innerclass refid="structargon_1_1parsing__failure" prot="public">argon::parsing_failure</innerclass>
+    <innerclass refid="structargon_1_1type__error" prot="public">argon::type_error</innerclass>
+    <innerclass refid="structargon_1_1lookup__failure" prot="public">argon::lookup_failure</innerclass>
+    <briefdescription>
+<para>Library exception hierarchy for configuration, parsing, type, and lookup errors. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Defines the exception types emitted by CPP-ARGON for invalid parser or argument setup, malformed command-line input, type mismatches, and missing argument lookups, all sharing a common base exception type for uniform error handling. </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

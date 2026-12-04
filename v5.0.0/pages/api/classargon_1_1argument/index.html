@@ -1,0 +1,2748 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lightweight and feature-rich command-line argument parsing library for C++20">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../img/cpp-argon-hex.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Class argon::argument - CPP-ARGON Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010m-12%206%206-6-6-6-1.4%201.4%204.6%204.6-4.6%204.6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../style/logo.css">
+    
+      <link rel="stylesheet" href="../../../style/theme.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#class-argonargument" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="CPP-ARGON Documentation" class="md-header__button md-logo" aria-label="CPP-ARGON Documentation" data-md-component="logo">
+      
+  <img src="../../../img/cpp-argon-hex.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CPP-ARGON Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Class argon::argument
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-2.69L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2c-1.05 0-2.05.16-3 .46 4.06 1.27 7 5.04 7 9.54s-2.94 8.27-7 9.54c.95.3 1.95.46 3 .46a10 10 0 0 0 10-10A10 10 0 0 0 9 2"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SpectraL519/cpp-argon" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../argon/quick_start/" class="md-tabs__link">
+          
+  
+  
+  ARGON
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../annotated/" class="md-tabs__link">
+          
+  
+  
+  API Index
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../license/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CPP-ARGON Documentation" class="md-nav__button md-logo" aria-label="CPP-ARGON Documentation" data-md-component="logo">
+      
+  <img src="../../../img/cpp-argon-hex.png" alt="logo">
+
+    </a>
+    CPP-ARGON Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SpectraL519/cpp-argon" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ARGON
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ARGON
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/quick_start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/parser_cfg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parser Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/arguments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defining Arguments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argument Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/parsing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parsing & Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/subparsers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subparsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-traits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traits & Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-util/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Index
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Index
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annotated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes & Structs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Class Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#public-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-static-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions-inherited-from-argontyped_argument_base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions inherited from argon::typed_argument_base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions-inherited-from-argonargument_base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions inherited from argon::argument_base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protected-functions-inherited-from-argonargument_base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protected Functions inherited from argon::argument_base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-types-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Types Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Types Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#typedef-value_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        typedef value_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typedef-count_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        typedef count_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-static-attributes-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Attributes Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Static Attributes Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variable-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable type
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-argument-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_positional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_positional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_optional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-help-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function help [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_hidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_hidden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-suppresses_arg_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function suppresses_arg_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-suppresses_group_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function suppresses_group_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_greedy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_greedy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-help-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function help [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-hidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function hidden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-suppress_arg_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function suppress_arg_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-suppress_group_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function suppress_group_checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-greedy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function greedy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-nargs-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function nargs [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-nargs-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function nargs [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-nargs-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function nargs [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-actions-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function actions [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-actions-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function actions [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-negative" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function negative
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-choices-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function choices [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-choices-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function choices [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-choices-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function choices [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_values-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_values [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_values-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_values [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_values-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_values [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-implicit_values-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function implicit_values [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-implicit_values-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function implicit_values [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-implicit_values-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function implicit_values [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-has_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function has_value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-has_parsed_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function has_parsed_values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-has_predefined_values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function has_predefined_values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-value_or" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function value_or
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="class-argonargument">Class argon::argument</h1>
+<p><strong>template &lt;<a href="../group__argon-core/#enum-argument_type"><strong>argument_type</strong></a> ArgT, traits::c_argument_value_type T&gt;</strong></p>
+<p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceargon/"><strong>argon</strong></a> <strong>&gt;</strong> <a href="./"><strong>argument</strong></a></p>
+<p><em>Represents a command-line argument, either positional or optional.</em> <a href="#detailed-description">More...</a></p>
+<ul>
+<li><code>#include &lt;argon/argument.hpp&gt;</code></li>
+</ul>
+<p>Inherits the following classes: <a href="../classargon_1_1typed__argument__base/">argon::typed_argument_base</a></p>
+<h2 id="public-types">Public Types</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">typedef T</td>
+<td style="text-align: left;"><a href="#typedef-value_type"><strong>value_type</strong></a>  <br><em>The argument's value type alias.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef nargs::count_type</td>
+<td style="text-align: left;"><a href="#typedef-count_type"><strong>count_type</strong></a>  <br><em>The argument's count type alias.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-static-attributes">Public Static Attributes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">constexpr <a href="../group__argon-core/#enum-argument_type"><strong>argument_type</strong></a></td>
+<td style="text-align: left;"><a href="#variable-type"><strong>type</strong></a>  = <code>ArgT</code><br><em>The argument's type discriminator.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions">Public Functions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument-13"><strong>argument</strong></a> () = delete<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument-23"><strong>argument</strong></a> (<a href="../classargon_1_1argument__name/"><strong>argument_name</strong></a> name) <br><em>Positional argument constructor.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument-33"><strong>argument</strong></a> (<a href="../classargon_1_1argument__name/"><strong>argument_name</strong></a> name) <br><em>Optional argument constructor.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_positional"><strong>is_positional</strong></a> () noexcept override const<br><em>Checks if the argument is positional.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_optional"><strong>is_optional</strong></a> () noexcept override const<br><em>Checks if the argument is optional.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const <a href="../classargon_1_1argument__name/"><strong>argon::argument_name</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-name"><strong>name</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const std::string &amp;</td>
+<td style="text-align: left;"><a href="#function-help-12"><strong>help</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_hidden"><strong>is_hidden</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_required"><strong>is_required</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-suppresses_arg_checks"><strong>suppresses_arg_checks</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-suppresses_group_checks"><strong>suppresses_group_checks</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_greedy"><strong>is_greedy</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-help-22"><strong>help</strong></a> (std::string_view help_msg) noexcept<br><em>Set the help message for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-hidden"><strong>hidden</strong></a> (const bool h=true) noexcept<br><em>Set the</em> <code>hidden</code> <em>attribute for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-required"><strong>required</strong></a> (const bool value=true) <br><em>Set the</em> <code>required</code> <em>attribute of the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-suppress_arg_checks"><strong>suppress_arg_checks</strong></a> (const bool value=true) <br><em>Enable/disable suppressing argument checks for other arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-suppress_group_checks"><strong>suppress_group_checks</strong></a> (const bool value=true) <br><em>Enable/disable suppressing argument group checks.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-greedy"><strong>greedy</strong></a> (const bool value=true) noexcept<br><em>Set the</em> <code>greedy</code> <em>attribute of the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-nargs-13"><strong>nargs</strong></a> (const <a href="../classargon_1_1nargs_1_1range/"><strong>nargs::range</strong></a> &amp; range) noexcept<br><em>Set the nargs range for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-nargs-23"><strong>nargs</strong></a> (const <a href="./#typedef-count_type"><strong>count_type</strong></a> n) noexcept<br><em>Set the nargs range for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-nargs-33"><strong>nargs</strong></a> (const <a href="./#typedef-count_type"><strong>count_type</strong></a> lower, const <a href="./#typedef-count_type"><strong>count_type</strong></a> upper) noexcept<br><em>Set the nargs range for the optional argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-actions-12"><strong>actions</strong></a> (Fs &amp;&amp;... value_actions) noexcept<br><em>Set multiple</em> <em>value</em> <em>actions for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-actions-22"><strong>actions</strong></a> (Fs &amp;&amp;... state_actions) <br><em>Set multiple</em> <em>on-flag</em> <em>actions for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-negative"><strong>negative</strong></a> (std::string_view prefix, Actions &amp;&amp;... state_actions) <br><em>Set the negative prefix and associated state actions for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-choices-13"><strong>choices</strong></a> (const CR &amp; choices) noexcept<br><em>Add the choices for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-choices-23"><strong>choices</strong></a> (std::initializer_list&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; choices) noexcept<br><em>Add the choices for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-choices-33"><strong>choices</strong></a> (const std::convertible_to&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; auto &amp;... choices) noexcept<br><em>Add the choices for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_values-13"><strong>default_values</strong></a> (const CR &amp; values) noexcept<br><em>Add default values for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_values-23"><strong>default_values</strong></a> (std::initializer_list&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; values) noexcept<br><em>Add default values for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_values-33"><strong>default_values</strong></a> (const std::convertible_to&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; auto &amp;... values) noexcept<br><em>Add default values for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-implicit_values-13"><strong>implicit_values</strong></a> (const CR &amp; values) noexcept<br><em>Add implicit values for the optional argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-implicit_values-23"><strong>implicit_values</strong></a> (std::initializer_list&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; values) noexcept<br><em>Add implicit values for the optional argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-implicit_values-33"><strong>implicit_values</strong></a> (const std::convertible_to&lt; <a href="./#typedef-value_type"><strong>value_type</strong></a> &gt; auto &amp;... values) noexcept<br><em>Add a implicit values for the optional argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-is_used"><strong>is_used</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::size_t</td>
+<td style="text-align: left;"><a href="#function-count"><strong>count</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-has_value"><strong>has_value</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-has_parsed_values"><strong>has_parsed_values</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="#function-has_predefined_values"><strong>has_predefined_values</strong></a> () noexcept override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual <a href="../namespaceargon_1_1traits/#typedef-argument_result_type"><strong>traits::argument_result_type</strong></a>&lt; T &gt;</td>
+<td style="text-align: left;"><a href="#function-value"><strong>value</strong></a> () override const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./#typedef-value_type"><strong>value_type</strong></a></td>
+<td style="text-align: left;"><a href="#function-value_or"><strong>value_or</strong></a> (U &amp;&amp; fallback_value) const<br><em>Get the value of the argument, if it has any, or a fallback value, if not.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const std::vector&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-values"><strong>values</strong></a> () override const<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions-inherited-from-argontyped_argument_base">Public Functions inherited from argon::typed_argument_base</h2>
+<p>See <a href="../classargon_1_1typed__argument__base/">argon::typed_argument_base</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">virtual <a href="../namespaceargon_1_1traits/#typedef-argument_result_type"><strong>traits::argument_result_type</strong></a>&lt; T &gt;</td>
+<td style="text-align: left;"><a href="../classargon_1_1typed__argument__base/#function-value"><strong>value</strong></a> () const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const std::vector&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="../classargon_1_1typed__argument__base/#function-values"><strong>values</strong></a> () const = 0<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions-inherited-from-argonargument_base">Public Functions inherited from argon::argument_base</h2>
+<p>See <a href="../classargon_1_1argument__base/">argon::argument_base</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">virtual</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-argument_base"><strong>~argument_base</strong></a> () = default<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_positional"><strong>is_positional</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_optional"><strong>is_optional</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const <a href="../classargon_1_1argument__name/"><strong>argument_name</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-name"><strong>name</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual const std::string &amp;</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-help"><strong>help</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_hidden"><strong>is_hidden</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_required"><strong>is_required</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-suppresses_arg_checks"><strong>suppresses_arg_checks</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-suppresses_group_checks"><strong>suppresses_group_checks</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_greedy"><strong>is_greedy</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-is_used"><strong>is_used</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::size_t</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-count"><strong>count</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-has_value"><strong>has_value</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-has_parsed_values"><strong>has_parsed_values</strong></a> () noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-has_predefined_values"><strong>has_predefined_values</strong></a> () noexcept const = 0<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protected-functions-inherited-from-argonargument_base">Protected Functions inherited from argon::argument_base</h2>
+<p>See <a href="../classargon_1_1argument__base/">argon::argument_base</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-reset"><strong>reset</strong></a> () noexcept = 0<br><em>Reset the argument's state, clearing parsed values and resetting counters.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual detail::help_builder</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-help_builder"><strong>help_builder</strong></a> (const bool verbose) noexcept const = 0<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-mark_used"><strong>mark_used</strong></a> () = 0<br><em>Mark the argument as used.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-mark_negative_used"><strong>mark_negative_used</strong></a> () = 0<br><em>Mark the argument's negative flag as used.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual bool</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-set_value"><strong>set_value</strong></a> (const std::string &amp; value) = 0<br><em>Set the value for the argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">virtual std::weak_ordering</td>
+<td style="text-align: left;"><a href="../classargon_1_1argument__base/#function-nvalues_ordering"><strong>nvalues_ordering</strong></a> () noexcept const = 0<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="detailed-description">Detailed Description</h2>
+<p>This class defines the behaviour of command-line arguments - both positional and optional, depending on the given type discriminator.</p>
+<p><strong>Note:</strong></p>
+<p>This class is not intended to be constructed directly, but rather throught the </p>
+<p><strong>Note:</strong></p>
+<ul>
+<li><code>add_positional_argument</code> </li>
+</ul>
+<p><strong>Note:</strong></p>
+<ul>
+<li><code>add_optional_argument</code> </li>
+</ul>
+<p><strong>Note:</strong></p>
+<ul>
+<li><code>add_flag</code> </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>methods of <a href="../classargon_1_1argument__parser/"><strong>argon::argument_parser</strong></a>. </p>
+<p><strong>Attention:</strong></p>
+<p>Some member functions are conditionally enabled/disabled depending on the argument type and value type.</p>
+<p>Example usage: 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="n">parser</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">parser</span><span class="p">.</span><span class="n">add_positional_argument</span><span class="p">(</span><span class="s">"input"</span><span class="p">,</span><span class="w"> </span><span class="s">"i"</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">      </span><span class="p">.</span><span class="n">help</span><span class="p">(</span><span class="s">"An input file path"</span><span class="p">);</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">parser</span><span class="p">.</span><span class="n">add_optional_argument</span><span class="p">(</span><span class="s">"output"</span><span class="p">,</span><span class="w"> </span><span class="s">"o"</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="p">.</span><span class="n">default_values</span><span class="p">(</span><span class="s">"out.txt"</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">      </span><span class="p">.</span><span class="n">help</span><span class="p">(</span><span class="s">"An output file path"</span><span class="p">);</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgT</code> The argument type, either argon::argument_type::positional or argon::argument_type::optional. </li>
+<li><code>T</code> The value type accepted by the argument (defaults to std::string). </li>
+</ul>
+<h2 id="public-types-documentation">Public Types Documentation</h2>
+<h3 id="typedef-value_type">typedef value_type</h3>
+<p><em>The argument's value type alias.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ArgT</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">value_type</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">T</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="typedef-count_type">typedef count_type</h3>
+<p><em>The argument's count type alias.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ArgT</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">count_type</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">nargs</span><span class="o">::</span><span class="n">count_type</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+<h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
+<h3 id="variable-type">variable type</h3>
+<p><em>The argument's type discriminator.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">argument_type</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ArgT</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;::</span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArgT</span><span class="p">;</span>
+</span></code></pre></div></p>
+<hr>
+<h2 id="public-functions-documentation">Public Functions Documentation</h2>
+<h3 id="function-argument-13">function argument [1/3]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">argument</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-argument-23">function argument [2/3]</h3>
+<p><em>Positional argument constructor.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">argument_name</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the positional argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The constructor is enabled only if <code>type</code> is <code>argument_type::positional</code>. </p>
+<hr>
+
+<h3 id="function-argument-33">function argument [3/3]</h3>
+<p><em>Optional argument constructor.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">argument_name</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the optional argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The constructor is enabled only if <code>type</code> is <code>argument_type::optional</code>. </p>
+<hr>
+
+<h3 id="function-is_positional">function is_positional</h3>
+<p><em>Checks if the argument is positional.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_positional</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument's <code>type</code> is <code>argument_type::positional</code>, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_positional"><em>argon::argument_base::is_positional</em></a></p>
+<hr>
+
+<h3 id="function-is_optional">function is_optional</h3>
+<p><em>Checks if the argument is optional.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_optional</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument's <code>type</code> is <code>argument_type::optional</code>, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_optional"><em>argon::argument_base::is_optional</em></a></p>
+<hr>
+
+<h3 id="function-name">function name</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_name</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">name</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>Reference the name of the positional argument. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-name"><em>argon::argument_base::name</em></a></p>
+<hr>
+
+<h3 id="function-help-12">function help [1/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">help</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The help message for the argument. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-help"><em>argon::argument_base::help</em></a></p>
+<hr>
+
+<h3 id="function-is_hidden">function is_hidden</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_hidden</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument is hidden, <code>false</code> otherwise </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_hidden"><em>argon::argument_base::is_hidden</em></a></p>
+<hr>
+
+<h3 id="function-is_required">function is_required</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_required</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument is required, <code>false</code> otherwise </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_required"><em>argon::argument_base::is_required</em></a></p>
+<hr>
+
+<h3 id="function-suppresses_arg_checks">function suppresses_arg_checks</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">suppresses_arg_checks</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if argument checks suppressing is enabled for the argument, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-suppresses_arg_checks"><em>argon::argument_base::suppresses_arg_checks</em></a></p>
+<hr>
+
+<h3 id="function-suppresses_group_checks">function suppresses_group_checks</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">suppresses_group_checks</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if argument group checks suppressing is enabled for the argument, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-suppresses_group_checks"><em>argon::argument_base::suppresses_group_checks</em></a></p>
+<hr>
+
+<h3 id="function-is_greedy">function is_greedy</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_greedy</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument is greedy, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_greedy"><em>argon::argument_base::is_greedy</em></a></p>
+<hr>
+
+<h3 id="function-help-22">function help [2/2]</h3>
+<p><em>Set the help message for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">help</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">help_msg</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>help_msg</code> The help message to set. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<hr>
+
+<h3 id="function-hidden">function hidden</h3>
+<p><em>Set the</em> <code>hidden</code> <em>attribute for the argument.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">hidden</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">h</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>h</code> The attribute value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<hr>
+
+<h3 id="function-required">function required</h3>
+<p><em>Set the</em> <code>required</code> <em>attribute of the argument.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">required</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>value</code> The attribute value (default: <code>true</code>). </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument is configured to suppress argument/group checks. </li>
+</ul>
+<hr>
+
+<h3 id="function-suppress_arg_checks">function suppress_arg_checks</h3>
+<p><em>Enable/disable suppressing argument checks for other arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">suppress_arg_checks</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>value</code> The attribute value (default: <code>true</code>). </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument is configured to be required. </li>
+</ul>
+<hr>
+
+<h3 id="function-suppress_group_checks">function suppress_group_checks</h3>
+<p><em>Enable/disable suppressing argument group checks.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">suppress_group_checks</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>value</code> The attribute value (default: <code>true</code>). </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument is configured to be required. </li>
+</ul>
+<hr>
+
+<h3 id="function-greedy">function greedy</h3>
+<p><em>Set the</em> <code>greedy</code> <em>attribute of the argument.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">greedy</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>value</code> The attribute value (default: <code>true</code>). </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-nargs-13">function nargs [1/3]</h3>
+<p><em>Set the nargs range for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">nargs</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nargs</span><span class="o">::</span><span class="n">range</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">range</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>range</code> The attribute value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-nargs-23">function nargs [2/3]</h3>
+<p><em>Set the nargs range for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">nargs</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">count_type</span><span class="w"> </span><span class="n">n</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>n</code> The exact bound for the nargs range attribute. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-nargs-33">function nargs [3/3]</h3>
+<p><em>Set the nargs range for the optional argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">nargs</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">count_type</span><span class="w"> </span><span class="n">lower</span><span class="p">,</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">count_type</span><span class="w"> </span><span class="n">upper</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>lower</code> The lower bound for the nargs range attribute. </li>
+<li><code>upper</code> The upper bound for the nargs range attribute. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-actions-12">function actions [1/2]</h3>
+<p><em>Set multiple</em> <em>value</em> <em>actions for the argument.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_action_category</span><span class="w"> </span><span class="n">AC</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Fs</span><span class="o">&gt;</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">actions</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="n">Fs</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">value_actions</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>AC</code> The action category type (defaults to <code>argon::action::value</code>). </li>
+<li><code>Fs</code> The raw callable types. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>value_actions</code> A variadic list of callables to be executed sequentially after the argument's value is parsed. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-actions-22">function actions [2/2]</h3>
+<p><em>Set multiple</em> <em>on-flag</em> <em>actions for the argument.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_action_category</span><span class="w"> </span><span class="n">AC</span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">c_state_action</span><span class="p">...</span><span class="w"> </span><span class="n">Fs</span><span class="o">&gt;</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">actions</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">Fs</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">state_actions</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>AC</code> The action category type (must be explicitly set to <code>argon::action::on_flag</code>). </li>
+<li><code>Fs</code> The types of the state action callables or predefined action tags. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>state_actions</code> A variadic list of predefined tags (e.g., <code>action::discard_parsed</code>, <code>action::store</code>) or generic invocable callables. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only for optional arguments. </p>
+<p><strong>Note:</strong></p>
+<p>On-flag actions are executed immediately after parsing the argument's flag, before parsing any subsequent values. </p>
+<hr>
+
+<h3 id="function-negative">function negative</h3>
+<p><em>Set the negative prefix and associated state actions for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_state_action</span><span class="p">...</span><span class="w"> </span><span class="n">Actions</span><span class="o">&gt;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">negative</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">prefix</span><span class="p">,</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span><span class="n">Actions</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">state_actions</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>Actions</code> The types of the state action callables or predefined action tags. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>prefix</code> The negative prefix string (e.g., "no-", "disable-"). </li>
+<li><code>state_actions</code> A variadic list of predefined tags (like <code>action::discard_parsed</code>) or generic invocable callables executed when the negative flag is used. If left empty, sensible defaults are automatically applied. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>If no actions are provided, the default behavior is storing the logical inverse of the positive flag for booleans (via <code>action::discard_parsed</code> and <code>action::store</code>), and clearing all values (via <code>action::discard_all</code>) for others. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only for optional arguments. </p>
+<hr>
+
+<h3 id="function-choices-13">function choices [1/3]</h3>
+<p><em>Add the choices for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">CR</span><span class="o">&gt;</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">choices</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">choices</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>CR</code> The choices range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>choices</code> The range of valid choices for the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if: </p>
+<p><strong>Note:</strong></p>
+<ul>
+<li><code>value_type</code> must not be <code>none_type</code> and must be equality comparable </li>
+</ul>
+<p><strong>Note:</strong></p>
+<ul>
+<li><code>CR</code> must be a range such that its value type is convertible to the argument's <code>value_type</code> </li>
+</ul>
+<hr>
+
+<h3 id="function-choices-23">function choices [2/3]</h3>
+<p><em>Add the choices for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">choices</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">choices</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>choices</code> The list of valid choices for the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code> and is equality comparable. </p>
+<hr>
+
+<h3 id="function-choices-33">function choices [3/3]</h3>
+<p><em>Add the choices for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">choices</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">convertible_to</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">choices</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>Args</code> The types of the choices. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>choices</code> The list of valid choices for the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code> and is equality comparable. </p>
+<hr>
+
+<h3 id="function-default_values-13">function default_values [1/3]</h3>
+<p><em>Add default values for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">CR</span><span class="o">&gt;</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">default_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The default values to add. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Attention:</strong></p>
+<p>Setting the default values resets the <code>required</code> attribute to <code>false</code>. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-default_values-23">function default_values [2/3]</h3>
+<p><em>Add default values for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">default_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The default values to add. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Attention:</strong></p>
+<p>Setting the default values resets the <code>required</code> attribute to <code>false</code>. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-default_values-33">function default_values [3/3]</h3>
+<p><em>Add default values for the argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">default_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">convertible_to</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The default values to add. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument instance. </p>
+<p><strong>Attention:</strong></p>
+<p>Setting the default values resets the <code>required</code> attribute to <code>false</code>. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-implicit_values-13">function implicit_values [1/3]</h3>
+<p><em>Add implicit values for the optional argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">CR</span><span class="o">&gt;</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">implicit_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CR</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>CR</code> The choices range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The range of implicit values to set. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the optional argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only for optional arguments and if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-implicit_values-23">function implicit_values [2/3]</h3>
+<p><em>Add implicit values for the optional argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">implicit_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The initializer list of implicit values to set. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the optional argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only for optional arguments and if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-implicit_values-33">function implicit_values [3/3]</h3>
+<p><em>Add a implicit values for the optional argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">implicit_values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">convertible_to</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">values</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>values</code> The implicit values to set. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the optional argument instance. </p>
+<p><strong>Note:</strong></p>
+<p>The method is enabled only for optional arguments and if <code>value_type</code> is not <code>none_type</code>. </p>
+<hr>
+
+<h3 id="function-is_used">function is_used</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">is_used</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument is used, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-is_used"><em>argon::argument_base::is_used</em></a></p>
+<hr>
+
+<h3 id="function-count">function count</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The number of times the argument has been used. </p>
+<p><strong>Note:</strong></p>
+<ul>
+<li>For positional arguments, the count is either <code>0</code> (not used) or <code>1</code> (used). </li>
+</ul>
+<p><strong>Note:</strong></p>
+<ul>
+<li>For optional arguments, the count reflects the number of times the argument's flag has been used. </li>
+</ul>
+<p>Implements <a href="../classargon_1_1argument__base/#function-count"><em>argon::argument_base::count</em></a></p>
+<hr>
+
+<h3 id="function-has_value">function has_value</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">has_value</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument has a value, <code>false</code> otherwise. </p>
+<p><strong>Note:</strong></p>
+<p>An argument is considered to have a value if it has parsed values or predefined values (default/implicit). </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-has_value"><em>argon::argument_base::has_value</em></a></p>
+<hr>
+
+<h3 id="function-has_parsed_values">function has_parsed_values</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">has_parsed_values</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if parsed values are available for the argument, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-has_parsed_values"><em>argon::argument_base::has_parsed_values</em></a></p>
+<hr>
+
+<h3 id="function-has_predefined_values">function has_predefined_values</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">has_predefined_values</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument has predefined values, <code>false</code> otherwise. </p>
+<p>Implements <a href="../classargon_1_1argument__base/#function-has_predefined_values"><em>argon::argument_base::has_predefined_values</em></a></p>
+<hr>
+
+<h3 id="function-value">function value</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">argument_result_type</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>Reference to the stored value of the argument. </p>
+<p><strong>Note:</strong></p>
+<p>If multiple values are available, the first one is returned. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><code>std::logic_error</code> if no values are available. </li>
+</ul>
+<p>Implements <a href="../classargon_1_1typed__argument__base/#function-value"><em>argon::typed_argument_base::value</em></a></p>
+<hr>
+
+<h3 id="function-value_or">function value_or</h3>
+<p><em>Get the value of the argument, if it has any, or a fallback value, if not.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">convertible_to</span><span class="o">&lt;</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">value_type</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">value_or</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="w">    </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">fallback_value</span>
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>U</code> The fallback value type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>fallback_value</code> The fallback value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The value of the argument. </p>
+<hr>
+
+<h3 id="function-values">function values</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument</span><span class="o">::</span><span class="n">values</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>Reference to the vector of parsed values for the argument. </p>
+<p>Implements <a href="../classargon_1_1typed__argument__base/#function-values"><em>argon::typed_argument_base::values</em></a></p>
+<hr>
+
+<hr />
+<p>The documentation for this class was generated from the following file <code>include/argon/argument.hpp</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../scripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

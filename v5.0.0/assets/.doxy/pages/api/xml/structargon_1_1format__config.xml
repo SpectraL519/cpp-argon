@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1format__config" kind="struct" language="C++" prot="public">
+    <compoundname>argon::format_config</compoundname>
+    <includes refid="types_8hpp" local="no">argon/types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1format__config_1a3e5e8a9b24857ebed449009bb6401fa8" prot="public" static="no" mutable="no">
+        <type>std::uint8_t</type>
+        <definition>std::uint8_t argon::format_config::indent_width</definition>
+        <argsstring></argsstring>
+        <name>indent_width</name>
+        <qualifiedname>argon::format_config::indent_width</qualifiedname>
+        <initializer>= 2u</initializer>
+        <briefdescription>
+<para>The number of spaces to prepend to sections. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="65" column="18" bodyfile="include/argon/types.hpp" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1format__config_1acb9b6178b4c8affa4caded36ddfeb552" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t argon::format_config::max_line_width</definition>
+        <argsstring></argsstring>
+        <name>max_line_width</name>
+        <qualifiedname>argon::format_config::max_line_width</qualifiedname>
+        <initializer>=
+        120ull</initializer>
+        <briefdescription>
+<para>The maximum line width for text wrapping (0 disables wrapping). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="66" column="17" bodyfile="include/argon/types.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1format__config_1abeba9a55176adb187e1c892def3fac62" prot="public" static="no" mutable="no">
+        <type><ref refid="structargon_1_1text__style" kindref="compound">text_style</ref></type>
+        <definition>text_style argon::format_config::base_style</definition>
+        <argsstring></argsstring>
+        <name>base_style</name>
+        <qualifiedname>argon::format_config::base_style</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Style applied to general help text and descriptions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="69" column="16" bodyfile="include/argon/types.hpp" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1format__config_1a0a87bc79faf003f71617f3b7dd95043d" prot="public" static="no" mutable="no">
+        <type><ref refid="structargon_1_1text__style" kindref="compound">text_style</ref></type>
+        <definition>text_style argon::format_config::header_style</definition>
+        <argsstring></argsstring>
+        <name>header_style</name>
+        <qualifiedname>argon::format_config::header_style</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Style applied to section headers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="70" column="16" bodyfile="include/argon/types.hpp" bodystart="70" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1format__config_1a32a1f1f38955c2c86eb5ceec582bea76" prot="public" static="no" mutable="no">
+        <type><ref refid="structargon_1_1text__style" kindref="compound">text_style</ref></type>
+        <definition>text_style argon::format_config::arg_style</definition>
+        <argsstring></argsstring>
+        <name>arg_style</name>
+        <qualifiedname>argon::format_config::arg_style</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Style applied to argument and subparser names. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="71" column="16" bodyfile="include/argon/types.hpp" bodystart="71" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1format__config_1ac331b860c550031d029954e12d11de8c" prot="public" static="no" mutable="no">
+        <type><ref refid="structargon_1_1text__style" kindref="compound">text_style</ref></type>
+        <definition>text_style argon::format_config::param_style</definition>
+        <argsstring></argsstring>
+        <name>param_style</name>
+        <qualifiedname>argon::format_config::param_style</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Style applied to argument parameter metadata. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="72" column="16" bodyfile="include/argon/types.hpp" bodystart="72" bodyend="72"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Configuration options for formatting the parser&apos;s help output. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>argon::format_config</label>
+        <link refid="structargon_1_1format__config"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>arg_style</edgelabel>
+          <edgelabel>base_style</edgelabel>
+          <edgelabel>header_style</edgelabel>
+          <edgelabel>param_style</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>argon::text_style</label>
+        <link refid="structargon_1_1text__style"/>
+      </node>
+    </collaborationgraph>
+    <location file="include/argon/types.hpp" line="64" column="1" bodyfile="include/argon/types.hpp" bodystart="64" bodyend="73"/>
+    <listofallmembers>
+      <member refid="structargon_1_1format__config_1a32a1f1f38955c2c86eb5ceec582bea76" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>arg_style</name></member>
+      <member refid="structargon_1_1format__config_1abeba9a55176adb187e1c892def3fac62" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>base_style</name></member>
+      <member refid="structargon_1_1format__config_1a0a87bc79faf003f71617f3b7dd95043d" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>header_style</name></member>
+      <member refid="structargon_1_1format__config_1a3e5e8a9b24857ebed449009bb6401fa8" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>indent_width</name></member>
+      <member refid="structargon_1_1format__config_1acb9b6178b4c8affa4caded36ddfeb552" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>max_line_width</name></member>
+      <member refid="structargon_1_1format__config_1ac331b860c550031d029954e12d11de8c" prot="public" virt="non-virtual"><scope>argon::format_config</scope><name>param_style</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

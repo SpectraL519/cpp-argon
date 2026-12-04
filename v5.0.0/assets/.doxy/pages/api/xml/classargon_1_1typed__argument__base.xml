@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classargon_1_1typed__argument__base" kind="class" language="C++" prot="public" abstract="yes">
+    <compoundname>argon::typed_argument_base</compoundname>
+    <basecompoundref refid="classargon_1_1argument__base" prot="public" virt="non-virtual">argon::argument_base</basecompoundref>
+    <derivedcompoundref refid="classargon_1_1argument" prot="public" virt="non-virtual">argon::argument&lt; ArgT, T &gt;</derivedcompoundref>
+    <includes refid="argument__base_8hpp" local="no">argon/argument_base.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>traits::c_argument_value_type</type>
+        <declname>T</declname>
+        <defname>T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classargon_1_1typed__argument__base_1a6d5b57f3d96073b018e7f9a35440abe0" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type><ref refid="traits_8hpp_1a00c9d2e476e59310593683f2d2d01f41" kindref="member">traits::argument_result_type</ref>&lt; T &gt;</type>
+        <definition>virtual traits::argument_result_type&lt; T &gt; argon::typed_argument_base&lt; T &gt;::value</definition>
+        <argsstring>() const =0</argsstring>
+        <name>value</name>
+        <qualifiedname>argon::typed_argument_base::value</qualifiedname>
+        <reimplementedby refid="classargon_1_1argument_1a281cc1fef58d4f6c94dae82104e7e155">value</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the stored value of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_base.hpp" line="108" column="42"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1typed__argument__base_1a82034a6261a172143f63dd667c982905" prot="public" static="no" const="yes" explicit="no" inline="no" virt="pure-virtual">
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>virtual const std::vector&lt; T &gt; &amp; argon::typed_argument_base&lt; T &gt;::values</definition>
+        <argsstring>() const =0</argsstring>
+        <name>values</name>
+        <qualifiedname>argon::typed_argument_base::values</qualifiedname>
+        <reimplementedby refid="classargon_1_1argument_1a37076f081aa3d18826c97b1e81cf4e57">values</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the vector of parsed values of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_base.hpp" line="111" column="31"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Strongly-typed intermediate argument interface. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>argon::argument&lt; ArgT, T &gt;</label>
+        <link refid="classargon_1_1argument"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>argon::argument_base</label>
+        <link refid="classargon_1_1argument__base"/>
+      </node>
+      <node id="1">
+        <label>argon::typed_argument_base&lt; T &gt;</label>
+        <link refid="classargon_1_1typed__argument__base"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>argon::argument_base</label>
+        <link refid="classargon_1_1argument__base"/>
+      </node>
+      <node id="1">
+        <label>argon::typed_argument_base&lt; T &gt;</label>
+        <link refid="classargon_1_1typed__argument__base"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/argon/argument_base.hpp" line="105" column="1" bodyfile="include/argon/argument_base.hpp" bodystart="105" bodyend="112"/>
+    <listofallmembers>
+      <member refid="classargon_1_1argument__base_1af51adc2abc1dc0723ac79357edcb2bbb" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>count</name></member>
+      <member refid="classargon_1_1argument__base_1ab8b3f678a1cd178c62cc4c9f885abff5" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>has_parsed_values</name></member>
+      <member refid="classargon_1_1argument__base_1a6b181eef0935241e0bfb67926ce6a740" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>has_predefined_values</name></member>
+      <member refid="classargon_1_1argument__base_1ab0790653c1c625caf583e96308200cde" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>has_value</name></member>
+      <member refid="classargon_1_1argument__base_1a7334857070a8a5daceb05d102031a82f" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>help</name></member>
+      <member refid="classargon_1_1argument__base_1a210ecfec3b89319862e02448740e3e0d" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>help_builder</name></member>
+      <member refid="classargon_1_1argument__base_1ace252104f0b91dab2d4413c3e19b6010" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_greedy</name></member>
+      <member refid="classargon_1_1argument__base_1a2bfc22d6529b49296f60354b04663370" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_hidden</name></member>
+      <member refid="classargon_1_1argument__base_1ad85b811867eacd3a28dde0398f8b8206" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_optional</name></member>
+      <member refid="classargon_1_1argument__base_1a2db0b614cfe795c86a04636e0e6e4c9b" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_positional</name></member>
+      <member refid="classargon_1_1argument__base_1a6ccc3525f8f3c928adcf08a880882641" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_required</name></member>
+      <member refid="classargon_1_1argument__base_1ac7fc46e7a312a1d8b7dea9b6ab967087" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>is_used</name></member>
+      <member refid="classargon_1_1argument__base_1a3aa6a582773564f4c9edc966cc846ea1" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>mark_negative_used</name></member>
+      <member refid="classargon_1_1argument__base_1a4ef8f2a2be245e5ab012046c482d4a59" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>mark_used</name></member>
+      <member refid="classargon_1_1argument__base_1af773069f7a26df22deb7de35d73aff57" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>name</name></member>
+      <member refid="classargon_1_1argument__base_1aa7a4080d4134fb6b44056a1d1b71b56d" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>nvalues_ordering</name></member>
+      <member refid="classargon_1_1argument__base_1a69b60ca7c747de5010c15766fea47115" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>reset</name></member>
+      <member refid="classargon_1_1argument__base_1a1fbc006874ecb9a3177fce55914f9475" prot="protected" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>set_value</name></member>
+      <member refid="classargon_1_1argument__base_1aa50363bfa2a7c1cb5565a279e4ac8587" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>suppresses_arg_checks</name></member>
+      <member refid="classargon_1_1argument__base_1ae3f932a111c9737b500b593fd880ab8c" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>suppresses_group_checks</name></member>
+      <member refid="classargon_1_1typed__argument__base_1a6d5b57f3d96073b018e7f9a35440abe0" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>value</name></member>
+      <member refid="classargon_1_1typed__argument__base_1a82034a6261a172143f63dd667c982905" prot="public" virt="pure-virtual"><scope>argon::typed_argument_base</scope><name>values</name></member>
+      <member refid="classargon_1_1argument__base_1a7bf6556265dcbe94962d5797957e3ccf" prot="public" virt="virtual"><scope>argon::typed_argument_base</scope><name>~argument_base</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

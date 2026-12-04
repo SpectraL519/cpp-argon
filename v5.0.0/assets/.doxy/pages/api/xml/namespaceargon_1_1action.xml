@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon_1_1action" kind="namespace" language="C++">
+    <compoundname>argon::action</compoundname>
+    <innerclass refid="structargon_1_1action_1_1discard__all__t" prot="public">argon::action::discard_all_t</innerclass>
+    <innerclass refid="structargon_1_1action_1_1discard__parsed__t" prot="public">argon::action::discard_parsed_t</innerclass>
+    <innerclass refid="structargon_1_1action_1_1on__flag" prot="public">argon::action::on_flag</innerclass>
+    <innerclass refid="structargon_1_1action_1_1store__t" prot="public">argon::action::store_t</innerclass>
+    <innerclass refid="structargon_1_1action_1_1value" prot="public">argon::action::value</innerclass>
+    <innernamespace refid="namespaceargon_1_1action_1_1util">argon::action::util</innernamespace>
+    <sectiondef kind="var">
+      <member refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kind="variable"><name>discard_parsed</name></member>
+      <member refid="group__argon-actions_1ga0bfc3603e18d8087125c332694892131" kind="variable"><name>discard_all</name></member>
+    </sectiondef>
+    <sectiondef kind="func">
+      <member refid="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" kind="function"><name>store</name></member>
+      <member refid="group__argon-actions_1ga8f52577799e91c1aacae1455de7f5f01" kind="function"><name>store</name></member>
+      <member refid="group__argon-actions_1gaa2a12ca9573f1c298d13aca6d68dd192" kind="function"><name>print_help</name></member>
+      <member refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kind="function"><name>check_file_exists</name></member>
+      <member refid="group__argon-actions_1ga5d4c1fd1c09c5fc413d68edc4ec63004" kind="function"><name>gt</name></member>
+      <member refid="group__argon-actions_1ga2267921b4d05db28e42209f395cbaaa8" kind="function"><name>geq</name></member>
+      <member refid="group__argon-actions_1ga1ee526069344431a5759a9c9aed9b40e" kind="function"><name>lt</name></member>
+      <member refid="group__argon-actions_1ga85581eac1a60571aafc3b25deceac352" kind="function"><name>leq</name></member>
+      <member refid="group__argon-actions_1ga79791b752bde27c1a07171320a0131b9" kind="function"><name>within</name></member>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/predefined.hpp" line="20" column="1"/>
+  </compounddef>
+</doxygen>

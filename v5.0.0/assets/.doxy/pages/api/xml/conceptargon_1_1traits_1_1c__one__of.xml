@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__one__of" kind="concept">
+    <compoundname>argon::traits::c_one_of</compoundname>
+    <includes refid="traits_8hpp" local="no">argon/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Types</declname>
+        <defname>Types</defname>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T, typename... Types&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__one__of" kindref="compound">argon::traits::c_one_of</ref> =  std::disjunction_v&lt;std::is_same&lt;T, Types&gt;...&gt;    </initializer>
+    <briefdescription>
+<para>Validates that <computeroutput>T</computeroutput> is the same as one of the types defined by <computeroutput>Types</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to check. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Types</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The valid types to compare against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="include/argon/traits.hpp" line="71" column="1"/>
+  </compounddef>
+</doxygen>

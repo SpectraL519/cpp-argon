@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__readable" kind="concept">
+    <compoundname>argon::traits::c_readable</compoundname>
+    <includes refid="traits_8hpp" local="no">argon/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__readable" kindref="compound">argon::traits::c_readable</ref> =  requires(T value, std::istream&amp; input_stream) { input_stream &gt;&gt; value; }    </initializer>
+    <briefdescription>
+<para>The concept is satisfied when <computeroutput>T</computeroutput> overloads the std::istream operator <computeroutput>&gt;&gt;</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="include/argon/traits.hpp" line="27" column="1"/>
+  </compounddef>
+</doxygen>

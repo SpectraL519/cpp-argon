@@ -1,0 +1,55 @@
+/// @file groups.dox
+/// @brief Defines custom Doxygen module groups for the CPP-ARGON documentation.
+
+/// @defgroup argon CPP-ARGON
+/// @brief The top-level module defining the C++20 command-line argument parsing library.
+///
+/// CPP-ARGON is a lightweight, concept-driven command-line argument parsing library built around
+/// modern C++20 paradigms. It provides a fluent, type-safe API for defining positional and
+/// optional arguments, organizing mutually exclusive or required argument groups, nesting
+/// hierarchical subparsers, and validating or transforming parsed values through composable
+/// actions.
+
+/// @defgroup argon-core Core Components
+/// @ingroup argon
+/// @brief Fundamental parser, argument, grouping, naming, and cardinality types.
+///
+/// This group establishes the primary user-facing interface of the library, centered around
+/// @ref argon::argument_parser "argument_parser" and @ref argon::argument "argument". It
+/// encompasses argument definitions, logical argument grouping, flag naming, value-count
+/// constraints, and the core configuration types that control parsing and help formatting.
+
+/// @defgroup argon-actions Actions
+/// @ingroup argon
+/// @brief Action category tags, predefined state/value actions, and validation factories.
+///
+/// Actions allow users to attach custom behavior directly to arguments during parsing. This module
+/// defines the action category tags for per-value callbacks and flag-triggered state changes,
+/// alongside predefined specifiers and factories for common validation and control-flow tasks.
+
+/// @defgroup argon-traits Traits & Concepts
+/// @ingroup argon
+/// @brief Type traits, template constraints, and compile-time metaprogramming utilities.
+///
+/// Encapsulating the `argon::traits` namespace, these components form the strict conceptual
+/// backbone of the library. They are used extensively to constrain template parameters, verify
+/// argument value types at compile time, and enforce valid contracts across the API.
+///
+/// @section concepts_link Detailed Concept Specifications
+/// For a detailed list of all CPP-ARGON concepts and their formal requirements, please refer to
+/// the [ARGON Concepts Documentation](concepts.md#argon-concepts-documentation) page.
+
+/// @defgroup argon-exceptions Exceptions
+/// @ingroup argon
+/// @brief Library exception hierarchy for configuration, parsing, type, and lookup errors.
+///
+/// Defines the exception types emitted by CPP-ARGON for invalid parser or argument setup,
+/// malformed command-line input, type mismatches, and missing argument lookups, all sharing a
+/// common base exception type for uniform error handling.
+
+/// @defgroup argon-util Utility
+/// @ingroup argon
+/// @brief General-purpose string, type-inspection, and helper utilities.
+///
+/// Provides lightweight, reusable helpers for string conversion, compile-time type diagnostics,
+/// and internal dispatch support across the library.

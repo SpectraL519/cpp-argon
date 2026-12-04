@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__is__none" kind="concept">
+    <compoundname>argon::traits::c_is_none</compoundname>
+    <includes refid="traits_8hpp" local="no">argon/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__is__none" kindref="compound">argon::traits::c_is_none</ref> =  std::same_as&lt;T, none_type&gt;    </initializer>
+    <briefdescription>
+<para>The concept is satisfied when <computeroutput>T</computeroutput> is <ref refid="structargon_1_1none__type" kindref="compound">argon::none_type</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="include/argon/traits.hpp" line="21" column="1"/>
+  </compounddef>
+</doxygen>

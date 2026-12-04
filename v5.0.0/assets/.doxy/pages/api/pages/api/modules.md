@@ -1,0 +1,94 @@
+
+# Modules
+
+
+Here is a list of all modules:
+
+
+* [**CPP-ARGON**](group__argon.md) _The top-level module defining the C++20 command-line argument parsing library._ 
+    
+
+    * [**Actions**](group__argon-actions.md) _Action category tags, predefined state/value actions, and validation factories._ 
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    * [**Core Components**](group__argon-core.md) _Fundamental parser, argument, grouping, naming, and cardinality types._ 
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    * [**Exceptions**](group__argon-exceptions.md) _Library exception hierarchy for configuration, parsing, type, and lookup errors._ 
+        
+
+
+
+
+
+
+
+
+    * [**Traits & Concepts**](group__argon-traits.md) _Type traits, template constraints, and compile-time metaprogramming utilities._ 
+        
+
+
+
+
+
+
+
+
+    * [**Utility**](group__argon-util.md) _General-purpose string, type-inspection, and helper utilities._ 
+        
+
+
+
+
+
+
+
+
+
+
+
+

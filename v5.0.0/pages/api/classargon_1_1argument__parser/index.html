@@ -1,0 +1,3340 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Lightweight and feature-rich command-line argument parsing library for C++20">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../img/cpp-argon-hex.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Class argon::argument_parser - CPP-ARGON Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010m-12%206%206-6-6-6-1.4%201.4%204.6%204.6-4.6%204.6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../style/logo.css">
+    
+      <link rel="stylesheet" href="../../../style/theme.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#class-argonargument_parser" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="CPP-ARGON Documentation" class="md-header__button md-logo" aria-label="CPP-ARGON Documentation" data-md-component="logo">
+      
+  <img src="../../../img/cpp-argon-hex.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CPP-ARGON Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Class argon::argument_parser
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-2.69L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2c-1.05 0-2.05.16-3 .46 4.06 1.27 7 5.04 7 9.54s-2.94 8.27-7 9.54c.95.3 1.95.46 3 .46a10 10 0 0 0 10-10A10 10 0 0 0 9 2"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SpectraL519/cpp-argon" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../argon/quick_start/" class="md-tabs__link">
+          
+  
+  
+  ARGON
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../annotated/" class="md-tabs__link">
+          
+  
+  
+  API Index
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../license/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="CPP-ARGON Documentation" class="md-nav__button md-logo" aria-label="CPP-ARGON Documentation" data-md-component="logo">
+      
+  <img src="../../../img/cpp-argon-hex.png" alt="logo">
+
+    </a>
+    CPP-ARGON Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SpectraL519/cpp-argon" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ARGON
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ARGON
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/quick_start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/parser_cfg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parser Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/arguments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defining Arguments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/groups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argument Groups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/parsing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parsing & Values
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../argon/subparsers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subparsers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-traits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traits & Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-util/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../group__argon-exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Index
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Index
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../annotated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes & Structs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Class Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-static-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#detailed-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Description
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detailed Description">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Usage:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-argument_parser-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument_parser [1/5]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument_parser-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument_parser [2/5]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument_parser-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument_parser [3/5]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument_parser-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument_parser [4/5]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument_parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ~argument_parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-full_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function full_name
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-version-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function version [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-version-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function version [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-description-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function description [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-description-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function description [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-verbose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function verbose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_verbose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_verbose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-unknown_arguments_policy-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function unknown_arguments_policy [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-unknown_arguments_policy-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function unknown_arguments_policy [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-flag_char-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function flag_char [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-flag_char-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function flag_char [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-formatting-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function formatting [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-formatting-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function formatting [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-handler-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function handler [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-handler-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function handler [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_arguments-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_arguments [1/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_arguments-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_arguments [2/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-default_arguments-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function default_arguments [3/3]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_positional_argument-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_positional_argument [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_positional_argument-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_positional_argument [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_optional_argument-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_optional_argument [1/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_optional_argument-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_optional_argument [2/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_optional_argument-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_optional_argument [3/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_optional_argument-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_optional_argument [4/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_flag-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_flag [1/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_flag-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_flag [2/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_flag-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_flag [3/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_flag-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_flag [4/4]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-argument" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function argument
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-group-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function group [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-group-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function group [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-add_subparser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function add_subparser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-subparser-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function subparser [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-subparser-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function subparser [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-parse_args-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function parse_args [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-parse_args-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function parse_args [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-try_parse_args-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function try_parse_args [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-try_parse_args-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function try_parse_args [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-parse_known_args-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function parse_known_args [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-parse_known_args-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function parse_known_args [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-try_parse_known_args-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function try_parse_known_args [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-try_parse_known_args-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function try_parse_known_args [2/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-invoked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function invoked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-finalized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function finalized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-resolved_parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function resolved_parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-is_used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function is_used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-has_value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function has_value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function count
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-value_or" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function value_or
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function reset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-print_help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function print_help
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-print_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function print_version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-static-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Static Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Static Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-assign_char" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function assign_char
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#friends-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Friends Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Friends Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#friend-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        friend operator&lt;&lt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="class-argonargument_parser">Class argon::argument_parser</h1>
+<p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceargon/"><strong>argon</strong></a> <strong>&gt;</strong> <a href="./"><strong>argument_parser</strong></a></p>
+<p><em>The main argument parser class.</em> <a href="#detailed-description">More...</a></p>
+<ul>
+<li><code>#include &lt;argon/argument_parser.hpp&gt;</code></li>
+</ul>
+<h2 id="public-functions">Public Functions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument_parser-15"><strong>argument_parser</strong></a> (const <a href="./"><strong>argument_parser</strong></a> &amp;) = delete<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator"><strong>operator=</strong></a> (const <a href="./"><strong>argument_parser</strong></a> &amp;) = delete<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument_parser-25"><strong>argument_parser</strong></a> (<a href="./"><strong>argument_parser</strong></a> &amp;&amp;) = delete<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator=</strong></a> (<a href="./"><strong>argument_parser</strong></a> &amp;&amp;) = delete<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument_parser-35"><strong>argument_parser</strong></a> (const std::string_view name) <br><em>Constructs a parser with the given name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument_parser-45"><strong>argument_parser</strong></a> (<a href="../structargon_1_1dynamic__name__t/"><strong>dynamic_name_t</strong></a>) <br><em>Constructs a parser with the name dynamically deduced from argv[0].</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#function-argument_parser"><strong>~argument_parser</strong></a> () = default<br></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::string_view</td>
+<td style="text-align: left;"><a href="#function-name"><strong>name</strong></a> () noexcept const<br><em>Returns the parser's name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::string_view</td>
+<td style="text-align: left;"><a href="#function-full_name"><strong>full_name</strong></a> () noexcept const<br><em>Returns the parser's full name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-version-12"><strong>version</strong></a> (std::string_view version) <br><em>Set the program version.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::string &amp;</td>
+<td style="text-align: left;"><a href="#function-version-22"><strong>version</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-description-12"><strong>description</strong></a> (std::string_view description) noexcept<br><em>Set the program description.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::string &amp;</td>
+<td style="text-align: left;"><a href="#function-description-22"><strong>description</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-verbose"><strong>verbose</strong></a> (const bool v=true) noexcept<br><em>Set the verbosity mode.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-is_verbose"><strong>is_verbose</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-unknown_arguments_policy-12"><strong>unknown_arguments_policy</strong></a> (const <a href="../group__argon-core/#enum-unknown_policy"><strong>unknown_policy</strong></a> policy) noexcept<br><em>Set the unknown argument flags handling policy.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../group__argon-core/#enum-unknown_policy"><strong>unknown_policy</strong></a></td>
+<td style="text-align: left;"><a href="#function-unknown_arguments_policy-22"><strong>unknown_arguments_policy</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-flag_char-12"><strong>flag_char</strong></a> (const char chr) <br><em>Set the flag character.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">char</td>
+<td style="text-align: left;"><a href="#function-flag_char-22"><strong>flag_char</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-formatting-12"><strong>formatting</strong></a> (const <a href="../structargon_1_1format__config/"><strong>format_config</strong></a> &amp; cfg) noexcept<br><em>Set the formatting configuration for the help output.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const <a href="../structargon_1_1format__config/"><strong>format_config</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-formatting-22"><strong>formatting</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-handler-12"><strong>handler</strong></a> (std::function&lt; void(<a href="./"><strong>argument_parser</strong></a> &amp;)&gt; fn) noexcept<br><em>Set a handler callback to be invoked automatically after parsing finishes for this parser.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::function&lt; void(<a href="./"><strong>argument_parser</strong></a> &amp;)&gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-handler-22"><strong>handler</strong></a> () noexcept const<br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_arguments-13"><strong>default_arguments</strong></a> (const ArgvRange &amp; arg_discriminators) noexcept<br><em>Add default arguments to the argument parser.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_arguments-23"><strong>default_arguments</strong></a> (const std::initializer_list&lt; <a href="../group__argon-core/#enum-default_argument"><strong>default_argument</strong></a> &gt; &amp; arg_discriminators) noexcept<br><em>Add default arguments to the argument parser.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-default_arguments-33"><strong>default_arguments</strong></a> (const std::same_as&lt; <a href="../group__argon-core/#enum-default_argument"><strong>default_argument</strong></a> &gt; auto... arg_discriminators) noexcept<br><em>Add default arguments to the argument parser.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-positional_argument"><strong>positional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_positional_argument-12"><strong>add_positional_argument</strong></a> (const std::string_view base_name) <br><em>Adds a positional argument to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-positional_argument"><strong>positional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_positional_argument-22"><strong>add_positional_argument</strong></a> (<a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp; group, const std::string_view base_name) <br><em>Adds a positional argument to the parser's configuration and binds it to the given group.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_optional_argument-14"><strong>add_optional_argument</strong></a> (const std::string_view base_name, const <a href="../group__argon-core/#enum-argument_name_discriminator"><strong>argument_name_discriminator</strong></a> name_discr=n_primary) <br><em>Adds an optional argument to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_optional_argument-24"><strong>add_optional_argument</strong></a> (const std::string_view base_primary_name, const std::string_view base_secondary_name) <br><em>Adds an optional argument to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_optional_argument-34"><strong>add_optional_argument</strong></a> (<a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp; group, const std::string_view base_name, const <a href="../group__argon-core/#enum-argument_name_discriminator"><strong>argument_name_discriminator</strong></a> name_discr=n_primary) <br><em>Adds an optional argument to the parser's configuration and binds it to the given group.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_optional_argument-44"><strong>add_optional_argument</strong></a> (<a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp; group, const std::string_view base_primary_name, const std::string_view base_secondary_name) <br><em>Adds an optional argument to the parser's configuration and binds it to the given group.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; bool &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_flag-14"><strong>add_flag</strong></a> (const std::string_view base_name, const <a href="../group__argon-core/#enum-argument_name_discriminator"><strong>argument_name_discriminator</strong></a> name_discr=n_primary) <br><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; bool &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_flag-24"><strong>add_flag</strong></a> (const std::string_view base_primary_name, const std::string_view base_secondary_name) <br><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; bool &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_flag-34"><strong>add_flag</strong></a> (<a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp; group, const std::string_view base_name, const <a href="../group__argon-core/#enum-argument_name_discriminator"><strong>argument_name_discriminator</strong></a> name_discr=n_primary) <br><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration and binds it to the given group.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon/#typedef-optional_argument"><strong>optional_argument</strong></a>&lt; bool &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-add_flag-44"><strong>add_flag</strong></a> (<a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp; group, const std::string_view base_primary_name, const std::string_view base_secondary_name) <br><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration and binds it to the given group.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const <a href="../classargon_1_1argument__base/"><strong>argument_base</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-argument"><strong>argument</strong></a> (std::string_view arg_name) const<br><em>Retrieves an argument's base configuration interface by its name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-add_group"><strong>add_group</strong></a> (const std::string_view name) noexcept<br><em>Adds an argument group with the given name to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-group-12"><strong>group</strong></a> (std::string_view name) <br><em>Retrieves an argument group by its name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const <a href="../classargon_1_1argument__group/"><strong>argument_group</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-group-22"><strong>group</strong></a> (std::string_view name) const<br><em>Retrieves an argument group by its name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-add_subparser"><strong>add_subparser</strong></a> (const std::string_view name) <br><em>Adds an subparser with the given name to the parser's configuration.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-subparser-12"><strong>subparser</strong></a> (std::string_view name) <br><em>Retrieves a subparser by its name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const <a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-subparser-22"><strong>subparser</strong></a> (std::string_view name) const<br><em>Retrieves a subparser by its name.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-parse_args-12"><strong>parse_args</strong></a> (int argc, char * argv) <br><em>Parses the command-line arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-parse_args-22"><strong>parse_args</strong></a> (const ArgvRange &amp; argv_rng) <br><em>Parses the command-line arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-try_parse_args-12"><strong>try_parse_args</strong></a> (int argc, char * argv) <br><em>Parses the command-line arguments and exits on error.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-try_parse_args-22"><strong>try_parse_args</strong></a> (const ArgvRange &amp; argv_rng) <br><em>Parses the command-line arguments and exits on error.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::vector&lt; std::string &gt;</td>
+<td style="text-align: left;"><a href="#function-parse_known_args-12"><strong>parse_known_args</strong></a> (int argc, char * argv) <br><em>Parses the known command-line arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::vector&lt; std::string &gt;</td>
+<td style="text-align: left;"><a href="#function-parse_known_args-22"><strong>parse_known_args</strong></a> (const ArgvRange &amp; argv_rng) <br><em>Parses the known command-line arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::vector&lt; std::string &gt;</td>
+<td style="text-align: left;"><a href="#function-try_parse_known_args-12"><strong>try_parse_known_args</strong></a> (int argc, char * argv) <br><em>Parses the known command-line arguments and exits on error.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::vector&lt; std::string &gt;</td>
+<td style="text-align: left;"><a href="#function-try_parse_known_args-22"><strong>try_parse_known_args</strong></a> (const ArgvRange &amp; argv_rng) <br><em>Parses known the command-line arguments and exits on error.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-invoked"><strong>invoked</strong></a> () noexcept const<br><em>Check whether this parser was invoked.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-finalized"><strong>finalized</strong></a> () noexcept const<br><em>Check whether the parser has finalized parsing its own arguments.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="./"><strong>argument_parser</strong></a> &amp;</td>
+<td style="text-align: left;"><a href="#function-resolved_parser"><strong>resolved_parser</strong></a> () noexcept<br><em>Returns the</em> <em>deepest invoked parser</em> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-is_used"><strong>is_used</strong></a> (std::string_view arg_name) const<br><em>Check if a specific argument was used in the command-line.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#function-has_value"><strong>has_value</strong></a> (std::string_view arg_name) const<br><em>Check if the given argument has a value.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">std::size_t</td>
+<td style="text-align: left;"><a href="#function-count"><strong>count</strong></a> (std::string_view arg_name) const<br><em>Get the given argument's usage count.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../namespaceargon_1_1traits/#typedef-argument_result_type"><strong>traits::argument_result_type</strong></a>&lt; T &gt;</td>
+<td style="text-align: left;"><a href="#function-value"><strong>value</strong></a> (std::string_view arg_name) const<br><em>Get the value of the given argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">T</td>
+<td style="text-align: left;"><a href="#function-value_or"><strong>value_or</strong></a> (std::string_view arg_name, U &amp;&amp; fallback_value) const<br><em>Get the value of the given argument, if it has any, or a fallback value, if not.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">const std::vector&lt; T &gt; &amp;</td>
+<td style="text-align: left;"><a href="#function-values"><strong>values</strong></a> (std::string_view arg_name) const<br><em>Get all values of the given argument.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-reset"><strong>reset</strong></a> () noexcept<br><em>Reset the state of the parser.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-print_help"><strong>print_help</strong></a> (const bool verbose, std::ostream &amp; os=std::cout) noexcept const<br><em>Prints the argument parser's help message to an output stream.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-print_version"><strong>print_version</strong></a> (std::ostream &amp; os=std::cout) noexcept const<br><em>Prints the argument parser's version info to an output stream.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-static-functions">Public Static Functions</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">constexpr char</td>
+<td style="text-align: left;"><a href="#function-assign_char"><strong>assign_char</strong></a> () noexcept<br></td>
+</tr>
+</tbody>
+</table>
+<h2 id="detailed-description">Detailed Description</h2>
+<p>This class provides methods to define positional and optional arguments, set parser options, and parse the command-line input.</p>
+<h3 id="basic-usage">Basic Usage:</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;argon/argument_parser.hpp&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="c1">// Create the argument parser instance</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="n">parser</span><span class="p">(</span><span class="s">"fcopy"</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">parser</span><span class="p">.</span><span class="n">version</span><span class="p">(</span><span class="s">"v0.1.0"</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">          </span><span class="p">.</span><span class="n">description</span><span class="p">(</span><span class="s">"A simple file copy utility."</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">          </span><span class="p">.</span><span class="n">default_arguments</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">            </span><span class="n">argon</span><span class="o">::</span><span class="n">default_argument</span><span class="o">::</span><span class="n">o_help</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">            </span><span class="n">argon</span><span class="o">::</span><span class="n">default_argument</span><span class="o">::</span><span class="n">o_input</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">            </span><span class="n">argon</span><span class="o">::</span><span class="n">default_argument</span><span class="o">::</span><span class="n">o_output</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">          </span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">          </span><span class="p">.</span><span class="n">verbose</span><span class="p">()</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">          </span><span class="p">.</span><span class="n">unknown_arguments_policy</span><span class="p">(</span><span class="n">argon</span><span class="o">::</span><span class="n">unknown_policy</span><span class="o">::</span><span class="n">ignore</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">          </span><span class="p">.</span><span class="n">try_parse_args</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="c1">// Access parsed argument values</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">input_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parser</span><span class="p">.</span><span class="n">value</span><span class="p">(</span><span class="s">"input"</span><span class="p">);</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">output_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parser</span><span class="p">.</span><span class="n">value</span><span class="p">(</span><span class="s">"output"</span><span class="p">);</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="c1">// Application logic here</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Copying from "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">input_file</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">output_file</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p">}</span>
+</span></code></pre></div>
+<h2 id="public-functions-documentation">Public Functions Documentation</h2>
+<h3 id="function-argument_parser-15">function argument_parser [1/5]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-operator">function operator=</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-argument_parser-25">function argument_parser [2/5]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-operator_1">function operator=</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-argument_parser-35">function argument_parser [3/5]</h3>
+<p><em>Constructs a parser with the given name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="function-argument_parser-45">function argument_parser [4/5]</h3>
+<p><em>Constructs a parser with the name dynamically deduced from argv[0].</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">explicit</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">argument_parser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">dynamic_name_t</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>tag</code> The <a href="../group__argon-core/#variable-dynamic_name"><strong>argon::dynamic_name</strong></a> tag. </li>
+</ul>
+<hr>
+
+<h3 id="function-argument_parser">function ~argument_parser</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::~</span><span class="n">argument_parser</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span>
+</span></code></pre></div>
+<hr>
+
+<h3 id="function-name">function name</h3>
+<p><em>Returns the parser's name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">name</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<hr>
+
+<h3 id="function-full_name">function full_name</h3>
+<p><em>Returns the parser's full name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">full_name</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<ul>
+<li>For top-level parsers, this is the same as the parser's name.</li>
+<li>For subparsers, the name is prefixed with its parent parser names:</li>
+</ul>
+<p>Example:
+* Top-level parser: <code>git</code>
+* Subparser: <code>git submodule</code>
+* Nested subparser : <code>git submodule init</code> </p>
+<hr>
+
+<h3 id="function-version-12">function version [1/2]</h3>
+<p><em>Set the program version.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">version</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">version</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>version</code> The version of the program. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the given version string contains whitespaces. </li>
+</ul>
+<hr>
+
+<h3 id="function-version-22">function version [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">version</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The program version if set, empty string otherwise. </p>
+<hr>
+
+<h3 id="function-description-12">function description [1/2]</h3>
+<p><em>Set the program description.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">description</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">description</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>description</code> The description of the program. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-description-22">function description [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">description</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The program description if set, empty string otherwise. </p>
+<hr>
+
+<h3 id="function-verbose">function verbose</h3>
+<p><em>Set the verbosity mode.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">verbose</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">v</span><span class="o">=</span><span class="nb">true</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Note:</strong></p>
+<p>The default verbosity mode value is <code>false</code>. </p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>v</code> The verbosity mode value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-is_verbose">function is_verbose</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">is_verbose</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The configured verbosity mode flag. </p>
+<hr>
+
+<h3 id="function-unknown_arguments_policy-12">function unknown_arguments_policy [1/2]</h3>
+<p><em>Set the unknown argument flags handling policy.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">unknown_arguments_policy</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">unknown_policy</span><span class="w"> </span><span class="n">policy</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>policy</code> The unknown arguments policy value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<p><strong>Note:</strong></p>
+<p>The default unknown arguments policy value is <code>argon::unknown_policy::fail</code>. </p>
+<hr>
+
+<h3 id="function-unknown_arguments_policy-22">function unknown_arguments_policy [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">unknown_policy</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">unknown_arguments_policy</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The configured unknown arguments policy. </p>
+<hr>
+
+<h3 id="function-flag_char-12">function flag_char [1/2]</h3>
+<p><em>Set the flag character.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">flag_char</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">chr</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>chr</code> The flag character. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the flag character is not a printable ASCII character or if any arguments have already been added to the parser. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The default flag character is -'`. </p>
+<hr>
+
+<h3 id="function-flag_char-22">function flag_char [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">flag_char</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The configured flag character. </p>
+<hr>
+
+<h3 id="function-formatting-12">function formatting [1/2]</h3>
+<p><em>Set the formatting configuration for the help output.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">formatting</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">format_config</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">cfg</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>cfg</code> The formatting configuration object. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-formatting-22">function formatting [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">format_config</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">formatting</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The configured help formatting options. </p>
+<hr>
+
+<h3 id="function-handler-12">function handler [1/2]</h3>
+<p><em>Set a handler callback to be invoked automatically after parsing finishes for this parser.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">handler</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fn</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p>When parsing completes, only the handler of the deepest invoked parser (i.e. <code>resolved_parser()</code>) is called, if defined. Passing <code>nullptr</code> or an empty <code>std::function</code> clears the handler.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>fn</code> The handler callable with signature <code>void( argument_parser &amp;)</code>. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-handler-22">function handler [2/2]</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">handler</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The configured post-parsing handler callback. </p>
+<hr>
+
+<h3 id="function-default_arguments-13">function default_arguments [1/3]</h3>
+<p><em>Add default arguments to the argument parser.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">default_argument</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ArgvRange</span><span class="o">&gt;</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">default_arguments</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ArgvRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">arg_discriminators</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgvRange</code> Type of the positional argument discriminator range. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_discriminators</code> A range of default positional argument discriminators. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p><code>arg_discriminators</code> must be a <code>std::ranges::range</code> with the <code>argon::default_argument</code> value type. </p>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-default_arguments-23">function default_arguments [2/3]</h3>
+<p><em>Add default arguments to the argument parser.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">default_arguments</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="w"> </span><span class="n">default_argument</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">arg_discriminators</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_discriminators</code> A list of default positional argument discriminators. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-default_arguments-33">function default_arguments [3/3]</h3>
+<p><em>Add default arguments to the argument parser.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">default_arguments</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">same_as</span><span class="o">&lt;</span><span class="w"> </span><span class="n">default_argument</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="k">auto</span><span class="p">...</span><span class="w"> </span><span class="n">arg_discriminators</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_discriminators</code> A list of default positional argument discriminators. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument parser. </p>
+<hr>
+
+<h3 id="function-add_positional_argument-12">function add_positional_argument [1/2]</h3>
+<p><em>Adds a positional argument to the parser's configuration.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">positional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_positional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_name</code> The base name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added positional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_positional_argument-22">function add_positional_argument [2/2]</h3>
+<p><em>Adds a positional argument to the parser's configuration and binds it to the given group.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">positional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_positional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_name</code> The base name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added positional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+<li><code>std::logic_error</code> if the argument group doesn't belong to the parser. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_optional_argument-14">function add_optional_argument [1/4]</h3>
+<p><em>Adds an optional argument to the parser's configuration.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_optional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span><span class="p">,</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_name_discriminator</span><span class="w"> </span><span class="n">name_discr</span><span class="o">=</span><span class="n">n_primary</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_name</code> The base name of the argument. </li>
+<li><code>name_discr</code> The discriminator value specifying whether the given name should be treated as primary or secondary. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added optional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_optional_argument-24">function add_optional_argument [2/4]</h3>
+<p><em>Adds an optional argument to the parser's configuration.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_optional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_primary_name</span><span class="p">,</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_secondary_name</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_primary_name</code> The base primary name of the argument. </li>
+<li><code>base_secondary_name</code> The base secondary name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added optional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_optional_argument-34">function add_optional_argument [3/4]</h3>
+<p><em>Adds an optional argument to the parser's configuration and binds it to the given group.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_optional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span><span class="p">,</span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_name_discriminator</span><span class="w"> </span><span class="n">name_discr</span><span class="o">=</span><span class="n">n_primary</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>group</code> The argument group to bind the new argument to. </li>
+<li><code>base_name</code> The base name of the argument. </li>
+<li><code>name_discr</code> The discriminator value specifying whether the given name should be treated as primary or secondary. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added optional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+<li><code>std::logic_error</code> if the argument group doesn't belong to the parser. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_optional_argument-44">function add_optional_argument [4/4]</h3>
+<p><em>Adds an optional argument to the parser's configuration and binds it to the given group.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_optional_argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_primary_name</span><span class="p">,</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_secondary_name</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>group</code> The argument group to bind the new argument to. </li>
+<li><code>base_primary_name</code> The base primary name of the argument. </li>
+<li><code>base_secondary_name</code> The base secondary name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added optional argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+<li><code>std::logic_error</code> if the argument group doesn't belong to the parser. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_flag-14">function add_flag [1/4]</h3>
+<p><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">StoreImplicitly</span><span class="o">&gt;</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_flag</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span><span class="p">,</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_name_discriminator</span><span class="w"> </span><span class="n">name_discr</span><span class="o">=</span><span class="n">n_primary</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>StoreImplicitly</code> A boolean value used as the <code>implicit_values</code> parameter of the argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The argument's <code>default_values</code> attribute will be set to <code>not StoreImplicitly</code>. </p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_name</code> The primary base name of the flag. </li>
+<li><code>name_discr</code> The discriminator value specifying whether the given name should be treated as primary or secondary. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added boolean flag argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_flag-24">function add_flag [2/4]</h3>
+<p><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">StoreImplicitly</span><span class="o">&gt;</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_flag</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_primary_name</span><span class="p">,</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_secondary_name</span>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>StoreImplicitly</code> A boolean value used as the <code>implicit_values</code> parameter of the argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The argument's <code>default_values</code> attribute will be set to <code>not StoreImplicitly</code>. </p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>base_primary_name</code> The base primary name of the flag. </li>
+<li><code>base_secondary_name</code> The base secondary name of the flag. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added boolean flag argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_flag-34">function add_flag [3/4]</h3>
+<p><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration and binds it to the given group.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">StoreImplicitly</span><span class="o">&gt;</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_flag</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_name</span><span class="p">,</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_name_discriminator</span><span class="w"> </span><span class="n">name_discr</span><span class="o">=</span><span class="n">n_primary</span>
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>StoreImplicitly</code> A boolean value used as the <code>implicit_values</code> parameter of the argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The argument's <code>default_values</code> attribute will be set to <code>not StoreImplicitly</code>. </p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>group</code> The argument group to bind the new argument to. </li>
+<li><code>base_name</code> The base name of the flag. </li>
+<li><code>name_discr</code> The discriminator value specifying whether the given name should be treated as primary or secondary. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added boolean flag argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+<li><code>std::logic_error</code> if the argument group doesn't belong to the parser. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_flag-44">function add_flag [4/4]</h3>
+<p><em>Adds a boolean flag argument (an optional argument with</em> <code>value_type = bool</code> <em>) to the parser's configuration and binds it to the given group.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">StoreImplicitly</span><span class="o">&gt;</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">optional_argument</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_flag</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_primary_name</span><span class="p">,</span>
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">base_secondary_name</span>
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>StoreImplicitly</code> A boolean value used as the <code>implicit_values</code> parameter of the argument. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p>The argument's <code>default_values</code> attribute will be set to <code>not StoreImplicitly</code>. </p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>group</code> The argument group to bind the new argument to. </li>
+<li><code>base_primary_name</code> The base primary name of the flag. </li>
+<li><code>base_secondary_name</code> The base secondary name of the flag. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added boolean flag argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the argument name is already used or if the argument name pattern is invalid. </li>
+<li><code>std::logic_error</code> if the argument group doesn't belong to the parser. </li>
+</ul>
+<hr>
+
+<h3 id="function-argument">function argument</h3>
+<p><em>Retrieves an argument's base configuration interface by its name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">argument_base</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">argument</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Constant reference to the argument base. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> if an argument with the given name cannot be found. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_group">function add_group</h3>
+<p><em>Adds an argument group with the given name to the parser's configuration.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_group</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> Name of the group. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added argument group. </p>
+<hr>
+
+<h3 id="function-group-12">function group [1/2]</h3>
+<p><em>Retrieves an argument group by its name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">group</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the group. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the argument group. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> if a group with the given name does not exist. </li>
+</ul>
+<hr>
+
+<h3 id="function-group-22">function group [2/2]</h3>
+<p><em>Retrieves an argument group by its name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">argument_group</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">group</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the group. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Constant reference to the argument group. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> if a group with the given name does not exist. </li>
+</ul>
+<hr>
+
+<h3 id="function-add_subparser">function add_subparser</h3>
+<p><em>Adds an subparser with the given name to the parser's configuration.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">add_subparser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> Name of the subparser. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the added subparser. </p>
+<hr>
+
+<h3 id="function-subparser-12">function subparser [1/2]</h3>
+<p><em>Retrieves a subparser by its name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">subparser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the subparser. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Reference to the subparser. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> if a subparser with the given name does not exist. </li>
+</ul>
+<hr>
+
+<h3 id="function-subparser-22">function subparser [2/2]</h3>
+<p><em>Retrieves a subparser by its name.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">subparser</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">name</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>name</code> The name of the subparser. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>Constant reference to the subparser. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> if a subparser with the given name does not exist. </li>
+</ul>
+<hr>
+
+<h3 id="function-parse_args-12">function parse_args [1/2]</h3>
+<p><em>Parses the command-line arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">parse_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span>
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Roughly equivalent to: 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">parse_args</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="p">(</span><span class="n">argv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argc</code> Number of command-line arguments. </li>
+<li><code>argv</code> Array of command-line argument values. </li>
+</ul>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the parser is not properly configured. </li>
+<li><a href="../structargon_1_1parsing__failure/"><strong>argon::parsing_failure</strong></a> if the parsing fails due to invalid argument values or unknown arguments. </li>
+</ul>
+<hr>
+
+<h3 id="function-parse_args-22">function parse_args [2/2]</h3>
+<p><em>Parses the command-line arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_forward_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ArgvRange</span><span class="o">&gt;</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">parse_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ArgvRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argv_rng</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgvRange</code> The argument range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argv_rng</code> A range of command-line argument values. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p><code>argv_rng</code> must be a <code>std::ranges::forward_range</code> with a value type convertible to <code>std::string</code>. </p>
+<p><strong>Attention:</strong></p>
+<p>This overload of the <code>parse_args</code> function assumes that the program name argument has already been discarded. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the parser is not properly configured. </li>
+<li><a href="../structargon_1_1parsing__failure/"><strong>argon::parsing_failure</strong></a> if the parsing fails due to invalid argument values or unknown arguments. </li>
+<li><code>std::logic_error</code> if the program name has not been resolved before calling this function. </li>
+</ul>
+<hr>
+
+<h3 id="function-try_parse_args-12">function try_parse_args [1/2]</h3>
+<p><em>Parses the command-line arguments and exits on error.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">try_parse_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span>
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span>
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Roughly equivalent to: 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">try_parse_args</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="p">(</span><span class="n">argv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argc</code> Number of command-line arguments. </li>
+<li><code>argv</code> Array of command-line argument values. </li>
+</ul>
+<hr>
+
+<h3 id="function-try_parse_args-22">function try_parse_args [2/2]</h3>
+<p><em>Parses the command-line arguments and exits on error.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_forward_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ArgvRange</span><span class="o">&gt;</span>
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">try_parse_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ArgvRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argv_rng</span>
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Calls <code>parse_args(argv_rng)</code> in a try-catch block. If an error is thrown, then its message and the parser are printed to <code>std::cerr</code> and the function exists with <code>EXIT_FAILURE</code> status.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgvRange</code> The argument range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argv_rng</code> A range of command-line argument values. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p><code>argv_rng</code> must be a <code>std::ranges::forward_range</code> with a value type convertible to <code>std::string</code>. </p>
+<p><strong>Attention:</strong></p>
+<p>This overload of the <code>try_parse_args</code> function assumes that the program name argument has already been discarded. </p>
+<hr>
+
+<h3 id="function-parse_known_args-12">function parse_known_args [1/2]</h3>
+<p><em>Parses the known command-line arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">parse_known_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span>
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Roughly equivalent to: 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">try_parse_known_args</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="p">(</span><span class="n">argv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span></code></pre></div></p>
+<p>An argument is considered "known" if it was defined using the parser's argument declaraion methods:
+* <code>add_positional_argument</code>
+* <code>add_optional_argument</code>
+* <code>add_flag</code></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argc</code> Number of command-line arguments. </li>
+<li><code>argv</code> Array of command-line argument values. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>A vector of unknown argument values. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the parser is not properly configured. </li>
+<li><a href="../structargon_1_1parsing__failure/"><strong>argon::parsing_failure</strong></a> if the parsing fails due to invalid argument values. </li>
+</ul>
+<hr>
+
+<h3 id="function-parse_known_args-22">function parse_known_args [2/2]</h3>
+<p><em>Parses the known command-line arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_forward_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ArgvRange</span><span class="o">&gt;</span>
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">parse_known_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ArgvRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argv_rng</span>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<ul>
+<li>An argument is considered "known" if it was defined using the parser's argument declaraion methods:</li>
+<li><code>add_positional_argument</code></li>
+<li><code>add_optional_argument</code></li>
+<li><code>add_flag</code></li>
+</ul>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgvRange</code> The argument range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argv_rng</code> A range of command-line argument values. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p><code>argv_rng</code> must be a <code>std::ranges::forward_range</code> with a value type convertible to <code>std::string</code>. </p>
+<p><strong>Attention:</strong></p>
+<p>This overload of the <code>parse_known_args</code> function assumes that the program name argument already been discarded. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1invalid__configuration/"><strong>argon::invalid_configuration</strong></a> if the parser is not properly configured. </li>
+<li><a href="../structargon_1_1parsing__failure/"><strong>argon::parsing_failure</strong></a> if the parsing fails due to invalid argument values. </li>
+<li><code>std::logic_error</code> if the program name has not been resolved before calling this function. </li>
+</ul>
+<hr>
+
+<h3 id="function-try_parse_known_args-12">function try_parse_known_args [1/2]</h3>
+<p><em>Parses the known command-line arguments and exits on error.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">try_parse_known_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span>
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">argv</span>
+</span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Roughly equivalent to: 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">try_parse_known_args</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="p">(</span><span class="n">argv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argc</code> Number of command-line arguments. </li>
+<li><code>argv</code> Array of command-line argument values. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>A vector of unknown argument values. </p>
+<hr>
+
+<h3 id="function-try_parse_known_args-22">function try_parse_known_args [2/2]</h3>
+<p><em>Parses known the command-line arguments and exits on error.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_forward_range_of</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">type_validator</span><span class="o">::</span><span class="n">convertible</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">ArgvRange</span><span class="o">&gt;</span>
+</span><span id="__span-55-2"><a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">try_parse_known_args</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-55-3"><a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ArgvRange</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argv_rng</span>
+</span><span id="__span-55-4"><a id="__codelineno-55-4" name="__codelineno-55-4" href="#__codelineno-55-4"></a><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div></p>
+<p>Calls <code>parse_known_args(argv_rng)</code> in a try-catch block. If an error is thrown, then its message and the parser are printed to <code>std::cerr</code> and the function exists with <code>EXIT_FAILURE</code> status. Otherwise the result of <code>parse_known_args(argv_rng)</code> is returned.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ArgvRange</code> The argument range type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>argv_rng</code> A range of command-line argument values. </li>
+</ul>
+<p><strong>Note:</strong></p>
+<p><code>argv_rng</code> must be a <code>std::ranges::forward_range</code> with a value type convertible to <code>std::string</code>. </p>
+<p><strong>Returns:</strong></p>
+<p>A vector of unknown argument values. </p>
+<p><strong>Attention:</strong></p>
+<p>This overload of the <code>try_parse_known_args</code> function assumes that the program name argument has already been discarded. </p>
+<hr>
+
+<h3 id="function-invoked">function invoked</h3>
+<p><em>Check whether this parser was invoked.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">invoked</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the parser was selected when parsing the command-line arguments, <code>false</code> otherwise. </p>
+<p><strong>Note:</strong></p>
+<p>A parser is <em>invoked</em> as soon as the parser is selected during parsing, even if parsing is later delegated to one of its subparsers. </p>
+<hr>
+
+<h3 id="function-finalized">function finalized</h3>
+<p><em>Check whether the parser has finalized parsing its own arguments.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">finalized</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if parsing was completed for the parser, <code>false</code> otherwise. </p>
+<hr>
+
+<h3 id="function-resolved_parser">function resolved_parser</h3>
+<p><em>Returns the</em> <em>deepest invoked parser</em> <em>.</em>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">resolved_parser</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Returns:</strong></p>
+<p>Reference to the finalized parser that ultimately processed the arguments. </p>
+<hr>
+
+<h3 id="function-is_used">function is_used</h3>
+<p><em>Check if a specific argument was used in the command-line.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">is_used</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-59-2"><a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-59-3"><a id="__codelineno-59-3" name="__codelineno-59-3" href="#__codelineno-59-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument was used on the command line, <code>false</code> otherwise. </p>
+<hr>
+
+<h3 id="function-has_value">function has_value</h3>
+<p><em>Check if the given argument has a value.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">has_value</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-60-2"><a id="__codelineno-60-2" name="__codelineno-60-2" href="#__codelineno-60-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-60-3"><a id="__codelineno-60-3" name="__codelineno-60-3" href="#__codelineno-60-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p><code>true</code> if the argument has a value, <code>false</code> otherwise. </p>
+<hr>
+
+<h3 id="function-count">function count</h3>
+<p><em>Get the given argument's usage count.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-61-3"><a id="__codelineno-61-3" name="__codelineno-61-3" href="#__codelineno-61-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The number of times the argument has been used. </p>
+<hr>
+
+<h3 id="function-value">function value</h3>
+<p><em>Get the value of the given argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">traits</span><span class="o">::</span><span class="n">argument_result_type</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">value</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-62-4"><a id="__codelineno-62-4" name="__codelineno-62-4" href="#__codelineno-62-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The value of the argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> </li>
+</ul>
+<hr>
+
+<h3 id="function-value_or">function value_or</h3>
+<p><em>Get the value of the given argument, if it has any, or a fallback value, if not.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">convertible_to</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+</span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a><span class="kr">inline</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">value_or</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-63-3"><a id="__codelineno-63-3" name="__codelineno-63-3" href="#__codelineno-63-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span><span class="p">,</span>
+</span><span id="__span-63-4"><a id="__codelineno-63-4" name="__codelineno-63-4" href="#__codelineno-63-4"></a><span class="w">    </span><span class="n">U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">fallback_value</span>
+</span><span id="__span-63-5"><a id="__codelineno-63-5" name="__codelineno-63-5" href="#__codelineno-63-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument value. </li>
+<li><code>U</code> The default value type. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+<li><code>fallback_value</code> The fallback value. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The value of the argument. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> </li>
+</ul>
+<hr>
+
+<h3 id="function-values">function values</h3>
+<p><em>Get all values of the given argument.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="k">template</span><span class="o">&lt;</span><span class="n">traits</span><span class="o">::</span><span class="n">c_argument_value_type</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+</span><span id="__span-64-2"><a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a><span class="kr">inline</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">values</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-64-3"><a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">arg_name</span>
+</span><span id="__span-64-4"><a id="__codelineno-64-4" name="__codelineno-64-4" href="#__codelineno-64-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>T</code> Type of the argument values. </li>
+</ul>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>arg_name</code> The name of the argument. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The values of the argument as a vector. </p>
+<p><strong>Exception:</strong></p>
+<ul>
+<li><a href="../structargon_1_1lookup__failure/"><strong>argon::lookup_failure</strong></a> </li>
+</ul>
+<hr>
+
+<h3 id="function-reset">function reset</h3>
+<p><em>Reset the state of the parser.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">reset</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p><strong>Note:</strong></p>
+<p>This function resets the state of the parser and all its arguments and subparsers, but does not reset the parser's configuration. </p>
+<hr>
+
+<h3 id="function-print_help">function print_help</h3>
+<p><em>Prints the argument parser's help message to an output stream.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">print_help</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-66-2"><a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">verbose</span><span class="p">,</span>
+</span><span id="__span-66-3"><a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">cout</span>
+</span><span id="__span-66-4"><a id="__codelineno-66-4" name="__codelineno-66-4" href="#__codelineno-66-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>verbose</code> The verbosity mode value. </li>
+<li><code>os</code> The output stream. </li>
+</ul>
+<hr>
+
+<h3 id="function-print_version">function print_version</h3>
+<p><em>Prints the argument parser's version info to an output stream.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">print_version</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-67-2"><a id="__codelineno-67-2" name="__codelineno-67-2" href="#__codelineno-67-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">cout</span>
+</span><span id="__span-67-3"><a id="__codelineno-67-3" name="__codelineno-67-3" href="#__codelineno-67-3"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">const</span>
+</span></code></pre></div></p>
+<p>If no version was specified for the parser, <code>(version unspecified)</code> will be printed.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>os</code> The output stream. </li>
+</ul>
+<hr>
+<h2 id="public-static-functions-documentation">Public Static Functions Documentation</h2>
+<h3 id="function-assign_char">function assign_char</h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="n">assign_char</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong></p>
+<p>The universal assignment character used to assign values inline. </p>
+<hr>
+<h2 id="friends-documentation">Friends Documentation</h2>
+<h3 id="friend-operator">friend operator&lt;&lt;</h3>
+<p><em>Prints the argument parser's details to an output stream.</em> 
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">argon</span><span class="o">::</span><span class="n">argument_parser</span><span class="o">::</span><span class="k">operator</span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-69-2"><a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span>
+</span><span id="__span-69-3"><a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">argument_parser</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">parser</span>
+</span><span id="__span-69-4"><a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+</span></code></pre></div></p>
+<p>An <code>os &lt;&lt; parser</code> operation is equivalent to a <code>parser.print_help(_verbose, os)</code> call, where <code>_verbose</code> is the inner verbosity mode, which can be set with the <a href="./#function-verbose"><strong>verbose</strong></a> function.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>os</code> The output stream. </li>
+<li><code>parser</code> The argument parser to print. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The modified output stream. </p>
+<hr>
+
+<hr />
+<p>The documentation for this class was generated from the following file <code>include/argon/argument_parser.hpp</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "content.code.copy", "content.code.select", "content.code.annotate"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../scripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

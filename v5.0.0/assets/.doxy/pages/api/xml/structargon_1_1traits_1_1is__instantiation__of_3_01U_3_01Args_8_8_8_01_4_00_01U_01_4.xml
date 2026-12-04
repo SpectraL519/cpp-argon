@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1traits_1_1is__instantiation__of_3_01U_3_01Args_8_8_8_01_4_00_01U_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>argon::traits::is_instantiation_of&lt; U&lt; Args... &gt;, U &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::true_type</basecompoundref>
+    <includes refid="traits_8hpp" local="no">argon/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>template&lt; typename... &gt; typename</type>
+        <declname>U</declname>
+        <defname>U</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Args</declname>
+        <defname>Args</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Specialization of the <ref refid="structargon_1_1traits_1_1is__instantiation__of" kindref="compound">is_instantiation_of</ref> trait for when the type is an instantiation of the provided class template. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/traits.hpp" line="84" column="1" bodyfile="include/argon/traits.hpp" bodystart="84" bodyend="84"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

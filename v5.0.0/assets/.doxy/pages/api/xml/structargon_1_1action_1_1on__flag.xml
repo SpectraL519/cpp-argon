@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1action_1_1on__flag" kind="struct" language="C++" prot="public">
+    <compoundname>argon::action::on_flag</compoundname>
+    <includes refid="action_2types_8hpp" local="no">argon/action/types.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structargon_1_1action_1_1on__flag_1a54275ffee7ec59cddfd0ed641a04bef0" prot="public" static="no">
+        <type>std::function&lt; void()&gt;</type>
+        <definition>using argon::action::on_flag::type =  std::function&lt;void()&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>argon::action::on_flag::type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/types.hpp" line="26" column="5" bodyfile="include/argon/action/types.hpp" bodystart="26" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Action category tag for <emphasis>on-flag</emphasis> state actions (executed when an optional flag is encountered). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/types.hpp" line="25" column="1" bodyfile="include/argon/action/types.hpp" bodystart="25" bodyend="27"/>
+    <listofallmembers>
+      <member refid="structargon_1_1action_1_1on__flag_1a54275ffee7ec59cddfd0ed641a04bef0" prot="public" virt="non-virtual"><scope>argon::action::on_flag</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

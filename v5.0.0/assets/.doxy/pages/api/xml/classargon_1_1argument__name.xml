@@ -1,0 +1,637 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classargon_1_1argument__name" kind="class" language="C++" prot="public">
+    <compoundname>argon::argument_name</compoundname>
+    <includes refid="argument__name_8hpp" local="no">argon/argument_name.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>match_type</name>
+        <qualifiedname>argon::argument_name::match_type</qualifiedname>
+        <enumvalue id="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a073c73b802ccd3492bdc5f26beff9a43" prot="public">
+          <name>m_any</name>
+          <briefdescription>
+<para>Matches either the primary, secondary, or negative name. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a1259d2e32ec8785dba837d4009bbab15" prot="public">
+          <name>m_primary</name>
+          <briefdescription>
+<para>Matches only the primary name. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a897ae212b5ff9c86b311d0b062310e1c" prot="public">
+          <name>m_secondary</name>
+          <briefdescription>
+<para>Matches only the secondary name. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a668c5c84ec51d7338b710bb88385ad10" prot="public">
+          <name>m_negative</name>
+          <briefdescription>
+<para>Matches only the negative primary name. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Specifies the type of argument name match. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="23" column="5" bodyfile="include/argon/argument_name.hpp" bodystart="23" bodyend="28"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument__name_1ac37e71e22df7f1e101882eb13dd52298" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr char</type>
+        <definition>constexpr char argon::argument_name::flag_char_sentinel</definition>
+        <argsstring></argsstring>
+        <name>flag_char_sentinel</name>
+        <qualifiedname>argon::argument_name::flag_char_sentinel</qualifiedname>
+        <initializer>= &apos;\0&apos;</initializer>
+        <briefdescription>
+<para>Sentinel value for the flag character. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="181" column="27" bodyfile="include/argon/argument_name.hpp" bodystart="181" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument__name_1af31012774f896503897e1e89a6f6ddb4" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_name::_primary</definition>
+        <argsstring></argsstring>
+        <name>_primary</name>
+        <qualifiedname>argon::argument_name::_primary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="184" column="17" bodyfile="include/argon/argument_name.hpp" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__name_1a7184523cbbe24ee1d463f5767cb7ab17" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_name::_secondary</definition>
+        <argsstring></argsstring>
+        <name>_secondary</name>
+        <qualifiedname>argon::argument_name::_secondary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="185" column="17" bodyfile="include/argon/argument_name.hpp" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__name_1a7ba1959f1a0b1676ccee61423b1bdde1" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_name::_negative_prefix</definition>
+        <argsstring></argsstring>
+        <name>_negative_prefix</name>
+        <qualifiedname>argon::argument_name::_negative_prefix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="186" column="17" bodyfile="include/argon/argument_name.hpp" bodystart="186" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__name_1ae4cd93b689e8fe3c07a704dc50db91e2" prot="private" static="no" mutable="no">
+        <type>char</type>
+        <definition>char argon::argument_name::_flag_char</definition>
+        <argsstring></argsstring>
+        <name>_flag_char</name>
+        <qualifiedname>argon::argument_name::_flag_char</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="187" column="10" bodyfile="include/argon/argument_name.hpp" bodystart="187" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classargon_1_1argument__name_1ab55a2b3ddb74838a919f307fc2495649" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_name::argument_name</definition>
+        <argsstring>()=delete</argsstring>
+        <name>argument_name</name>
+        <qualifiedname>argon::argument_name::argument_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a2e427c6fdf839c87b895517c77f77ef4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_name::argument_name</definition>
+        <argsstring>(const argument_name &amp;)=default</argsstring>
+        <name>argument_name</name>
+        <qualifiedname>argon::argument_name::argument_name</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="33" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a2792c2d9dabd31fe79d6b46367825c33" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_name::argument_name</definition>
+        <argsstring>(argument_name &amp;&amp;)=default</argsstring>
+        <name>argument_name</name>
+        <qualifiedname>argon::argument_name::argument_name</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="34" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a3ff51c0427962306db48fc333e9f591f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+        <definition>argument_name &amp; argon::argument_name::operator=</definition>
+        <argsstring>(const argument_name &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>argon::argument_name::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="36" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a447e79e64a536faf2d558937a47c110d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+        <definition>argument_name &amp; argon::argument_name::operator=</definition>
+        <argsstring>(argument_name &amp;&amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>argon::argument_name::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="37" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a7760f5cc6dae8aaaac75db4bfe6de68a" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_name::argument_name</definition>
+        <argsstring>(std::string primary, std::string secondary=&quot;&quot;, char flag_char=flag_char_sentinel)</argsstring>
+        <name>argument_name</name>
+        <qualifiedname>argon::argument_name::argument_name</qualifiedname>
+        <param>
+          <type>std::string</type>
+          <declname>primary</declname>
+        </param>
+        <param>
+          <type>std::string</type>
+          <declname>secondary</declname>
+          <defval>&quot;&quot;</defval>
+        </param>
+        <param>
+          <type>char</type>
+          <declname>flag_char</declname>
+          <defval><ref refid="classargon_1_1argument__name_1ac37e71e22df7f1e101882eb13dd52298" kindref="member">flag_char_sentinel</ref></defval>
+        </param>
+        <briefdescription>
+<para>Primary and secondary name constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>primary</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The primary name of the argument. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>secondary</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The secondary (short) name of the argument. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>flag_char</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The flag character (used for optional argument names). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="43" column="14" bodyfile="include/argon/argument_name.hpp" bodystart="43" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a6d42dfa26d684839a1d5644ae8fc8df4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_name::~argument_name</definition>
+        <argsstring>()=default</argsstring>
+        <name>~argument_name</name>
+        <qualifiedname>argon::argument_name::~argument_name</qualifiedname>
+        <briefdescription>
+<para>Class destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="53" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1abbdcdb2fea94c3aea89f2d30d3358fc6" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::operator==</definition>
+        <argsstring>(const argument_name &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>argon::argument_name::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Equality comparison operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> instance to compare with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Equality of argument names. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="58" column="10" bodyfile="include/argon/argument_name.hpp" bodystart="58" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1ab1f11a975431c3e2a0413e69b91cf6de" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::has_primary</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_primary</name>
+        <qualifiedname>argon::argument_name::has_primary</qualifiedname>
+        <briefdescription>
+<para>Checks if the argument name instance has a primary name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="64" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="64" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a5dc2e4f6a5b6199f24d78385a8ecdb69" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::has_secondary</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_secondary</name>
+        <qualifiedname>argon::argument_name::has_secondary</qualifiedname>
+        <briefdescription>
+<para>Checks if the argument name instance has a secondary name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="69" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="69" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a3a5a34aceae16232961eea5e2d900abd" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::has_negative</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_negative</name>
+        <qualifiedname>argon::argument_name::has_negative</qualifiedname>
+        <briefdescription>
+<para>Checks if the argument name instance has a negative prefix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="74" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="74" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a745f1eaf1c06e5e93d62368ccec00b20" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_name::primary</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>primary</name>
+        <qualifiedname>argon::argument_name::primary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The primary name of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="79" column="24" bodyfile="include/argon/argument_name.hpp" bodystart="79" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a3c65d0413c73e3babf3404b0ff47b2f5" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_name::secondary</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>secondary</name>
+        <qualifiedname>argon::argument_name::secondary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The secondary (short) name of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="84" column="24" bodyfile="include/argon/argument_name.hpp" bodystart="84" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a04f423fd506315fbdd8e4a0e749748f1" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_name::negative_prefix</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>negative_prefix</name>
+        <qualifiedname>argon::argument_name::negative_prefix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The negative prefix of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="89" column="24" bodyfile="include/argon/argument_name.hpp" bodystart="89" bodyend="91"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1aa7e46cf142aa626ed8363d93fb32e3dd" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>char</type>
+        <definition>char argon::argument_name::flag_char</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>flag_char</name>
+        <qualifiedname>argon::argument_name::flag_char</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The flag character (used for optional argument names). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="94" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="94" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1adc6aff12f6a2c73be0f0853ba163c4d3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+        <definition>argument_name &amp; argon::argument_name::negative_prefix</definition>
+        <argsstring>(std::string_view prefix)</argsstring>
+        <name>negative_prefix</name>
+        <qualifiedname>argon::argument_name::negative_prefix</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>prefix</declname>
+        </param>
+        <briefdescription>
+<para>Sets the negative prefix for the argument name. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The negative prefix string. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument name instance. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument does not have a primary name. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="102" column="19" bodyfile="include/argon/argument_name.hpp" bodystart="102" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a18868b0cc65e0fb0ce21530c7aa9e579" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::match</definition>
+        <argsstring>(std::string_view arg_name, const match_type m_type=m_any) const noexcept</argsstring>
+        <name>match</name>
+        <qualifiedname>argon::argument_name::match</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0" kindref="member">match_type</ref></type>
+          <declname>m_type</declname>
+          <defval><ref refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a073c73b802ccd3492bdc5f26beff9a43" kindref="member">m_any</ref></defval>
+        </param>
+        <briefdescription>
+<para>Matches the given string to the <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name string to match. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>m_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The match type used to find the argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>true</computeroutput> if the given name matches the primary/secondary/negative name (depending on the match type). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="114" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="114" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1a8e5eac3b54798e7d8376107e06edb136" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_name::match</definition>
+        <argsstring>(const argument_name &amp;arg_name) const noexcept</argsstring>
+        <name>match</name>
+        <qualifiedname>argon::argument_name::match</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+          <declname>arg_name</declname>
+        </param>
+        <briefdescription>
+<para>Matches the given argument name to the <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> instance to match. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if arg_name&apos;s primary, secondary, or negative value matches the <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="137" column="11" bodyfile="include/argon/argument_name.hpp" bodystart="137" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__name_1adb5670e17c69d7438a4cde6722030032" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string argon::argument_name::str</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>str</name>
+        <qualifiedname>argon::argument_name::str</qualifiedname>
+        <briefdescription>
+<para>Get a string representation of the <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="151" column="18" bodyfile="include/argon/argument_name.hpp" bodystart="151" bodyend="169"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classargon_1_1argument__name_1af67eccd32b26b5db123ce8e90602ef83" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const argument_name &amp;arg_name) noexcept</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>argon::argument_name::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref> &amp;</type>
+          <declname>arg_name</declname>
+        </param>
+        <briefdescription>
+<para>Stream insertion operator for argument names. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>os</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The output stream. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>arg_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The argument name to be inserted into the stream. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The modified output stream. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="175" column="12" bodyfile="include/argon/argument_name.hpp" bodystart="175" bodyend="178"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Class holding the argument&apos;s name. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/argument_name.hpp" line="20" column="1" bodyfile="include/argon/argument_name.hpp" bodystart="20" bodyend="188"/>
+    <listofallmembers>
+      <member refid="classargon_1_1argument__name_1ae4cd93b689e8fe3c07a704dc50db91e2" prot="private" virt="non-virtual"><scope>argon::argument_name</scope><name>_flag_char</name></member>
+      <member refid="classargon_1_1argument__name_1a7ba1959f1a0b1676ccee61423b1bdde1" prot="private" virt="non-virtual"><scope>argon::argument_name</scope><name>_negative_prefix</name></member>
+      <member refid="classargon_1_1argument__name_1af31012774f896503897e1e89a6f6ddb4" prot="private" virt="non-virtual"><scope>argon::argument_name</scope><name>_primary</name></member>
+      <member refid="classargon_1_1argument__name_1a7184523cbbe24ee1d463f5767cb7ab17" prot="private" virt="non-virtual"><scope>argon::argument_name</scope><name>_secondary</name></member>
+      <member refid="classargon_1_1argument__name_1ab55a2b3ddb74838a919f307fc2495649" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>argument_name</name></member>
+      <member refid="classargon_1_1argument__name_1a2e427c6fdf839c87b895517c77f77ef4" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>argument_name</name></member>
+      <member refid="classargon_1_1argument__name_1a2792c2d9dabd31fe79d6b46367825c33" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>argument_name</name></member>
+      <member refid="classargon_1_1argument__name_1a7760f5cc6dae8aaaac75db4bfe6de68a" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>argument_name</name></member>
+      <member refid="classargon_1_1argument__name_1aa7e46cf142aa626ed8363d93fb32e3dd" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>flag_char</name></member>
+      <member refid="classargon_1_1argument__name_1ac37e71e22df7f1e101882eb13dd52298" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>flag_char_sentinel</name></member>
+      <member refid="classargon_1_1argument__name_1a3a5a34aceae16232961eea5e2d900abd" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>has_negative</name></member>
+      <member refid="classargon_1_1argument__name_1ab1f11a975431c3e2a0413e69b91cf6de" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>has_primary</name></member>
+      <member refid="classargon_1_1argument__name_1a5dc2e4f6a5b6199f24d78385a8ecdb69" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>has_secondary</name></member>
+      <member refid="classargon_1_1argument__name_1a18868b0cc65e0fb0ce21530c7aa9e579" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>match</name></member>
+      <member refid="classargon_1_1argument__name_1a8e5eac3b54798e7d8376107e06edb136" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>match</name></member>
+      <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>match_type</name></member>
+      <member refid="classargon_1_1argument__name_1a04f423fd506315fbdd8e4a0e749748f1" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>negative_prefix</name></member>
+      <member refid="classargon_1_1argument__name_1adc6aff12f6a2c73be0f0853ba163c4d3" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>negative_prefix</name></member>
+      <member refid="classargon_1_1argument__name_1af67eccd32b26b5db123ce8e90602ef83" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classargon_1_1argument__name_1a3ff51c0427962306db48fc333e9f591f" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>operator=</name></member>
+      <member refid="classargon_1_1argument__name_1a447e79e64a536faf2d558937a47c110d" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>operator=</name></member>
+      <member refid="classargon_1_1argument__name_1abbdcdb2fea94c3aea89f2d30d3358fc6" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>operator==</name></member>
+      <member refid="classargon_1_1argument__name_1a745f1eaf1c06e5e93d62368ccec00b20" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>primary</name></member>
+      <member refid="classargon_1_1argument__name_1a3c65d0413c73e3babf3404b0ff47b2f5" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>secondary</name></member>
+      <member refid="classargon_1_1argument__name_1adb5670e17c69d7438a4cde6722030032" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>str</name></member>
+      <member refid="classargon_1_1argument__name_1a6d42dfa26d684839a1d5644ae8fc8df4" prot="public" virt="non-virtual"><scope>argon::argument_name</scope><name>~argument_name</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1dynamic__name__t" kind="struct" language="C++" prot="public">
+    <compoundname>argon::dynamic_name_t</compoundname>
+    <includes refid="types_8hpp" local="no">argon/types.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1dynamic__name__t_1a4ed3fcaa47c70fa3f0b2a381730c4f8e" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::dynamic_name_t::dynamic_name_t</definition>
+        <argsstring>()=default</argsstring>
+        <name>dynamic_name_t</name>
+        <qualifiedname>argon::dynamic_name_t::dynamic_name_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="25" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Tag type used to enable dynamic program name deduction. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/types.hpp" line="24" column="1" bodyfile="include/argon/types.hpp" bodystart="24" bodyend="26"/>
+    <listofallmembers>
+      <member refid="structargon_1_1dynamic__name__t_1a4ed3fcaa47c70fa3f0b2a381730c4f8e" prot="public" virt="non-virtual"><scope>argon::dynamic_name_t</scope><name>dynamic_name_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,479 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="group__argon-actions" kind="group">
+    <compoundname>argon-actions</compoundname>
+    <title>Actions</title>
+    <innerclass refid="structargon_1_1action_1_1value" prot="public">argon::action::value</innerclass>
+    <innerclass refid="structargon_1_1action_1_1on__flag" prot="public">argon::action::on_flag</innerclass>
+    <innerclass refid="structargon_1_1action_1_1discard__parsed__t" prot="public">argon::action::discard_parsed_t</innerclass>
+    <innerclass refid="structargon_1_1action_1_1discard__all__t" prot="public">argon::action::discard_all_t</innerclass>
+    <innerclass refid="structargon_1_1action_1_1store__t" prot="public">argon::action::store_t</innerclass>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr action::discard_parsed_t</type>
+        <definition>constexpr action::discard_parsed_t argon::action::discard_parsed</definition>
+        <argsstring></argsstring>
+        <name>discard_parsed</name>
+        <qualifiedname>argon::action::discard_parsed</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>A predefined state action tag that discards the parsed values. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="24" column="43" bodyfile="include/argon/action/predefined.hpp" bodystart="24" bodyend="24"/>
+      </memberdef>
+      <memberdef kind="variable" id="group__argon-actions_1ga0bfc3603e18d8087125c332694892131" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr action::discard_all_t</type>
+        <definition>constexpr action::discard_all_t argon::action::discard_all</definition>
+        <argsstring></argsstring>
+        <name>discard_all</name>
+        <qualifiedname>argon::action::discard_all</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>A predefined state action tag that discards all parsed, default, and implicit values. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="28" column="40" bodyfile="include/argon/action/predefined.hpp" bodystart="28" bodyend="28"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename V</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Vs</declname>
+            <defname>Vs</defname>
+          </param>
+        </templateparamlist>
+        <type>action::store_t&lt; std::remove_cvref_t&lt; V &gt; &gt;</type>
+        <definition>action::store_t&lt; std::remove_cvref_t&lt; V &gt; &gt; argon::action::store</definition>
+        <argsstring>(V &amp;&amp;val, Vs &amp;&amp;... vals) noexcept</argsstring>
+        <name>store</name>
+        <qualifiedname>argon::action::store</qualifiedname>
+        <param>
+          <type>V &amp;&amp;</type>
+          <declname>val</declname>
+        </param>
+        <param>
+          <type>Vs &amp;&amp;...</type>
+          <declname>vals</declname>
+        </param>
+    <requiresclause>traits::c_argument_value_type&lt;std::remove_cvref_t&lt;V&gt;&gt;    </requiresclause>
+        <briefdescription>
+<para>A factory function returning a state action tag that injects specific values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>val</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The primary value to store. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>vals</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional variadic values to store. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="36" column="24" bodyfile="include/argon/action/predefined.hpp" bodystart="36" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga8f52577799e91c1aacae1455de7f5f01" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::ranges::range</type>
+            <declname>R</declname>
+            <defname>R</defname>
+          </param>
+        </templateparamlist>
+        <type>and traits::c_argument_value_type&lt; std::remove_cvref_t&lt; std::ranges::range_value_t&lt; R &gt; &gt; &gt; action::store_t&lt; std::remove_cvref_t&lt; std::ranges::range_value_t&lt; R &gt; &gt; &gt;</type>
+        <definition>and traits::c_argument_value_type&lt; std::remove_cvref_t&lt; std::ranges::range_value_t&lt; R &gt; &gt; &gt; action::store_t&lt; std::remove_cvref_t&lt; std::ranges::range_value_t&lt; R &gt; &gt; &gt; argon::action::store</definition>
+        <argsstring>(R &amp;&amp;range) noexcept</argsstring>
+        <name>store</name>
+        <qualifiedname>argon::action::store</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+    <requiresclause>(not traits::c_argument_value_type&lt;std::remove_cvref_t&lt;R&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>A factory function returning a state action tag that injects a range of values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A range of values to store. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="53" column="24" bodyfile="include/argon/action/predefined.hpp" bodystart="53" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1gaa2a12ca9573f1c298d13aca6d68dd192" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>util::state_callable_type</type>
+        <definition>util::state_callable_type argon::action::print_help</definition>
+        <argsstring>(const argument_parser &amp;parser, const std::optional&lt; int &gt; exit_code=std::nullopt, std::ostream &amp;os=std::cout) noexcept</argsstring>
+        <name>print_help</name>
+        <qualifiedname>argon::action::print_help</qualifiedname>
+        <param>
+          <type>const argument_parser &amp;</type>
+          <declname>parser</declname>
+        </param>
+        <param>
+          <type>const std::optional&lt; int &gt;</type>
+          <declname>exit_code</declname>
+          <defval>std::nullopt</defval>
+        </param>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+          <defval>std::cout</defval>
+        </param>
+        <briefdescription>
+<para>Returns an <emphasis>on-flag</emphasis> action which prints the argument parser&apos;s help message. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>parser</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Argument parser instance the help message of which will be printed. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>exit_code</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The exit code with which <computeroutput>std::exit</computeroutput> will be called (if not <computeroutput>std::nullopt</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>os</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The output stream to which the help message will be printed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="72" column="34" bodyfile="include/argon/action/predefined.hpp" bodystart="72" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto argon::action::check_file_exists</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>check_file_exists</name>
+        <qualifiedname>argon::action::check_file_exists</qualifiedname>
+        <briefdescription>
+<para>Returns a value action callable which checks whether a file with the given path exists. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="86" column="13" bodyfile="include/argon/action/predefined.hpp" bodystart="86" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga5d4c1fd1c09c5fc413d68edc4ec63004" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="conceptargon_1_1traits_1_1c__arithmetic" kindref="compound">argon::traits::c_arithmetic</ref></type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto argon::action::gt</definition>
+        <argsstring>(const T lower_bound) noexcept</argsstring>
+        <name>gt</name>
+        <qualifiedname>argon::action::gt</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>lower_bound</declname>
+        </param>
+        <briefdescription>
+<para>Returns a value action callable which checks if a parsed value is greater than the given bound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <emphasis>arithmetic</emphasis> value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lower_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The exclusive lower bound to validate against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="102" column="6" bodyfile="include/argon/action/predefined.hpp" bodystart="102" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga2267921b4d05db28e42209f395cbaaa8" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="conceptargon_1_1traits_1_1c__arithmetic" kindref="compound">argon::traits::c_arithmetic</ref></type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto argon::action::geq</definition>
+        <argsstring>(const T lower_bound) noexcept</argsstring>
+        <name>geq</name>
+        <qualifiedname>argon::action::geq</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>lower_bound</declname>
+        </param>
+        <briefdescription>
+<para>Returns a value action callable which checks if a parsed value is greater than or equal to the given bound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <emphasis>arithmetic</emphasis> value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lower_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inclusive lower bound to validate against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="116" column="6" bodyfile="include/argon/action/predefined.hpp" bodystart="116" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga1ee526069344431a5759a9c9aed9b40e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="conceptargon_1_1traits_1_1c__arithmetic" kindref="compound">argon::traits::c_arithmetic</ref></type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto argon::action::lt</definition>
+        <argsstring>(const T upper_bound) noexcept</argsstring>
+        <name>lt</name>
+        <qualifiedname>argon::action::lt</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>upper_bound</declname>
+        </param>
+        <briefdescription>
+<para>Returns a value action callable which checks if a parsed value is less than the given bound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <emphasis>arithmetic</emphasis> value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>upper_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The exclusive upper bound to validate against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="130" column="6" bodyfile="include/argon/action/predefined.hpp" bodystart="130" bodyend="137"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga85581eac1a60571aafc3b25deceac352" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type><ref refid="conceptargon_1_1traits_1_1c__arithmetic" kindref="compound">argon::traits::c_arithmetic</ref></type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto argon::action::leq</definition>
+        <argsstring>(const T upper_bound) noexcept</argsstring>
+        <name>leq</name>
+        <qualifiedname>argon::action::leq</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>upper_bound</declname>
+        </param>
+        <briefdescription>
+<para>Returns a value action callable which checks if a parsed value is less than or equal to the given bound. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <emphasis>arithmetic</emphasis> value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>upper_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The inclusive upper bound to validate against. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="144" column="6" bodyfile="include/argon/action/predefined.hpp" bodystart="144" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-actions_1ga79791b752bde27c1a07171320a0131b9" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_arithmetic</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>LeftInclusive</declname>
+            <defname>LeftInclusive</defname>
+            <defval>true</defval>
+          </param>
+          <param>
+            <type>bool</type>
+            <declname>RightInclusive</declname>
+            <defname>RightInclusive</defname>
+            <defval>true</defval>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto argon::action::within</definition>
+        <argsstring>(const T lower_bound, const T upper_bound) noexcept</argsstring>
+        <name>within</name>
+        <qualifiedname>argon::action::within</qualifiedname>
+        <param>
+          <type>const T</type>
+          <declname>lower_bound</declname>
+        </param>
+        <param>
+          <type>const T</type>
+          <declname>upper_bound</declname>
+        </param>
+        <briefdescription>
+<para>Returns a value action callable which checks if a parsed value falls within the specified interval. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The interval is defined by the given lower and upper bounds, with inclusivity controlled by the template parameters.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <emphasis>arithmetic</emphasis> value type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>LeftInclusive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether the lower bound is inclusive (<computeroutput>[</computeroutput>) or exclusive (<computeroutput>(</computeroutput>) - default: true. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>RightInclusive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Whether the upper bound is inclusive (<computeroutput>]</computeroutput>) or exclusive (<computeroutput>)</computeroutput>) - default: true. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lower_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound of the interval. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>upper_bound</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound of the interval. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="164" column="6" bodyfile="include/argon/action/predefined.hpp" bodystart="164" bodyend="183"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Action category tags, predefined state/value actions, and validation factories. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Actions allow users to attach custom behavior directly to arguments during parsing. This module defines the action category tags for per-value callbacks and flag-triggered state changes, alongside predefined specifiers and factories for common validation and control-flow tasks. </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

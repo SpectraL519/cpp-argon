@@ -1,0 +1,995 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classargon_1_1argument__group" kind="class" language="C++" prot="public">
+    <compoundname>argon::argument_group</compoundname>
+    <includes refid="argument__group_8hpp" local="no">argon/argument_group.hpp</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classargon_1_1argument__group_1a177692500d143aa0f923ae2f0be72c3d" prot="private" static="no">
+        <type>std::shared_ptr&lt; <ref refid="classargon_1_1argument__base" kindref="compound">argument_base</ref> &gt;</type>
+        <definition>using argon::argument_group::arg_ptr_t =  std::shared_ptr&lt;argument_base&gt;</definition>
+        <argsstring></argsstring>
+        <name>arg_ptr_t</name>
+        <qualifiedname>argon::argument_group::arg_ptr_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="196" column="5" bodyfile="include/argon/argument_group.hpp" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument__group_1a0bcade9cdf1d6136348bc0b9707c1c4a" prot="private" static="no">
+        <type>std::vector&lt; arg_ptr_t &gt;</type>
+        <definition>using argon::argument_group::arg_ptr_vec_t =  std::vector&lt;arg_ptr_t&gt;</definition>
+        <argsstring></argsstring>
+        <name>arg_ptr_vec_t</name>
+        <qualifiedname>argon::argument_group::arg_ptr_vec_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="197" column="5" bodyfile="include/argon/argument_group.hpp" bodystart="197" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classargon_1_1argument__group_1a48c24326493dd6f87ebc97197d58d586" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class argument_parser</definition>
+        <argsstring></argsstring>
+        <name>argument_parser</name>
+        <qualifiedname>argon::argument_group::argument_parser</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="193" column="18" bodyfile="include/argon/argument_group.hpp" bodystart="193" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a1a729fe374fd1de61e3b150334c5dbaf" prot="private" static="no" mutable="no">
+        <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> *</type>
+        <definition>argument_parser* argon::argument_group::_parser</definition>
+        <argsstring></argsstring>
+        <name>_parser</name>
+        <qualifiedname>argon::argument_group::_parser</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="216" column="21" bodyfile="include/argon/argument_group.hpp" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a8be69f42ee1b1199b23c323672d9b3ba" prot="private" static="no" mutable="no">
+        <type>arg_ptr_vec_t</type>
+        <definition>arg_ptr_vec_t argon::argument_group::_arguments</definition>
+        <argsstring></argsstring>
+        <name>_arguments</name>
+        <qualifiedname>argon::argument_group::_arguments</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="217" column="19" bodyfile="include/argon/argument_group.hpp" bodystart="217" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a57b1182430b6c9f20c267fac79baabd6" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_group::_name</definition>
+        <argsstring></argsstring>
+        <name>_name</name>
+        <qualifiedname>argon::argument_group::_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="221" column="17" bodyfile="include/argon/argument_group.hpp" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a316c4d29c055032f468f49b349d0b004" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_group::_prefix</definition>
+        <argsstring></argsstring>
+        <name>_prefix</name>
+        <qualifiedname>argon::argument_group::_prefix</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="222" column="17" bodyfile="include/argon/argument_group.hpp" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1afe46971249abf5eb4cb8696c6140d4cf" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_group::_suffix</definition>
+        <argsstring></argsstring>
+        <name>_suffix</name>
+        <qualifiedname>argon::argument_group::_suffix</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="223" column="17" bodyfile="include/argon/argument_group.hpp" bodystart="223" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a2196a9f9244bab26ccbeee4c5b0c227c" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument_group::_description</definition>
+        <argsstring></argsstring>
+        <name>_description</name>
+        <qualifiedname>argon::argument_group::_description</qualifiedname>
+        <initializer>= &quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="224" column="17" bodyfile="include/argon/argument_group.hpp" bodystart="224" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a2ebe5b41977037e5c05d36f728031dcc" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument_group::_hidden</definition>
+        <argsstring></argsstring>
+        <name>_hidden</name>
+        <qualifiedname>argon::argument_group::_hidden</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="226" column="10" bodyfile="include/argon/argument_group.hpp" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1a1c800e604fc51cbfafe658a75536ee8d" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument_group::_required</definition>
+        <argsstring></argsstring>
+        <name>_required</name>
+        <qualifiedname>argon::argument_group::_required</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="227" column="10" bodyfile="include/argon/argument_group.hpp" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument__group_1acb5d646fbf2ee4df89e95c5cc8d146dd" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument_group::_mutually_exclusive</definition>
+        <argsstring></argsstring>
+        <name>_mutually_exclusive</name>
+        <qualifiedname>argon::argument_group::_mutually_exclusive</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="228" column="10" bodyfile="include/argon/argument_group.hpp" bodystart="228" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classargon_1_1argument__group_1a4b790ef4a6bf762a4f0abcce58c5ca78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_group::argument_group</definition>
+        <argsstring>()=delete</argsstring>
+        <name>argument_group</name>
+        <qualifiedname>argon::argument_group::argument_group</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="42" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1ae3c3b73046ff2d3cd7981c0597a34638" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_group::name</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>name</name>
+        <qualifiedname>argon::argument_group::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The name of the argument group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="45" column="24" bodyfile="include/argon/argument_group.hpp" bodystart="45" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a8916c0c35b502d5a7a614e37c4ba5ff4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::description</definition>
+        <argsstring>(std::string_view description) noexcept</argsstring>
+        <name>description</name>
+        <qualifiedname>argon::argument_group::description</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>description</declname>
+        </param>
+        <briefdescription>
+<para>Set the description for the argument group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>description</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The description to set. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="52" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="52" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a94101f5c3d99348df2e4ca28f6c98fa5" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_group::description</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>description</name>
+        <qualifiedname>argon::argument_group::description</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The description of the argument group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="58" column="24" bodyfile="include/argon/argument_group.hpp" bodystart="58" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a0e6ced80b2d9f624b3b0c2af124a9981" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::hidden</definition>
+        <argsstring>(const bool h=true) noexcept</argsstring>
+        <name>hidden</name>
+        <qualifiedname>argon::argument_group::hidden</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>h</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>hidden</computeroutput> attribute of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><itemizedlist>
+<listitem><para>If set to true, the group will be hidden from the help output.</para>
+</listitem><listitem><para>Groups are NOT hidden by default.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>h</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to set for the attribute (default: true). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="69" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="69" bodyend="72"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1adfbe4e322f399b3f434d864e534638ae" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_group::is_hidden</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_hidden</name>
+        <qualifiedname>argon::argument_group::is_hidden</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the group is hidden from the help output, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="75" column="11" bodyfile="include/argon/argument_group.hpp" bodystart="75" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a05f7ad10a90299391b3f3d2c099cf934" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::required</definition>
+        <argsstring>(const bool r=true) noexcept</argsstring>
+        <name>required</name>
+        <qualifiedname>argon::argument_group::required</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>r</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>required</computeroutput> attribute of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><itemizedlist>
+<listitem><para>If set to true, the parser will require at least one argument from the group to be used in the command-line.</para>
+</listitem><listitem><para>If no arguments from the group are used, an exception will be thrown.</para>
+</listitem><listitem><para>Argument groups are NOT required by default.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to set for the attribute (default: true). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="87" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="87" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1afe8713f3b9f301718f31b34e52d3f102" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_group::is_required</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_required</name>
+        <qualifiedname>argon::argument_group::is_required</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the group is required, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="93" column="11" bodyfile="include/argon/argument_group.hpp" bodystart="93" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1ad9f1737189b18461faa9c3ef4aad8086" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::mutually_exclusive</definition>
+        <argsstring>(const bool me=true) noexcept</argsstring>
+        <name>mutually_exclusive</name>
+        <qualifiedname>argon::argument_group::mutually_exclusive</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>me</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>mutually_exclusive</computeroutput> attribute of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><itemizedlist>
+<listitem><para>If set to true, the parser will allow at most one argument from the group to be used in the command-line.</para>
+</listitem><listitem><para>If more than one argument from the group is used, an exception will be thrown.</para>
+</listitem><listitem><para>Argument groups are NOT mutually exclusive by default.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>me</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to set for the attribute (default: true). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="105" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="105" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1ac43739395a15ebda8b1a77ea2a5b37e5" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_group::is_mutually_exclusive</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_mutually_exclusive</name>
+        <qualifiedname>argon::argument_group::is_mutually_exclusive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the group is mutually exclusive, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="111" column="11" bodyfile="include/argon/argument_group.hpp" bodystart="111" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a8961264d90e2306501aca01f9219fdfd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::with_prefix</definition>
+        <argsstring>(std::string_view prefix) noexcept</argsstring>
+        <name>with_prefix</name>
+        <qualifiedname>argon::argument_group::with_prefix</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>prefix</declname>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>prefix</computeroutput> attribute of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If set, each argument added to the group will have the given value prepended to its name.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to set for the attribute. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="121" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="121" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1ad843857230cdda58c85a34cc00e91b1f" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_group::prefix</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>prefix</name>
+        <qualifiedname>argon::argument_group::prefix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The common prefix applied to arguments in this group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="127" column="24" bodyfile="include/argon/argument_group.hpp" bodystart="127" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a864f51b5e8be297a60b8c0dbeae1d717" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &amp;</type>
+        <definition>argument_group &amp; argon::argument_group::with_suffix</definition>
+        <argsstring>(std::string_view suffix) noexcept</argsstring>
+        <name>with_suffix</name>
+        <qualifiedname>argon::argument_group::with_suffix</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>suffix</declname>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>suffix</computeroutput> attribute of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If set, each argument added to the group will have the given value appended to its name.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>suffix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to set for the attribute. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the group instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="137" column="20" bodyfile="include/argon/argument_group.hpp" bodystart="137" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a324ce26b3343fdde1ba03c69606a2d82" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument_group::suffix</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>suffix</name>
+        <qualifiedname>argon::argument_group::suffix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The common suffix applied to arguments in this group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="143" column="24" bodyfile="include/argon/argument_group.hpp" bodystart="143" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a8c6c7505b6502ce78e8918baf1a70134" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_group::is_used</definition>
+        <argsstring>(std::string_view arg_base_name) const noexcept</argsstring>
+        <name>is_used</name>
+        <qualifiedname>argon::argument_group::is_used</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+<para>Check if a specific argument in the group was used in the command-line. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument was used on the command line, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="152" column="11" bodyfile="include/argon/argument_parser.hpp" bodystart="1699" bodyend="1701"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1af29c6c1b1874f55355dab9210950b28a" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t argon::argument_group::count</definition>
+        <argsstring>(std::string_view arg_base_name) const noexcept</argsstring>
+        <name>count</name>
+        <qualifiedname>argon::argument_group::count</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+<para>Get the usage count of the given argument in the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of times the argument has been used. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="157" column="18" bodyfile="include/argon/argument_parser.hpp" bodystart="1703" bodyend="1705"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1af36ae2144d84374a2fd3645396ee1d85" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument_group::has_value</definition>
+        <argsstring>(std::string_view arg_base_name) const noexcept</argsstring>
+        <name>has_value</name>
+        <qualifiedname>argon::argument_group::has_value</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+<para>Check if the given argument in the group has a value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument has a value, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="162" column="11" bodyfile="include/argon/argument_parser.hpp" bodystart="1707" bodyend="1709"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a7a9eb504bec10babb559383baaa46a38" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+            <defval>std::string</defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="traits_8hpp_1a00c9d2e476e59310593683f2d2d01f41" kindref="member">traits::argument_result_type</ref>&lt; T &gt;</type>
+        <definition>traits::argument_result_type&lt; T &gt; argon::argument_group::value</definition>
+        <argsstring>(std::string_view arg_base_name) const</argsstring>
+        <name>value</name>
+        <qualifiedname>argon::argument_group::value</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+<para>Get the value of the given argument in the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the argument value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of the argument. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1lookup__failure" kindref="compound">argon::lookup_failure</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument cannot be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1type__error" kindref="compound">argon::type_error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the requested type does not match the argument&apos;s type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="171" column="35" bodyfile="include/argon/argument_parser.hpp" bodystart="1712" bodyend="1714"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a57e181e090ce8ee5b5bc98b542e6f589" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+            <defval>std::string</defval>
+          </param>
+          <param>
+            <type>std::convertible_to&lt; T &gt;</type>
+            <declname>U</declname>
+            <defname>U</defname>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T argon::argument_group::value_or</definition>
+        <argsstring>(std::string_view arg_base_name, U &amp;&amp;fallback_value) const</argsstring>
+        <name>value_or</name>
+        <qualifiedname>argon::argument_group::value_or</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <param>
+          <type>U &amp;&amp;</type>
+          <declname>fallback_value</declname>
+        </param>
+        <briefdescription>
+<para>Get the value of the given argument in the group, if it has any, or a fallback value if not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the argument value. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fallback value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>fallback_value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fallback value to return if the argument has no values. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of the argument, or the fallback value. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1lookup__failure" kindref="compound">argon::lookup_failure</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument cannot be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1type__error" kindref="compound">argon::type_error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the requested type does not match the argument&apos;s type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="182" column="8" bodyfile="include/argon/argument_parser.hpp" bodystart="1717" bodyend="1721"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a291ed098644cc7e21e88d5150937c649" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+            <defval>std::string</defval>
+          </param>
+        </templateparamlist>
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>const std::vector&lt; T &gt; &amp; argon::argument_group::values</definition>
+        <argsstring>(std::string_view arg_base_name) const</argsstring>
+        <name>values</name>
+        <qualifiedname>argon::argument_group::values</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+<para>Get all values of the given argument in the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the argument values. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>arg_base_name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The base name of the argument (without the group&apos;s prefix or suffix). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The values of the argument as a vector. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1lookup__failure" kindref="compound">argon::lookup_failure</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument cannot be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1type__error" kindref="compound">argon::type_error</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the requested type does not match the argument&apos;s type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="191" column="24" bodyfile="include/argon/argument_parser.hpp" bodystart="1724" bodyend="1726"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classargon_1_1argument__group_1aab8ce06b64824fbf98ec0190026a6462" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="classargon_1_1argument__group" kindref="compound">argument_group</ref> &gt;</type>
+        <definition>static std::unique_ptr&lt; argument_group &gt; argon::argument_group::create</definition>
+        <argsstring>(argument_parser &amp;parser, std::string_view name)</argsstring>
+        <name>create</name>
+        <qualifiedname>argon::argument_group::create</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> &amp;</type>
+          <declname>parser</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="199" column="28" bodyfile="include/argon/argument_group.hpp" bodystart="199" bodyend="201"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classargon_1_1argument__group_1ace69e5c226f6d91d64c00a460d3bf890" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_group::argument_group</definition>
+        <argsstring>(argument_parser &amp;parser, const std::string_view name)</argsstring>
+        <name>argument_group</name>
+        <qualifiedname>argon::argument_group::argument_group</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> &amp;</type>
+          <declname>parser</declname>
+        </param>
+        <param>
+          <type>const std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="203" column="5" bodyfile="include/argon/argument_group.hpp" bodystart="203" bodyend="204"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1aeec067a2ed97d8515c56775f9d2e64ba" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void argon::argument_group::_add_argument</definition>
+        <argsstring>(arg_ptr_t arg) noexcept</argsstring>
+        <name>_add_argument</name>
+        <qualifiedname>argon::argument_group::_add_argument</qualifiedname>
+        <param>
+          <type>arg_ptr_t</type>
+          <declname>arg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="206" column="10" bodyfile="include/argon/argument_group.hpp" bodystart="206" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument__group_1a1929e1797b9b5dc8f6891598f645a021" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string argon::argument_group::_format_arg_name</definition>
+        <argsstring>(std::string_view arg_base_name) const noexcept</argsstring>
+        <name>_format_arg_name</name>
+        <qualifiedname>argon::argument_group::_format_arg_name</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>arg_base_name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_group.hpp" line="210" column="18" bodyfile="include/argon/argument_group.hpp" bodystart="210" bodyend="212"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Represents a group of arguments. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Groups allow arguments to be organized under a dedicated section in the parser&apos;s help message.</para>
+<para>A group can be marked as:<itemizedlist>
+<listitem><para>required: <bold>at least one</bold> argument from the group must be used in the command-line</para>
+</listitem><listitem><para>mutually exclusive: <bold>at most one</bold> argument from the group can be used in the command-line</para>
+</listitem></itemizedlist>
+</para>
+<para><simplesect kind="note"><para>- This class is not intended to be constructed directly, but rather through the <computeroutput>add_group</computeroutput> method of <ref refid="classargon_1_1argument__parser" kindref="compound">argon::argument_parser</ref>. </para>
+</simplesect>
+<simplesect kind="note"><para>- User defined groups may contain only optional arguments (and flags).</para>
+</simplesect>
+Example usage: <programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classargon_1_1argument__parser" kindref="compound">argon::argument_parser</ref><sp/>parser(</highlight><highlight class="stringliteral">&quot;myprog&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="keyword">auto</highlight><highlight class="normal">&amp;<sp/>out_opts<sp/>=<sp/>parser.add_group(</highlight><highlight class="stringliteral">&quot;Output<sp/>Options&quot;</highlight><highlight class="normal">).mutually_exclusive();</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">group.add_optional_argument(out_opts,<sp/></highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;o&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>.nargs(1)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Print<sp/>output<sp/>to<sp/>the<sp/>given<sp/>file&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">group.add_optional_argument&lt;<ref refid="structargon_1_1none__type" kindref="compound">argon::none_type</ref>&gt;(out_opts,<sp/></highlight><highlight class="stringliteral">&quot;print&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;p&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Print<sp/>output<sp/>to<sp/>the<sp/>console&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> Here <computeroutput>out_opts</computeroutput> is a mutually exclusive group, so using both arguments at the same time would cause an error. </para>
+    </detaileddescription>
+    <location file="include/argon/argument_group.hpp" line="40" column="1" bodyfile="include/argon/argument_group.hpp" bodystart="40" bodyend="229"/>
+    <listofallmembers>
+      <member refid="classargon_1_1argument__group_1aeec067a2ed97d8515c56775f9d2e64ba" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_add_argument</name></member>
+      <member refid="classargon_1_1argument__group_1a8be69f42ee1b1199b23c323672d9b3ba" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_arguments</name></member>
+      <member refid="classargon_1_1argument__group_1a2196a9f9244bab26ccbeee4c5b0c227c" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_description</name></member>
+      <member refid="classargon_1_1argument__group_1a1929e1797b9b5dc8f6891598f645a021" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_format_arg_name</name></member>
+      <member refid="classargon_1_1argument__group_1a2ebe5b41977037e5c05d36f728031dcc" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_hidden</name></member>
+      <member refid="classargon_1_1argument__group_1acb5d646fbf2ee4df89e95c5cc8d146dd" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_mutually_exclusive</name></member>
+      <member refid="classargon_1_1argument__group_1a57b1182430b6c9f20c267fac79baabd6" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_name</name></member>
+      <member refid="classargon_1_1argument__group_1a1a729fe374fd1de61e3b150334c5dbaf" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_parser</name></member>
+      <member refid="classargon_1_1argument__group_1a316c4d29c055032f468f49b349d0b004" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_prefix</name></member>
+      <member refid="classargon_1_1argument__group_1a1c800e604fc51cbfafe658a75536ee8d" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_required</name></member>
+      <member refid="classargon_1_1argument__group_1afe46971249abf5eb4cb8696c6140d4cf" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>_suffix</name></member>
+      <member refid="classargon_1_1argument__group_1a177692500d143aa0f923ae2f0be72c3d" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>arg_ptr_t</name></member>
+      <member refid="classargon_1_1argument__group_1a0bcade9cdf1d6136348bc0b9707c1c4a" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>arg_ptr_vec_t</name></member>
+      <member refid="classargon_1_1argument__group_1a4b790ef4a6bf762a4f0abcce58c5ca78" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>argument_group</name></member>
+      <member refid="classargon_1_1argument__group_1ace69e5c226f6d91d64c00a460d3bf890" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>argument_group</name></member>
+      <member refid="classargon_1_1argument__group_1a48c24326493dd6f87ebc97197d58d586" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>argument_parser</name></member>
+      <member refid="classargon_1_1argument__group_1af29c6c1b1874f55355dab9210950b28a" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>count</name></member>
+      <member refid="classargon_1_1argument__group_1aab8ce06b64824fbf98ec0190026a6462" prot="private" virt="non-virtual"><scope>argon::argument_group</scope><name>create</name></member>
+      <member refid="classargon_1_1argument__group_1a8916c0c35b502d5a7a614e37c4ba5ff4" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>description</name></member>
+      <member refid="classargon_1_1argument__group_1a94101f5c3d99348df2e4ca28f6c98fa5" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>description</name></member>
+      <member refid="classargon_1_1argument__group_1af36ae2144d84374a2fd3645396ee1d85" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>has_value</name></member>
+      <member refid="classargon_1_1argument__group_1a0e6ced80b2d9f624b3b0c2af124a9981" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>hidden</name></member>
+      <member refid="classargon_1_1argument__group_1adfbe4e322f399b3f434d864e534638ae" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>is_hidden</name></member>
+      <member refid="classargon_1_1argument__group_1ac43739395a15ebda8b1a77ea2a5b37e5" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>is_mutually_exclusive</name></member>
+      <member refid="classargon_1_1argument__group_1afe8713f3b9f301718f31b34e52d3f102" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>is_required</name></member>
+      <member refid="classargon_1_1argument__group_1a8c6c7505b6502ce78e8918baf1a70134" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>is_used</name></member>
+      <member refid="classargon_1_1argument__group_1ad9f1737189b18461faa9c3ef4aad8086" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>mutually_exclusive</name></member>
+      <member refid="classargon_1_1argument__group_1ae3c3b73046ff2d3cd7981c0597a34638" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>name</name></member>
+      <member refid="classargon_1_1argument__group_1ad843857230cdda58c85a34cc00e91b1f" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>prefix</name></member>
+      <member refid="classargon_1_1argument__group_1a05f7ad10a90299391b3f3d2c099cf934" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>required</name></member>
+      <member refid="classargon_1_1argument__group_1a324ce26b3343fdde1ba03c69606a2d82" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>suffix</name></member>
+      <member refid="classargon_1_1argument__group_1a7a9eb504bec10babb559383baaa46a38" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>value</name></member>
+      <member refid="classargon_1_1argument__group_1a57e181e090ce8ee5b5bc98b542e6f589" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>value_or</name></member>
+      <member refid="classargon_1_1argument__group_1a291ed098644cc7e21e88d5150937c649" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>values</name></member>
+      <member refid="classargon_1_1argument__group_1a8961264d90e2306501aca01f9219fdfd" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>with_prefix</name></member>
+      <member refid="classargon_1_1argument__group_1a864f51b5e8be297a60b8c0dbeae1d717" prot="public" virt="non-virtual"><scope>argon::argument_group</scope><name>with_suffix</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1argument__parser_1_1parsing__state" kind="struct" language="C++" prot="private">
+    <compoundname>argon::argument_parser::parsing_state</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1argument__parser_1_1parsing__state_1a05ad36855bb055024b13e0e856caa5fa" prot="public" static="no" mutable="no">
+        <type>arg_ptr_t</type>
+        <definition>arg_ptr_t argon::argument_parser::parsing_state::curr_arg</definition>
+        <argsstring></argsstring>
+        <name>curr_arg</name>
+        <qualifiedname>argon::argument_parser::parsing_state::curr_arg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1036" column="19" bodyfile="include/argon/argument_parser.hpp" bodystart="1036" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1argument__parser_1_1parsing__state_1aa5e0c3e9555b2d59b3b0ffeecd2032a7" prot="public" static="no" mutable="no">
+        <type>arg_ptr_vec_iter_t</type>
+        <definition>arg_ptr_vec_iter_t argon::argument_parser::parsing_state::curr_pos_arg_it</definition>
+        <argsstring></argsstring>
+        <name>curr_pos_arg_it</name>
+        <qualifiedname>argon::argument_parser::parsing_state::curr_pos_arg_it</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1037" column="28" bodyfile="include/argon/argument_parser.hpp" bodystart="1037" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1argument__parser_1_1parsing__state_1aaf95c3aeab4460100b924035b770fd7b" prot="public" static="no" mutable="no">
+        <type>const bool</type>
+        <definition>const bool argon::argument_parser::parsing_state::parse_known_only</definition>
+        <argsstring></argsstring>
+        <name>parse_known_only</name>
+        <qualifiedname>argon::argument_parser::parsing_state::parse_known_only</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1038" column="20" bodyfile="include/argon/argument_parser.hpp" bodystart="1038" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1argument__parser_1_1parsing__state_1a7b8e87fa7bd04a862ba34820537a7b79" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt;std::string&gt; argon::argument_parser::parsing_state::unknown_args</definition>
+        <argsstring></argsstring>
+        <name>unknown_args</name>
+        <qualifiedname>argon::argument_parser::parsing_state::unknown_args</qualifiedname>
+        <initializer>= {}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1039" column="21" bodyfile="include/argon/argument_parser.hpp" bodystart="1039" bodyend="1039"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1argument__parser_1_1parsing__state_1a85e55e0c78de2025eea92ee9b145b762" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument_parser::parsing_state::parsing_state</definition>
+        <argsstring>(argument_parser &amp;parser, const bool parse_known_only=false)</argsstring>
+        <name>parsing_state</name>
+        <qualifiedname>argon::argument_parser::parsing_state::parsing_state</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> &amp;</type>
+          <declname>parser</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>parse_known_only</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1026" column="9" bodyfile="include/argon/argument_parser.hpp" bodystart="1026" bodyend="1029"/>
+      </memberdef>
+      <memberdef kind="function" id="structargon_1_1argument__parser_1_1parsing__state_1a9e8b940f9726597cd3713e0c00d96435" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void argon::argument_parser::parsing_state::set_parser</definition>
+        <argsstring>(argument_parser &amp;parser)</argsstring>
+        <name>set_parser</name>
+        <qualifiedname>argon::argument_parser::parsing_state::set_parser</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> &amp;</type>
+          <declname>parser</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="1031" column="14" bodyfile="include/argon/argument_parser.hpp" bodystart="1031" bodyend="1034"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/argument_parser.hpp" line="1025" column="5" bodyfile="include/argon/argument_parser.hpp" bodystart="1025" bodyend="1040"/>
+    <listofallmembers>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1a05ad36855bb055024b13e0e856caa5fa" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>curr_arg</name></member>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1aa5e0c3e9555b2d59b3b0ffeecd2032a7" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>curr_pos_arg_it</name></member>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1aaf95c3aeab4460100b924035b770fd7b" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>parse_known_only</name></member>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1a85e55e0c78de2025eea92ee9b145b762" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>parsing_state</name></member>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1a9e8b940f9726597cd3713e0c00d96435" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>set_parser</name></member>
+      <member refid="structargon_1_1argument__parser_1_1parsing__state_1a7b8e87fa7bd04a862ba34820537a7b79" prot="public" virt="non-virtual"><scope>argon::argument_parser::parsing_state</scope><name>unknown_args</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

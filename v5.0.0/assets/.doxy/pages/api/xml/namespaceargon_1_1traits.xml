@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon_1_1traits" kind="namespace" language="C++">
+    <compoundname>argon::traits</compoundname>
+    <innerclass refid="structargon_1_1traits_1_1is__instantiation__of" prot="public">argon::traits::is_instantiation_of</innerclass>
+    <innerclass refid="structargon_1_1traits_1_1is__instantiation__of_3_01U_3_01Args_8_8_8_01_4_00_01U_01_4" prot="public">argon::traits::is_instantiation_of&lt; U&lt; Args... &gt;, U &gt;</innerclass>
+    <sectiondef kind="enum">
+      <member refid="group__argon-traits_1ga3ed1bf396f76655f438f8a3ce8f66fa6" kind="enum"><name>type_validator</name></member>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="traits_8hpp_1a00c9d2e476e59310593683f2d2d01f41" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>std::conditional_t&lt; std::is_trivially_copyable_v&lt; T &gt; and sizeof(T)&lt;=sizeof(void *), T, const T &amp; &gt;</type>
+        <definition>using argon::traits::argument_result_type = typedef std::conditional_t&lt;std::is_trivially_copyable_v&lt;T&gt; and sizeof(T) &lt;= sizeof(void*), T, const T&amp;&gt;</definition>
+        <argsstring></argsstring>
+        <name>argument_result_type</name>
+        <qualifiedname>argon::traits::argument_result_type</qualifiedname>
+        <briefdescription>
+<para>Defines the return type for argument value getters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Resolves to <computeroutput>T</computeroutput> (by value) if the type is <emphasis>small</emphasis> and trivially copyable. Otherwise, resolves to <computeroutput>const T&amp;</computeroutput> (by const reference).</para>
+<para><simplesect kind="note"><para>This trait was introduced to safely bypass the <computeroutput>std::vector&lt;bool&gt;</computeroutput> proxy reference trap, ensuring boolean values are always returned by value while complex types avoid deep copies. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/traits.hpp" line="63" column="1" bodyfile="include/argon/traits.hpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <member refid="group__argon-traits_1ga0b758b2bd5824515a8f76ab81f366d9e" kind="variable"><name>is_instantiation_of_v</name></member>
+      <member refid="group__argon-traits_1gad442f578cd26bbeb508e242594a29209" kind="variable"><name>is_valid_type_v</name></member>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp" line="15" column="1"/>
+  </compounddef>
+</doxygen>

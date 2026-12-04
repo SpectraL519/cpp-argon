@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1action_1_1util_1_1apply__visitor" kind="struct" language="C++" prot="public">
+    <compoundname>argon::action::util::apply_visitor</compoundname>
+    <includes refid="util_8hpp" local="no">argon/action/util.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>traits::c_argument_value_type</type>
+        <declname>T</declname>
+        <defname>T</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structargon_1_1action_1_1util_1_1apply__visitor_1aace87fe374bc6d0d0c71c2b86c878c14" prot="public" static="no">
+        <type>T</type>
+        <definition>using argon::action::util::apply_visitor&lt; T &gt;::value_type =  T</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>argon::action::util::apply_visitor::value_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="34" column="5" bodyfile="include/argon/action/util.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1action_1_1util_1_1apply__visitor_1a8c0fc90464731f5eea70f6ab5c984c4e" prot="public" static="no" mutable="no">
+        <type>value_type &amp;</type>
+        <definition>value_type&amp; argon::action::util::apply_visitor&lt; T &gt;::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>argon::action::util::apply_visitor::value</qualifiedname>
+        <briefdescription>
+<para>A reference to the argument&apos;s value for which the action will be applied. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="46" column="16" bodyfile="include/argon/action/util.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1action_1_1util_1_1apply__visitor_1ab56c8e4d814e73feab8ad0cb176d6ac7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void argon::action::util::apply_visitor&lt; T &gt;::operator()</definition>
+        <argsstring>(const std::function&lt; void(const value_type &amp;)&gt; &amp;action) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>argon::action::util::apply_visitor::operator()</qualifiedname>
+        <param>
+          <type>const std::function&lt; void(const value_type &amp;)&gt; &amp;</type>
+          <declname>action</declname>
+        </param>
+        <briefdescription>
+<para>The call operator overload for the <emphasis>observe</emphasis> action type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="37" column="10" bodyfile="include/argon/action/util.hpp" bodystart="37" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="structargon_1_1action_1_1util_1_1apply__visitor_1a21e912e5fe67c8cfdf5f841c43202197" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void argon::action::util::apply_visitor&lt; T &gt;::operator()</definition>
+        <argsstring>(const std::function&lt; void(value_type &amp;)&gt; &amp;action) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>argon::action::util::apply_visitor::operator()</qualifiedname>
+        <param>
+          <type>const std::function&lt; void(value_type &amp;)&gt; &amp;</type>
+          <declname>action</declname>
+        </param>
+        <briefdescription>
+<para>The call operator overload for the <emphasis>modify</emphasis> action type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="42" column="10" bodyfile="include/argon/action/util.hpp" bodystart="42" bodyend="44"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A visitor structure used to apply <emphasis>value</emphasis> actions. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The argument&apos;s value type </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="include/argon/action/util.hpp" line="33" column="1" bodyfile="include/argon/action/util.hpp" bodystart="33" bodyend="47"/>
+    <listofallmembers>
+      <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1ab56c8e4d814e73feab8ad0cb176d6ac7" prot="public" virt="non-virtual"><scope>argon::action::util::apply_visitor</scope><name>operator()</name></member>
+      <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1a21e912e5fe67c8cfdf5f841c43202197" prot="public" virt="non-virtual"><scope>argon::action::util::apply_visitor</scope><name>operator()</name></member>
+      <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1a8c0fc90464731f5eea70f6ab5c984c4e" prot="public" virt="non-virtual"><scope>argon::action::util::apply_visitor</scope><name>value</name></member>
+      <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1aace87fe374bc6d0d0c71c2b86c878c14" prot="public" virt="non-virtual"><scope>argon::action::util::apply_visitor</scope><name>value_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

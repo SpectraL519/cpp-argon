@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__action__category" kind="concept">
+    <compoundname>argon::traits::c_action_category</compoundname>
+    <includes refid="action_2traits_8hpp" local="no">argon/action/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename AC</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename AC&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__action__category" kindref="compound">argon::traits::c_action_category</ref> =  c_one_of&lt;AC, action::value, action::on_flag&gt;    </initializer>
+    <briefdescription>
+<para>Validates that <computeroutput>AC</computeroutput> is a valid action category tag (<computeroutput>action::value</computeroutput> or <computeroutput>action::on_flag</computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp" line="20" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon_1_1util" kind="namespace" language="C++">
+    <compoundname>argon::util</compoundname>
+    <sectiondef kind="func">
+      <member refid="group__argon-util_1gad8739dc5c8e748104fab71e285991864" kind="function"><name>as_string</name></member>
+      <memberdef kind="function" id="string_8hpp_1aba846525fe3d0d1b7f9e4720676a7f32" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::util::contains_whitespaces</definition>
+        <argsstring>(std::string_view str) noexcept</argsstring>
+        <name>contains_whitespaces</name>
+        <qualifiedname>argon::util::contains_whitespaces</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+<para>Checks whether a string contains any whitespace characters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/string.hpp" line="32" column="14" bodyfile="include/argon/util/string.hpp" bodystart="32" bodyend="34"/>
+      </memberdef>
+      <member refid="group__argon-util_1gac23f1aef1861b94c8ede068669ecfd09" kind="function"><name>join</name></member>
+      <member refid="group__argon-util_1gadcc7701de62c3b984c83ba08934075eb" kind="function"><name>wrap_text</name></member>
+      <memberdef kind="function" id="string_8hpp_1a024ff63a155a487dbc01e483bab8a1b4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string argon::util::align_text</definition>
+        <argsstring>(const std::string_view text, const std::uint8_t indent_width, const std::size_t max_line_width=0)</argsstring>
+        <name>align_text</name>
+        <qualifiedname>argon::util::align_text</qualifiedname>
+        <param>
+          <type>const std::string_view</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>const std::uint8_t</type>
+          <declname>indent_width</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>max_line_width</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+<para>Formats a block of text, wrapping it to the specified max width and preserving the indent. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The text to format. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>indent_width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of spaces to prepend to each line. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_line_width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum total width of a line (including indent). 0 disables wrapping. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The formatted string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/string.hpp" line="116" column="21" bodyfile="include/argon/util/string.hpp" bodystart="116" bodyend="140"/>
+      </memberdef>
+      <member refid="group__argon-util_1ga697086a1647670328a544c9dcb97c8a1" kind="function"><name>demangled_type_name</name></member>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/util/string.hpp" line="18" column="1"/>
+  </compounddef>
+</doxygen>

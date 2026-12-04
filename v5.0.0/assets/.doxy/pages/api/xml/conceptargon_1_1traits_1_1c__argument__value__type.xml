@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__argument__value__type" kind="concept">
+    <compoundname>argon::traits::c_argument_value_type</compoundname>
+    <includes refid="traits_8hpp" local="no">argon/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename T&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__argument__value__type" kindref="compound">argon::traits::c_argument_value_type</ref> = 
+    std::same_as&lt;T, <ref refid="structargon_1_1none__type" kindref="compound">argon::none_type</ref>&gt;
+    or (std::semiregular&lt;T&gt; and (c_trivially_readable&lt;T&gt; or c_readable&lt;T&gt;))    </initializer>
+    <briefdescription>
+<para>The concept is used to verify the validity of the arguments&apos; value types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="include/argon/traits.hpp" line="51" column="1"/>
+  </compounddef>
+</doxygen>

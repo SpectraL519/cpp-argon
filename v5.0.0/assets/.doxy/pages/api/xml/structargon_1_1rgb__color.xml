@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1rgb__color" kind="struct" language="C++" prot="public">
+    <compoundname>argon::rgb_color</compoundname>
+    <includes refid="types_8hpp" local="no">argon/types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1rgb__color_1a090a6e49bb4b858074c73f487894d815" prot="public" static="no" mutable="no">
+        <type>std::uint8_t</type>
+        <definition>std::uint8_t argon::rgb_color::r</definition>
+        <argsstring></argsstring>
+        <name>r</name>
+        <qualifiedname>argon::rgb_color::r</qualifiedname>
+        <initializer>= 0u</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="35" column="18" bodyfile="include/argon/types.hpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1rgb__color_1aff03ae931fd2615929fb8bfe5098ed0f" prot="public" static="no" mutable="no">
+        <type>std::uint8_t</type>
+        <definition>std::uint8_t argon::rgb_color::g</definition>
+        <argsstring></argsstring>
+        <name>g</name>
+        <qualifiedname>argon::rgb_color::g</qualifiedname>
+        <initializer>= 0u</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="36" column="18" bodyfile="include/argon/types.hpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1rgb__color_1a82a5f021315afdd6912fb04ceefdb7e8" prot="public" static="no" mutable="no">
+        <type>std::uint8_t</type>
+        <definition>std::uint8_t argon::rgb_color::b</definition>
+        <argsstring></argsstring>
+        <name>b</name>
+        <qualifiedname>argon::rgb_color::b</qualifiedname>
+        <initializer>= 0u</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="37" column="18" bodyfile="include/argon/types.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1rgb__color_1a1a83ef75562ae0cfab5fa51cb7a6124d" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::rgb_color::operator==</definition>
+        <argsstring>(const rgb_color &amp;) const noexcept=default</argsstring>
+        <name>operator==</name>
+        <qualifiedname>argon::rgb_color::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structargon_1_1rgb__color" kindref="compound">rgb_color</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="39" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Represents a 24-bit RGB color for terminal styling. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/types.hpp" line="34" column="1" bodyfile="include/argon/types.hpp" bodystart="34" bodyend="40"/>
+    <listofallmembers>
+      <member refid="structargon_1_1rgb__color_1a82a5f021315afdd6912fb04ceefdb7e8" prot="public" virt="non-virtual"><scope>argon::rgb_color</scope><name>b</name></member>
+      <member refid="structargon_1_1rgb__color_1aff03ae931fd2615929fb8bfe5098ed0f" prot="public" virt="non-virtual"><scope>argon::rgb_color</scope><name>g</name></member>
+      <member refid="structargon_1_1rgb__color_1a1a83ef75562ae0cfab5fa51cb7a6124d" prot="public" virt="non-virtual"><scope>argon::rgb_color</scope><name>operator==</name></member>
+      <member refid="structargon_1_1rgb__color_1a090a6e49bb4b858074c73f487894d815" prot="public" virt="non-virtual"><scope>argon::rgb_color</scope><name>r</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

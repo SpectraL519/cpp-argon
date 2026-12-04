@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1lookup__failure" kind="struct" language="C++" prot="public">
+    <compoundname>argon::lookup_failure</compoundname>
+    <basecompoundref refid="structargon_1_1argument__parser__exception" prot="public" virt="non-virtual">argon::argument_parser_exception</basecompoundref>
+    <includes refid="exceptions_8hpp" local="no">argon/exceptions.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1lookup__failure_1a4e0ef9555884064be705117c1a66ce9b" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::lookup_failure::lookup_failure</definition>
+        <argsstring>(const std::string &amp;message)</argsstring>
+        <name>lookup_failure</name>
+        <qualifiedname>argon::lookup_failure::lookup_failure</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>message</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/exceptions.hpp" line="99" column="14" bodyfile="include/argon/exceptions.hpp" bodystart="99" bodyend="99"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structargon_1_1lookup__failure_1a79821199ffaab10bd8499500963ae3c8" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structargon_1_1lookup__failure" kindref="compound">lookup_failure</ref></type>
+        <definition>static lookup_failure argon::lookup_failure::argument_not_found</definition>
+        <argsstring>(const std::string_view &amp;arg_name) noexcept</argsstring>
+        <name>argument_not_found</name>
+        <qualifiedname>argon::lookup_failure::argument_not_found</qualifiedname>
+        <param>
+          <type>const std::string_view &amp;</type>
+          <declname>arg_name</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/exceptions.hpp" line="101" column="27" bodyfile="include/argon/exceptions.hpp" bodystart="101" bodyend="103"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Exception type used for element lookup errors. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>argon::argument_parser_exception</label>
+        <link refid="structargon_1_1argument__parser__exception"/>
+      </node>
+      <node id="1">
+        <label>argon::lookup_failure</label>
+        <link refid="structargon_1_1lookup__failure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>argon::argument_parser_exception</label>
+        <link refid="structargon_1_1argument__parser__exception"/>
+      </node>
+      <node id="1">
+        <label>argon::lookup_failure</label>
+        <link refid="structargon_1_1lookup__failure"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/argon/exceptions.hpp" line="98" column="1" bodyfile="include/argon/exceptions.hpp" bodystart="98" bodyend="104"/>
+    <listofallmembers>
+      <member refid="structargon_1_1lookup__failure_1a79821199ffaab10bd8499500963ae3c8" prot="public" virt="non-virtual"><scope>argon::lookup_failure</scope><name>argument_not_found</name></member>
+      <member refid="structargon_1_1argument__parser__exception_1a60ed9fa2b68d8a156506d75f6f271f08" prot="public" virt="non-virtual"><scope>argon::lookup_failure</scope><name>argument_parser_exception</name></member>
+      <member refid="structargon_1_1lookup__failure_1a4e0ef9555884064be705117c1a66ce9b" prot="public" virt="non-virtual"><scope>argon::lookup_failure</scope><name>lookup_failure</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

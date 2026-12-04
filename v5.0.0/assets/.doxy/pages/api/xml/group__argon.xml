@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="group__argon" kind="group">
+    <compoundname>argon</compoundname>
+    <title>CPP-ARGON</title>
+    <innergroup refid="group__argon-core">Core Components</innergroup>
+    <innergroup refid="group__argon-actions">Actions</innergroup>
+    <innergroup refid="group__argon-traits">Traits &amp; Concepts</innergroup>
+    <innergroup refid="group__argon-exceptions">Exceptions</innergroup>
+    <innergroup refid="group__argon-util">Utility</innergroup>
+    <briefdescription>
+<para>The top-level module defining the C++20 command-line argument parsing library. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>CPP-ARGON is a lightweight, concept-driven command-line argument parsing library built around modern C++20 paradigms. It provides a fluent, type-safe API for defining positional and optional arguments, organizing mutually exclusive or required argument groups, nesting hierarchical subparsers, and validating or transforming parsed values through composable actions. </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>
