@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__value__action" kind="concept">
+    <compoundname>argon::traits::c_value_action</compoundname>
+    <includes refid="action_2traits_8hpp" local="no">argon/action/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename F</type>
+      </param>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename F, typename T&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__value__action" kindref="compound">argon::traits::c_value_action</ref> =  c_observe_callable&lt;F, T&gt; or c_modify_callable&lt;F, T&gt;    </initializer>
+    <briefdescription>
+<para>Validates that <computeroutput>F</computeroutput> is a valid value action callable (either observer or modifier) for value type <computeroutput>T</computeroutput>. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp" line="44" column="1"/>
+  </compounddef>
+</doxygen>

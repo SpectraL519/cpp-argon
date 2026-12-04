@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="action_2traits_8hpp" kind="file" language="C++">
+    <compoundname>traits.hpp</compoundname>
+    <includes refid="action_2types_8hpp" local="yes">argon/action/types.hpp</includes>
+    <includes local="no">concepts</includes>
+    <includes local="no">type_traits</includes>
+    <includedby refid="util_8hpp" local="yes">include/argon/action/util.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>include/argon/action/traits.hpp</label>
+        <link refid="action_2traits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>argon/action/types.hpp</label>
+        <link refid="action_2types_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>argon/traits.hpp</label>
+        <link refid="traits_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>argon/types.hpp</label>
+        <link refid="types_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>concepts</label>
+      </node>
+      <node id="5">
+        <label>cstdint</label>
+      </node>
+      <node id="6">
+        <label>format</label>
+      </node>
+      <node id="10">
+        <label>functional</label>
+      </node>
+      <node id="7">
+        <label>iostream</label>
+      </node>
+      <node id="8">
+        <label>optional</label>
+      </node>
+      <node id="9">
+        <label>ranges</label>
+      </node>
+      <node id="13">
+        <label>type_traits</label>
+      </node>
+      <node id="11">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>include/argon/action/predefined.hpp</label>
+        <link refid="predefined_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>include/argon/action/traits.hpp</label>
+        <link refid="action_2traits_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>include/argon/action/util.hpp</label>
+        <link refid="util_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>include/argon/argument.hpp</label>
+        <link refid="argument_8hpp"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>include/argon/argument_parser.hpp</label>
+        <link refid="argument__parser_8hpp"/>
+      </node>
+    </invincdepgraph>
+    <innernamespace refid="namespaceargon">argon</innernamespace>
+    <innernamespace refid="namespaceargon_1_1traits">argon::traits</innernamespace>
+    <briefdescription>
+<para>Defines action-related traits and concepts. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1none__type" kind="struct" language="C++" prot="public">
+    <compoundname>argon::none_type</compoundname>
+    <includes refid="types_8hpp" local="no">argon/types.hpp</includes>
+    <briefdescription>
+<para>A type representing the absence of a value. This type is used for arguments that should not store any values or as a fallback type for conditionally defined types. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/types.hpp" line="20" column="1" bodyfile="include/argon/types.hpp" bodystart="20" bodyend="20"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

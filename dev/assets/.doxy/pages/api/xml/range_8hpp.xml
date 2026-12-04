@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="range_8hpp" kind="file" language="C++">
+    <compoundname>range.hpp</compoundname>
+    <includes local="no">format</includes>
+    <includes local="no">limits</includes>
+    <includes local="no">ostream</includes>
+    <includedby refid="argument_8hpp" local="yes">include/argon/argument.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>include/argon/nargs/range.hpp</label>
+        <link refid="range_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>format</label>
+      </node>
+      <node id="3">
+        <label>limits</label>
+      </node>
+      <node id="4">
+        <label>ostream</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>include/argon/argument.hpp</label>
+        <link refid="argument_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>include/argon/argument_parser.hpp</label>
+        <link refid="argument__parser_8hpp"/>
+      </node>
+      <node id="1">
+        <label>include/argon/nargs/range.hpp</label>
+        <link refid="range_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classargon_1_1nargs_1_1range" prot="public">argon::nargs::range</innerclass>
+    <innernamespace refid="namespaceargon">argon</innernamespace>
+    <innernamespace refid="namespaceargon_1_1nargs">argon::nargs</innernamespace>
+    <briefdescription>
+<para>Defines the <computeroutput>nargs::range</computeroutput> class and it&apos;s builder functions. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/nargs/range.hpp"/>
+  </compounddef>
+</doxygen>

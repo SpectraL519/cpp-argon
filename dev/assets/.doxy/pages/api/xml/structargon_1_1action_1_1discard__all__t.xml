@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1action_1_1discard__all__t" kind="struct" language="C++" prot="public">
+    <compoundname>argon::action::discard_all_t</compoundname>
+    <includes refid="action_2types_8hpp" local="no">argon/action/types.hpp</includes>
+    <briefdescription>
+<para>Tag type used to discard an argument&apos;s parsed, default, and implicit values. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/types.hpp" line="37" column="1" bodyfile="include/argon/action/types.hpp" bodystart="37" bodyend="37"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

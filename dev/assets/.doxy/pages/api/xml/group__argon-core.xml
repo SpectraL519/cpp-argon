@@ -1,0 +1,435 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="group__argon-core" kind="group">
+    <compoundname>argon-core</compoundname>
+    <title>Core Components</title>
+    <innerclass refid="classargon_1_1argument" prot="public">argon::argument</innerclass>
+    <innerclass refid="classargon_1_1argument__base" prot="public">argon::argument_base</innerclass>
+    <innerclass refid="classargon_1_1typed__argument__base" prot="public">argon::typed_argument_base</innerclass>
+    <innerclass refid="classargon_1_1argument__group" prot="public">argon::argument_group</innerclass>
+    <innerclass refid="classargon_1_1argument__name" prot="public">argon::argument_name</innerclass>
+    <innerclass refid="classargon_1_1argument__parser" prot="public">argon::argument_parser</innerclass>
+    <innerclass refid="classargon_1_1nargs_1_1range" prot="public">argon::nargs::range</innerclass>
+    <innerclass refid="structargon_1_1none__type" prot="public">argon::none_type</innerclass>
+    <innerclass refid="structargon_1_1dynamic__name__t" prot="public">argon::dynamic_name_t</innerclass>
+    <innerclass refid="structargon_1_1rgb__color" prot="public">argon::rgb_color</innerclass>
+    <innerclass refid="structargon_1_1text__style" prot="public">argon::text_style</innerclass>
+    <innerclass refid="structargon_1_1format__config" prot="public">argon::format_config</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" prot="public" static="no" strong="yes">
+        <type>bool</type>
+        <name>argument_type</name>
+        <qualifiedname>argon::argument_type</qualifiedname>
+        <enumvalue id="group__argon-core_1gga4b32eb6291a15bebf85d8ebbd3147845ae2d45ea19c2efd31814277330dcdb556" prot="public">
+          <name>positional</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga4b32eb6291a15bebf85d8ebbd3147845ad57c24f3fe52d16e7169b912dd647f0d" prot="public">
+          <name>optional</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>A discriminator type used to specify the type of an argument within the <ref refid="classargon_1_1argument" kindref="compound">argon::argument</ref> class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="29" column="1" bodyfile="include/argon/argument.hpp" bodystart="29" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="enum" id="group__argon-core_1ga6f4e285446f343a2ce9609856af536d9" prot="public" static="no" strong="yes">
+        <type>bool</type>
+        <name>argument_name_discriminator</name>
+        <qualifiedname>argon::argument_name_discriminator</qualifiedname>
+        <enumvalue id="group__argon-core_1gga6f4e285446f343a2ce9609856af536d9af9977027e35d0052c62c1e26e00b7d13" prot="public">
+          <name>n_primary</name>
+          <briefdescription>
+<para>Represents the primary name (used with a long flag prefix <ndash/>). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga6f4e285446f343a2ce9609856af536d9acea61f9e13585d906e14d77960bc70f1" prot="public">
+          <name>n_secondary</name>
+          <briefdescription>
+<para>Represents the secondary name (used with a short flag prefix <ndash/>). </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Argument name member discriminator. This discriminator type is used in the argument initializing methods of the <computeroutput><ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref></computeroutput> class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_name.hpp" line="193" column="1" bodyfile="include/argon/argument_name.hpp" bodystart="193" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="enum" id="group__argon-core_1ga958295d6fc5c8ff8b1da658b1dde6778" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>default_argument</name>
+        <qualifiedname>argon::default_argument</qualifiedname>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a918ad2ff30cfa8b5018b0479aadef7cd" prot="public">
+          <name>p_input</name>
+          <briefdescription>
+<para>A positional argument representing a single input file path. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;input&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.actions&lt;argon::action::observe&gt;(<ref refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kindref="member">argon::action::check_file_exists</ref>())</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Input<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a08173b515fb5e9d04aaa45529dad7c24" prot="public">
+          <name>p_output</name>
+          <briefdescription>
+<para>A positional argument representing a single output file path. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Output<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a35447aaf0d5b59ba78774b40b1b1ded1" prot="public">
+          <name>o_help</name>
+          <briefdescription>
+<para>An optional argument representing the program&apos;s help flag. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_optional_argument&lt;<ref refid="structargon_1_1none__type" kindref="compound">argon::none_type</ref>&gt;(</highlight><highlight class="stringliteral">&quot;help&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.actions&lt;argon::action::on_flag&gt;(<ref refid="group__argon-actions_1gaa2a12ca9573f1c298d13aca6d68dd192" kindref="member">argon::action::print_help</ref>(parser,<sp/>EXIT_SUCCESS))</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Display<sp/>the<sp/>help<sp/>message&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ae3191f2b88ede314edc7f94b307400fa" prot="public">
+          <name>o_version</name>
+          <briefdescription>
+<para>An optional argument representing the program&apos;s version flag. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">arg_parser.add_optional_argument&lt;<ref refid="structargon_1_1none__type" kindref="compound">none_type</ref>&gt;(</highlight><highlight class="stringliteral">&quot;version&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;v&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.actions&lt;action::on_flag&gt;([&amp;arg_parser]()<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>arg_parser.print_version();</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::exit(EXIT_SUCCESS);</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>})</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Display<sp/>program&apos;s<sp/>version<sp/>info&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ac8c00f381cee43220c6d98b5a8f21697" prot="public">
+          <name>o_input</name>
+          <briefdescription>
+<para>A positional argument representing multiple input file paths. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;input&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;i&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.nargs(1ull)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.actions&lt;argon::action::observe&gt;(<ref refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kindref="member">argon::action::check_file_exists</ref>())</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Input<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778af1e87ef28487009304dc738499c3f34e" prot="public">
+          <name>o_output</name>
+          <briefdescription>
+<para>A positional argument representing multiple output file paths. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;o&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.nargs(1ull)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Output<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ae1406910c5c7c468ef44e20e870bfb76" prot="public">
+          <name>o_multi_input</name>
+          <briefdescription>
+<para>A positional argument representing multiple input file paths. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;input&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;i&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.nargs(<ref refid="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" kindref="member">argon::nargs::at_least</ref>(1ull))</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.actions&lt;argon::action::observe&gt;(<ref refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kindref="member">argon::action::check_file_exists</ref>())</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Input<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778af3ad2a215c254891e783ed81e7e7669d" prot="public">
+          <name>o_multi_output</name>
+          <briefdescription>
+<para>A positional argument representing multiple output file paths. Equivalent to: </para>
+          </briefdescription>
+          <detaileddescription>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">parser.add_positional_argument(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;o&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.nargs(<ref refid="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" kindref="member">argon::nargs::at_least</ref>(1ull))</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;Output<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting> </para>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The enumeration of default arguments provided by the library. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="37" column="1" bodyfile="include/argon/argument_parser.hpp" bodystart="37" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="enum" id="group__argon-core_1gab8f65b0dfa4b37b711459d07c5aed420" prot="public" static="no" strong="yes">
+        <type>std::uint8_t</type>
+        <name>unknown_policy</name>
+        <qualifiedname>argon::unknown_policy</qualifiedname>
+        <enumvalue id="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420ae11185b6e35c1b767174dc988aa0f179" prot="public">
+          <name>fail</name>
+          <briefdescription>
+<para>Throw an exception when an unknown argument is encountered. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a1ea4c3ab05ee0c6d4de30740443769cb" prot="public">
+          <name>warn</name>
+          <briefdescription>
+<para>Issue a warning when an unknown argument is encountered. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a567bc1d268f135496de3d5b946b691f3" prot="public">
+          <name>ignore</name>
+          <briefdescription>
+<para>Ignore unknown arguments. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a2d7ea658370d04bd31d1bb8497ca7ef5" prot="public">
+          <name>as_values</name>
+          <briefdescription>
+<para>Treat unknown arguments as positional values. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The enumeration of policies for handling unknown arguments. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument_parser.hpp" line="117" column="1" bodyfile="include/argon/argument_parser.hpp" bodystart="117" bodyend="122"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="group__argon-core_1ga752fe3aeb6623fcff7994d95f0484222" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr count_type</type>
+        <definition>constexpr count_type argon::nargs::min_bound</definition>
+        <argsstring></argsstring>
+        <name>min_bound</name>
+        <qualifiedname>argon::nargs::min_bound</qualifiedname>
+        <initializer>= std::numeric_limits&lt;count_type&gt;::min()</initializer>
+        <briefdescription>
+<para>The minimum bound for the <computeroutput><ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref></computeroutput> class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="20" column="22" bodyfile="include/argon/nargs/range.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group__argon-core_1ga83b97836b7d1bb8dffe969eee07e7f63" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr count_type</type>
+        <definition>constexpr count_type argon::nargs::max_bound</definition>
+        <argsstring></argsstring>
+        <name>max_bound</name>
+        <qualifiedname>argon::nargs::max_bound</qualifiedname>
+        <initializer>= std::numeric_limits&lt;count_type&gt;::max()</initializer>
+        <briefdescription>
+<para>The maximum bound for the <computeroutput><ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref></computeroutput> class. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="24" column="22" bodyfile="include/argon/nargs/range.hpp" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="group__argon-core_1ga724b3ffce6311f3e06f19d80b93e622e" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr dynamic_name_t</type>
+        <definition>constexpr dynamic_name_t argon::dynamic_name</definition>
+        <argsstring></argsstring>
+        <name>dynamic_name</name>
+        <qualifiedname>argon::dynamic_name</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>Tag value that enables dynamic deduction of the program name. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="30" column="33" bodyfile="include/argon/types.hpp" bodystart="30" bodyend="30"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr range</type>
+        <definition>constexpr range argon::nargs::at_least</definition>
+        <argsstring>(const count_type n)</argsstring>
+        <name>at_least</name>
+        <qualifiedname>argon::nargs::at_least</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [n, inf). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="126" column="18" bodyfile="include/argon/nargs/range.hpp" bodystart="126" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-core_1ga9fab15b5368d3d9f99f5dbeb6c241814" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr range</type>
+        <definition>constexpr range argon::nargs::more_than</definition>
+        <argsstring>(const count_type n)</argsstring>
+        <name>more_than</name>
+        <qualifiedname>argon::nargs::more_than</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [n + 1, inf). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="134" column="18" bodyfile="include/argon/nargs/range.hpp" bodystart="134" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-core_1gadc0154921538d71ec45e9d7bf9ce6ec2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr range</type>
+        <definition>constexpr range argon::nargs::less_than</definition>
+        <argsstring>(const count_type n)</argsstring>
+        <name>less_than</name>
+        <qualifiedname>argon::nargs::less_than</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, n - 1]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="142" column="18" bodyfile="include/argon/nargs/range.hpp" bodystart="142" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-core_1gac772e34940e6a32612ffb864fdba0ce0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr range</type>
+        <definition>constexpr range argon::nargs::up_to</definition>
+        <argsstring>(const count_type n)</argsstring>
+        <name>up_to</name>
+        <qualifiedname>argon::nargs::up_to</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, n]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="150" column="18" bodyfile="include/argon/nargs/range.hpp" bodystart="150" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-core_1gace1efbe7840377d5aabac048a7664521" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr range</type>
+        <definition>constexpr range argon::nargs::any</definition>
+        <argsstring>()</argsstring>
+        <name>any</name>
+        <qualifiedname>argon::nargs::any</qualifiedname>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, inf]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="157" column="18" bodyfile="include/argon/nargs/range.hpp" bodystart="157" bodyend="159"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Fundamental parser, argument, grouping, naming, and cardinality types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This group establishes the primary user-facing interface of the library, centered around <ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> and <ref refid="classargon_1_1argument" kindref="compound">argument</ref>. It encompasses argument definitions, logical argument grouping, flag naming, value-count constraints, and the core configuration types that control parsing and help formatting. </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

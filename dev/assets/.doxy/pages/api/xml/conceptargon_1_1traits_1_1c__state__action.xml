@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__state__action" kind="concept">
+    <compoundname>argon::traits::c_state_action</compoundname>
+    <includes refid="action_2traits_8hpp" local="no">argon/action/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename F</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename F&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__state__action" kindref="compound">argon::traits::c_state_action</ref> = 
+    c_state_action_specifier&lt;F&gt;
+    or (std::invocable&lt;std::remove_cvref_t&lt;F&gt;&amp;&gt;
+        and std::same_as&lt;std::invoke_result_t&lt;std::remove_cvref_t&lt;F&gt;&amp;&gt;, void&gt;)    </initializer>
+    <briefdescription>
+<para>Concept validating if a type is a valid state action (a specifier tag or a <computeroutput>void()</computeroutput> invocable callable). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp" line="58" column="1"/>
+  </compounddef>
+</doxygen>

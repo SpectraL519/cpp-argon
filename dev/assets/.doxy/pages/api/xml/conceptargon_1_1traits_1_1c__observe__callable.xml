@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="conceptargon_1_1traits_1_1c__observe__callable" kind="concept">
+    <compoundname>argon::traits::c_observe_callable</compoundname>
+    <includes refid="action_2traits_8hpp" local="no">argon/action/traits.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename F</type>
+      </param>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <initializer>template&lt;typename F, typename T&gt;
+concept <ref refid="conceptargon_1_1traits_1_1c__observe__callable" kindref="compound">argon::traits::c_observe_callable</ref> = 
+    c_argument_value_type&lt;T&gt; and std::invocable&lt;std::remove_cvref_t&lt;F&gt;&amp;, const T&amp;&gt;
+    and std::same_as&lt;std::invoke_result_t&lt;std::remove_cvref_t&lt;F&gt;&amp;, const T&amp;&gt;, void&gt;    </initializer>
+    <briefdescription>
+<para>Validates that <computeroutput>F</computeroutput> is a valid <emphasis>observe</emphasis> callable for value type <computeroutput>T</computeroutput> (<computeroutput>void(const T&amp;)</computeroutput>). </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="note"><para>Safely rejects callables taking non-const <computeroutput>T&amp;</computeroutput>. </para>
+</simplesect>
+</para>
+    </detaileddescription>
+    <location file="include/argon/action/traits.hpp" line="28" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="ansi_8hpp" kind="file" language="C++">
+    <compoundname>ansi.hpp</compoundname>
+    <includes refid="types_8hpp" local="yes">argon/types.hpp</includes>
+    <includes local="no">cstddef</includes>
+    <includes local="no">format</includes>
+    <includes local="no">string</includes>
+    <includes local="no">string_view</includes>
+    <includedby refid="argument__parser_8hpp" local="yes">include/argon/argument_parser.hpp</includedby>
+    <includedby refid="help__builder_8hpp" local="yes">include/argon/detail/help_builder.hpp</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>include/argon/detail/ansi.hpp</label>
+        <link refid="ansi_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>argon/types.hpp</label>
+        <link refid="types_8hpp"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>cstddef</label>
+      </node>
+      <node id="3">
+        <label>cstdint</label>
+      </node>
+      <node id="4">
+        <label>format</label>
+      </node>
+      <node id="5">
+        <label>iostream</label>
+      </node>
+      <node id="6">
+        <label>optional</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="9">
+        <label>string_view</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="4">
+        <label>include/argon/argument.hpp</label>
+        <link refid="argument_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>include/argon/argument_base.hpp</label>
+        <link refid="argument__base_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>include/argon/argument_group.hpp</label>
+        <link refid="argument__group_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>include/argon/argument_parser.hpp</label>
+        <link refid="argument__parser_8hpp"/>
+      </node>
+      <node id="1">
+        <label>include/argon/detail/ansi.hpp</label>
+        <link refid="ansi_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>include/argon/detail/argument_token.hpp</label>
+        <link refid="argument__token_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>include/argon/detail/help_builder.hpp</label>
+        <link refid="help__builder_8hpp"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innernamespace refid="namespaceargon">argon</innernamespace>
+    <briefdescription>
+<para>Defines helper utilities for rendering ANSI escape sequences. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/detail/ansi.hpp"/>
+  </compounddef>
+</doxygen>

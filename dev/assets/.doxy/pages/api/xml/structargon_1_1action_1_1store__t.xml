@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1action_1_1store__t" kind="struct" language="C++" prot="public">
+    <compoundname>argon::action::store_t</compoundname>
+    <includes refid="action_2types_8hpp" local="no">argon/action/types.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>traits::c_argument_value_type</type>
+        <declname>V</declname>
+        <defname>V</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1action_1_1store__t_1acb461e4a42384acb7bca7f08b56eeae3" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; V &gt;</type>
+        <definition>std::vector&lt;V&gt; argon::action::store_t&lt; V &gt;::values</definition>
+        <argsstring></argsstring>
+        <name>values</name>
+        <qualifiedname>argon::action::store_t::values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/types.hpp" line="43" column="17" bodyfile="include/argon/action/types.hpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A type used to store/insert values for an argument by an argument action. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/types.hpp" line="42" column="1" bodyfile="include/argon/action/types.hpp" bodystart="42" bodyend="44"/>
+    <listofallmembers>
+      <member refid="structargon_1_1action_1_1store__t_1acb461e4a42384acb7bca7f08b56eeae3" prot="public" virt="non-virtual"><scope>argon::action::store_t</scope><name>values</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

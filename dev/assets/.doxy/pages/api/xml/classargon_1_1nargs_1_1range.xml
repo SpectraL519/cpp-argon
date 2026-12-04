@@ -1,0 +1,436 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classargon_1_1nargs_1_1range" kind="class" language="C++" prot="public">
+    <compoundname>argon::nargs::range</compoundname>
+    <includes refid="range_8hpp" local="no">argon/nargs/range.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classargon_1_1nargs_1_1range_1a8c86b62d7c1d0af1bde1b318c1ddb937" prot="private" static="no" mutable="no">
+        <type>count_type</type>
+        <definition>count_type argon::nargs::range::_lower_bound</definition>
+        <argsstring></argsstring>
+        <name>_lower_bound</name>
+        <qualifiedname>argon::nargs::range::_lower_bound</qualifiedname>
+        <initializer>= <ref refid="group__argon-core_1ga752fe3aeb6623fcff7994d95f0484222" kindref="member">min_bound</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="118" column="16" bodyfile="include/argon/nargs/range.hpp" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1nargs_1_1range_1aa9f62dbd2ad7671b9f9329746ed5f360" prot="private" static="no" mutable="no">
+        <type>count_type</type>
+        <definition>count_type argon::nargs::range::_upper_bound</definition>
+        <argsstring></argsstring>
+        <name>_upper_bound</name>
+        <qualifiedname>argon::nargs::range::_upper_bound</qualifiedname>
+        <initializer>= <ref refid="group__argon-core_1ga83b97836b7d1bb8dffe969eee07e7f63" kindref="member">max_bound</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="119" column="16" bodyfile="include/argon/nargs/range.hpp" bodystart="119" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a17a7bb99391f371a704bdf93ee71441b" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr argon::nargs::range::range</definition>
+        <argsstring>()=default</argsstring>
+        <name>range</name>
+        <qualifiedname>argon::nargs::range::range</qualifiedname>
+        <briefdescription>
+<para>Default constructor: creates an unbound range. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="31" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a7074541cded48ef871643a5667ab33fb" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr argon::nargs::range::range</definition>
+        <argsstring>(const count_type n)</argsstring>
+        <name>range</name>
+        <qualifiedname>argon::nargs::range::range</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+<para>Exact count constructor: creates range [n, n]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Expected value count. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="35" column="24" bodyfile="include/argon/nargs/range.hpp" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1ae38467f9dec24c75dc1921ca6d19ed59" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>constexpr argon::nargs::range::range</definition>
+        <argsstring>(const count_type lower, const count_type upper)</argsstring>
+        <name>range</name>
+        <qualifiedname>argon::nargs::range::range</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>const count_type</type>
+          <declname>upper</declname>
+        </param>
+        <briefdescription>
+<para>Concrete range constructor: creates range [lower, upper]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lower</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>upper</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="40" column="15" bodyfile="include/argon/nargs/range.hpp" bodystart="40" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1ae2e31fbcd60fc9393156490cdaa75b04" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::nargs::range::has_explicit_lower_bound</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_explicit_lower_bound</name>
+        <qualifiedname>argon::nargs::range::has_explicit_lower_bound</qualifiedname>
+        <briefdescription>
+<para>Checks if the range has an explicit lower bound (greater than <computeroutput>min_bound</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="49" column="21" bodyfile="include/argon/nargs/range.hpp" bodystart="49" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a3e2117a9b570149dfd4944fe8c1eaa78" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::nargs::range::has_explicit_upper_bound</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>has_explicit_upper_bound</name>
+        <qualifiedname>argon::nargs::range::has_explicit_upper_bound</qualifiedname>
+        <briefdescription>
+<para>Checks if the range has an explicit upper bound (less than <computeroutput>max_bound</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="54" column="21" bodyfile="include/argon/nargs/range.hpp" bodystart="54" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a3249b94e87e8fdf7ee4d0a90239712ea" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::nargs::range::is_explicitly_bound</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_explicitly_bound</name>
+        <qualifiedname>argon::nargs::range::is_explicitly_bound</qualifiedname>
+        <briefdescription>
+<para>Checks if the range has any explicit bounds (either lower or upper). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="59" column="21" bodyfile="include/argon/nargs/range.hpp" bodystart="59" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a8e608398de95be71f5bdd1d531de1b3e" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::nargs::range::is_exactly_bound</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_exactly_bound</name>
+        <qualifiedname>argon::nargs::range::is_exactly_bound</qualifiedname>
+        <briefdescription>
+<para>Checks if the range is exactly bound (lower bound equals upper bound). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="64" column="21" bodyfile="include/argon/nargs/range.hpp" bodystart="64" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1nargs_1_1range_1a1adc6a2927df037a5a3c29ad083f7e7b" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::nargs::range::operator==</definition>
+        <argsstring>(const range &amp;other) const =default</argsstring>
+        <name>operator==</name>
+        <qualifiedname>argon::nargs::range::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="68" column="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1a3864030fa8c040e5b68dcdf6beef85e9" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr std::weak_ordering</type>
+        <definition>constexpr std::weak_ordering operator&lt;=&gt;</definition>
+        <argsstring>(const count_type n, const range &amp;r) noexcept</argsstring>
+        <name>operator&lt;=&gt;</name>
+        <qualifiedname>argon::nargs::range::operator&lt;=&gt;</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <declname>n</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Determines the ordering of the count against a range instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For a <computeroutput>[lower, upper]</computeroutput> range and the count <computeroutput>n</computeroutput> the returned value is:<itemizedlist>
+<listitem><para><computeroutput>less</computeroutput> if <computeroutput>n &lt; lower</computeroutput>,</para>
+</listitem><listitem><para><computeroutput>equivalent</computeroutput> if <computeroutput>n &gt;= lower</computeroutput> and <computeroutput>n &lt;= upper</computeroutput>,</para>
+</listitem><listitem><para><computeroutput>greater</computeroutput> if <computeroutput>n &gt; upper</computeroutput>.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value count to order. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Ordering relationship between the count and the range. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="79" column="23" bodyfile="include/argon/nargs/range.hpp" bodystart="79" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1ab94c0c76ca0213b5aeb8ce77e451d92f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const range &amp;r) noexcept</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>argon::nargs::range::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="91" column="12" bodyfile="include/argon/nargs/range.hpp" bodystart="91" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1aa58f0f088a51433ff5f6ab97c7ea7bbc" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref></type>
+        <definition>constexpr range at_least</definition>
+        <argsstring>(const count_type)</argsstring>
+        <name>at_least</name>
+        <qualifiedname>argon::nargs::range::at_least</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <defname>n</defname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [n, inf). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="111" column="28" bodyfile="include/argon/nargs/range.hpp" bodystart="126" bodyend="128"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1a6060ce9b14e07488636e990da162e206" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref></type>
+        <definition>constexpr range more_than</definition>
+        <argsstring>(const count_type)</argsstring>
+        <name>more_than</name>
+        <qualifiedname>argon::nargs::range::more_than</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <defname>n</defname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [n + 1, inf). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="112" column="28" bodyfile="include/argon/nargs/range.hpp" bodystart="134" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1ac72b80e1cc5d2322d4255b67de9b1557" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref></type>
+        <definition>constexpr range less_than</definition>
+        <argsstring>(const count_type)</argsstring>
+        <name>less_than</name>
+        <qualifiedname>argon::nargs::range::less_than</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <defname>n</defname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, n - 1]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="113" column="28" bodyfile="include/argon/nargs/range.hpp" bodystart="142" bodyend="144"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1ae7a19bba97e269d4b4e39ed07c65be13" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref></type>
+        <definition>constexpr range up_to</definition>
+        <argsstring>(const count_type)</argsstring>
+        <name>up_to</name>
+        <qualifiedname>argon::nargs::range::up_to</qualifiedname>
+        <param>
+          <type>const count_type</type>
+          <defname>n</defname>
+        </param>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, n]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="114" column="28" bodyfile="include/argon/nargs/range.hpp" bodystart="150" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="friend" id="classargon_1_1nargs_1_1range_1ab09be2768d35431928aa8ae6795709f2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">range</ref></type>
+        <definition>constexpr range any</definition>
+        <argsstring>()</argsstring>
+        <name>any</name>
+        <qualifiedname>argon::nargs::range::any</qualifiedname>
+        <briefdescription>
+<para><computeroutput>range</computeroutput> class builder function. Creates a range [0, inf]. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Built <computeroutput>range</computeroutput> class instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="115" column="28" bodyfile="include/argon/nargs/range.hpp" bodystart="157" bodyend="159"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Argument&apos;s number of values managing class. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/nargs/range.hpp" line="28" column="1" bodyfile="include/argon/nargs/range.hpp" bodystart="28" bodyend="120"/>
+    <listofallmembers>
+      <member refid="classargon_1_1nargs_1_1range_1a8c86b62d7c1d0af1bde1b318c1ddb937" prot="private" virt="non-virtual"><scope>argon::nargs::range</scope><name>_lower_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1aa9f62dbd2ad7671b9f9329746ed5f360" prot="private" virt="non-virtual"><scope>argon::nargs::range</scope><name>_upper_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ab09be2768d35431928aa8ae6795709f2" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>any</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1aa58f0f088a51433ff5f6ab97c7ea7bbc" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>at_least</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ae2e31fbcd60fc9393156490cdaa75b04" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>has_explicit_lower_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a3e2117a9b570149dfd4944fe8c1eaa78" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>has_explicit_upper_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a8e608398de95be71f5bdd1d531de1b3e" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>is_exactly_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a3249b94e87e8fdf7ee4d0a90239712ea" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>is_explicitly_bound</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ac72b80e1cc5d2322d4255b67de9b1557" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>less_than</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a6060ce9b14e07488636e990da162e206" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>more_than</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ab94c0c76ca0213b5aeb8ce77e451d92f" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>operator&lt;&lt;</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a3864030fa8c040e5b68dcdf6beef85e9" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>operator&lt;=&gt;</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a1adc6a2927df037a5a3c29ad083f7e7b" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>operator==</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a17a7bb99391f371a704bdf93ee71441b" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>range</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1a7074541cded48ef871643a5667ab33fb" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>range</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ae38467f9dec24c75dc1921ca6d19ed59" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>range</name></member>
+      <member refid="classargon_1_1nargs_1_1range_1ae7a19bba97e269d4b4e39ed07c65be13" prot="public" virt="non-virtual"><scope>argon::nargs::range</scope><name>up_to</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

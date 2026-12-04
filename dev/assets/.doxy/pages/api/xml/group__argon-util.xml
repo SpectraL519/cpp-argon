@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="group__argon-util" kind="group">
+    <compoundname>argon-util</compoundname>
+    <title>Utility</title>
+    <innerclass refid="structargon_1_1action_1_1util_1_1apply__visitor" prot="public">argon::action::util::apply_visitor</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="group__argon-util_1ga571be165d27c891ce8ab18cc486277aa" prot="public" static="no">
+        <type>typename action::on_flag::type</type>
+        <definition>using argon::action::util::state_callable_type = typedef typename action::on_flag::type</definition>
+        <argsstring></argsstring>
+        <name>state_callable_type</name>
+        <qualifiedname>argon::action::util::state_callable_type</qualifiedname>
+        <briefdescription>
+<para>State action callable type alias. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="20" column="1" bodyfile="include/argon/action/util.hpp" bodystart="20" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__argon-util_1gad8739dc5c8e748104fab71e285991864" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_writable</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string argon::util::as_string</definition>
+        <argsstring>(T &amp;&amp;value) noexcept</argsstring>
+        <name>as_string</name>
+        <qualifiedname>argon::util::as_string</qualifiedname>
+        <param>
+          <type>T &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Converts a value to <computeroutput>std::string</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value type (must satisfy the <ulink url="../argon_concepts/#argon-traits-c-writable">c_writable</ulink> concept). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/string.hpp" line="25" column="14" bodyfile="include/argon/util/string.hpp" bodystart="25" bodyend="29"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-util_1gac23f1aef1861b94c8ede068669ecfd09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::ranges::range</type>
+            <declname>R</declname>
+            <defname>R</defname>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string argon::util::join</definition>
+        <argsstring>(R &amp;&amp;range, const std::string_view delimiter=&quot;, &quot;)</argsstring>
+        <name>join</name>
+        <qualifiedname>argon::util::join</qualifiedname>
+        <param>
+          <type>R &amp;&amp;</type>
+          <declname>range</declname>
+        </param>
+        <param>
+          <type>const std::string_view</type>
+          <declname>delimiter</declname>
+          <defval>&quot;, &quot;</defval>
+        </param>
+    <requiresclause>(traits::c_writable&lt;std::ranges::range_value_t&lt;R&gt;&gt;)    </requiresclause>
+        <briefdescription>
+<para>Joins elements of a range into a single string with a delimiter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>R</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the value range. The value type of R must satisfy the <ulink url="../argon_concepts/#argon-traits-c-writable">c_writable</ulink> concept. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input range to join. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delimiter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The separator string to insert between elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A single string with all elements joined by the delimiter. </para>
+</simplesect>
+<simplesect kind="note"><para>This function applies the <computeroutput>std::boolalpha</computeroutput> to the string stream used within it. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/string.hpp" line="45" column="14" bodyfile="include/argon/util/string.hpp" bodystart="45" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-util_1gadcc7701de62c3b984c83ba08934075eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; std::string &gt;</type>
+        <definition>std::vector&lt; std::string &gt; argon::util::wrap_text</definition>
+        <argsstring>(const std::string_view text, const std::size_t max_width)</argsstring>
+        <name>wrap_text</name>
+        <qualifiedname>argon::util::wrap_text</qualifiedname>
+        <param>
+          <type>const std::string_view</type>
+          <declname>text</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>max_width</declname>
+        </param>
+        <briefdescription>
+<para>Wraps a block of text into multiple lines based on a maximum line width. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This function processes the text line by line, preserving any existing manual line breaks (<computeroutput>\n</computeroutput>). If a line exceeds the specified <computeroutput>max_width</computeroutput>, it is wrapped at word boundaries. If <computeroutput>max_width</computeroutput> is 0, automatic text wrapping is disabled.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>text</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input text to be wrapped. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>max_width</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The maximum number of characters allowed per line (0 disables wrapping). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A vector of strings, where each element represents a single line of the wrapped text. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/string.hpp" line="71" column="21" bodyfile="include/argon/util/string.hpp" bodystart="71" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="group__argon-util_1ga697086a1647670328a544c9dcb97c8a1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>constexpr std::string_view</type>
+        <definition>constexpr std::string_view argon::util::demangled_type_name</definition>
+        <argsstring>()</argsstring>
+        <name>demangled_type_name</name>
+        <qualifiedname>argon::util::demangled_type_name</qualifiedname>
+        <briefdescription>
+<para>Retrieves the demangled name of a type <computeroutput>T</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to retrieve the name for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A string view representing the demangled name of type <computeroutput>T</computeroutput>. </para>
+</simplesect>
+<simplesect kind="note"><para>- The function uses compiler-specific macros to extract the type name. </para>
+</simplesect>
+<simplesect kind="note"><para>- Supported compilers: GCC, Clang, MSVC. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/util/typing.hpp" line="25" column="28" bodyfile="include/argon/util/typing.hpp" bodystart="25" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>General-purpose string, type-inspection, and helper utilities. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Provides lightweight, reusable helpers for string conversion, compile-time type diagnostics, and internal dispatch support across the library. </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

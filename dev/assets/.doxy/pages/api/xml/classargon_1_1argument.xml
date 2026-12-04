@@ -1,0 +1,2314 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classargon_1_1argument" kind="class" language="C++" prot="public">
+    <compoundname>argon::argument</compoundname>
+    <basecompoundref refid="classargon_1_1typed__argument__base" prot="public" virt="non-virtual">argon::typed_argument_base&lt; std::string &gt;</basecompoundref>
+    <includes refid="argument_8hpp" local="no">argon/argument.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type><ref refid="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" kindref="member">argument_type</ref></type>
+        <declname>ArgT</declname>
+        <defname>ArgT</defname>
+      </param>
+      <param>
+        <type>traits::c_argument_value_type</type>
+        <declname>T</declname>
+        <defname>T</defname>
+        <defval>std::string</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" prot="public" static="no">
+        <type>T</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::value_type =  T</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>argon::argument::value_type</qualifiedname>
+        <briefdescription>
+<para>The argument&apos;s value type alias. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="59" column="5" bodyfile="include/argon/argument.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" prot="public" static="no">
+        <type>nargs::count_type</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::count_type =  nargs::count_type</definition>
+        <argsstring></argsstring>
+        <name>count_type</name>
+        <qualifiedname>argon::argument::count_type</qualifiedname>
+        <briefdescription>
+<para>The argument&apos;s count type alias. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="60" column="5" bodyfile="include/argon/argument.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classargon_1_1argument_1a4b19808bb10bc490ff1e9351ecab490c" prot="private" static="no">
+        <type><ref refid="util_8hpp_1a146332e063605839ce7fb36de5a1d26f" kindref="member">action::util::value_action_variant_type</ref>&lt; T &gt;</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::value_action_type =  action::util::value_action_variant_type&lt;T&gt;</definition>
+        <argsstring></argsstring>
+        <name>value_action_type</name>
+        <qualifiedname>argon::argument::value_action_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="496" column="5" bodyfile="include/argon/argument.hpp" bodystart="496" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument_1a3a50ec0f6a4471dbec210a3e2ce6234e" prot="private" static="no">
+        <type><ref refid="group__argon-util_1ga571be165d27c891ce8ab18cc486277aa" kindref="member">action::util::state_callable_type</ref></type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::state_action_type =  action::util::state_callable_type</definition>
+        <argsstring></argsstring>
+        <name>state_action_type</name>
+        <qualifiedname>argon::argument::state_action_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="497" column="5" bodyfile="include/argon/argument.hpp" bodystart="497" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument_1a7ff0104ccf9077dc58132bead88cd711" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename _T</type>
+          </param>
+        </templateparamlist>
+        <type>std::conditional_t&lt; traits::c_is_none&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;, <ref refid="structargon_1_1none__type" kindref="compound">none_type</ref>, _T &gt;</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::value_arg_specific_type =  std::conditional_t&lt;traits::c_is_none&lt;value_type&gt;, none_type, _T&gt;</definition>
+        <argsstring></argsstring>
+        <name>value_arg_specific_type</name>
+        <qualifiedname>argon::argument::value_arg_specific_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="500" column="5" bodyfile="include/argon/argument.hpp" bodystart="501" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument_1a2e88861767ec67ec0c976857873c19da" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename _T</type>
+          </param>
+        </templateparamlist>
+        <type>std::conditional_t&lt; <ref refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" kindref="member">type</ref>==argument_type::positional, _T, <ref refid="structargon_1_1none__type" kindref="compound">none_type</ref> &gt;</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::positional_specific_type =  std::conditional_t&lt;type == argument_type::positional, _T, none_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>positional_specific_type</name>
+        <qualifiedname>argon::argument::positional_specific_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="504" column="5" bodyfile="include/argon/argument.hpp" bodystart="505" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classargon_1_1argument_1aaef83b82699c3f54dc3a81de8021e3d6" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename _T</type>
+          </param>
+        </templateparamlist>
+        <type>std::conditional_t&lt; <ref refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" kindref="member">type</ref>==argument_type::optional, _T, <ref refid="structargon_1_1none__type" kindref="compound">none_type</ref> &gt;</type>
+        <definition>using argon::argument&lt; ArgT, T &gt;::optional_specific_type =  std::conditional_t&lt;type == argument_type::optional, _T, none_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>optional_specific_type</name>
+        <qualifiedname>argon::argument::optional_specific_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="508" column="5" bodyfile="include/argon/argument.hpp" bodystart="509" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr <ref refid="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" kindref="member">argument_type</ref></type>
+        <definition>constexpr argument_type argon::argument&lt; ArgT, T &gt;::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>argon::argument::type</qualifiedname>
+        <initializer>= ArgT</initializer>
+        <briefdescription>
+<para>The argument&apos;s type discriminator. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="62" column="36" bodyfile="include/argon/argument.hpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument_1a078bcb904ae608364376ce471dc6841a" prot="private" static="no" mutable="no">
+        <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref></type>
+        <definition>argument_name argon::argument&lt; ArgT, T &gt;::_name</definition>
+        <argsstring></argsstring>
+        <name>_name</name>
+        <qualifiedname>argon::argument::_name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="796" column="19" bodyfile="include/argon/argument.hpp" bodystart="796" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a5dc66afee492e93a9e1b50b7830752f3" prot="private" static="no" mutable="no">
+        <type>std::string</type>
+        <definition>std::string argon::argument&lt; ArgT, T &gt;::_help_msg</definition>
+        <argsstring></argsstring>
+        <name>_help_msg</name>
+        <qualifiedname>argon::argument::_help_msg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="797" column="17" bodyfile="include/argon/argument.hpp" bodystart="797" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a28e862291e2bb24c959e2fb6b2499df5" prot="private" static="no" mutable="no">
+        <type><ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref></type>
+        <definition>nargs::range argon::argument&lt; ArgT, T &gt;::_nargs_range</definition>
+        <argsstring></argsstring>
+        <name>_nargs_range</name>
+        <qualifiedname>argon::argument::_nargs_range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="799" column="18" bodyfile="include/argon/argument.hpp" bodystart="799" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a52fc2da36d58bef7aca5a4db3702711b" prot="private" static="no" mutable="no">
+        <type>value_arg_specific_type&lt; std::vector&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; &gt;</type>
+        <definition>value_arg_specific_type&lt;std::vector&lt;value_type&gt; &gt; argon::argument&lt; ArgT, T &gt;::_default_values</definition>
+        <argsstring></argsstring>
+        <name>_default_values</name>
+        <qualifiedname>argon::argument::_default_values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="800" column="30" bodyfile="include/argon/argument.hpp" bodystart="800" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a0168615f748c11c08657a5d50cdba333" prot="private" static="no" mutable="no">
+        <type>value_arg_specific_type&lt; optional_specific_type&lt; std::vector&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; &gt; &gt;</type>
+        <definition>value_arg_specific_type&lt;optional_specific_type&lt;std::vector&lt;value_type&gt; &gt; &gt; argon::argument&lt; ArgT, T &gt;::_implicit_values</definition>
+        <argsstring></argsstring>
+        <name>_implicit_values</name>
+        <qualifiedname>argon::argument::_implicit_values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="802" column="9" bodyfile="include/argon/argument.hpp" bodystart="802" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a1b9098c23b1894705b4ceb4d7e4aeae3" prot="private" static="no" mutable="no">
+        <type>value_arg_specific_type&lt; std::vector&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; &gt;</type>
+        <definition>value_arg_specific_type&lt;std::vector&lt;value_type&gt; &gt; argon::argument&lt; ArgT, T &gt;::_choices</definition>
+        <argsstring></argsstring>
+        <name>_choices</name>
+        <qualifiedname>argon::argument::_choices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="803" column="30" bodyfile="include/argon/argument.hpp" bodystart="803" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a75405825cf50029897845e25437b30a1" prot="private" static="no" mutable="no">
+        <type>value_arg_specific_type&lt; std::vector&lt; value_action_type &gt; &gt;</type>
+        <definition>value_arg_specific_type&lt;std::vector&lt;value_action_type&gt; &gt; argon::argument&lt; ArgT, T &gt;::_value_actions</definition>
+        <argsstring></argsstring>
+        <name>_value_actions</name>
+        <qualifiedname>argon::argument::_value_actions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="804" column="30" bodyfile="include/argon/argument.hpp" bodystart="804" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1ad6e4966229344265f947607e2ce444fd" prot="private" static="no" mutable="no">
+        <type>optional_specific_type&lt; std::vector&lt; state_action_type &gt; &gt;</type>
+        <definition>optional_specific_type&lt;std::vector&lt;state_action_type&gt; &gt; argon::argument&lt; ArgT, T &gt;::_state_actions</definition>
+        <argsstring></argsstring>
+        <name>_state_actions</name>
+        <qualifiedname>argon::argument::_state_actions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="805" column="29" bodyfile="include/argon/argument.hpp" bodystart="805" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1aeca51796ca106726d6b9ea4c5d485f91" prot="private" static="no" mutable="no">
+        <type>optional_specific_type&lt; std::vector&lt; state_action_type &gt; &gt;</type>
+        <definition>optional_specific_type&lt;std::vector&lt;state_action_type&gt; &gt; argon::argument&lt; ArgT, T &gt;::_neg_state_actions</definition>
+        <argsstring></argsstring>
+        <name>_neg_state_actions</name>
+        <qualifiedname>argon::argument::_neg_state_actions</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="806" column="29" bodyfile="include/argon/argument.hpp" bodystart="806" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a171289279fd0f862bf70cd35e9ff7773" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_required</definition>
+        <argsstring></argsstring>
+        <name>_required</name>
+        <qualifiedname>argon::argument::_required</qualifiedname>
+        <bitfield> 1</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="808" column="10" bodyfile="include/argon/argument.hpp" bodystart="808" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1ab1401a540f817eb4e74cb91ae3ea3361" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_suppress_arg_checks</definition>
+        <argsstring></argsstring>
+        <name>_suppress_arg_checks</name>
+        <qualifiedname>argon::argument::_suppress_arg_checks</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="809" column="10" bodyfile="include/argon/argument.hpp" bodystart="809" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a09d081730ec264fe9ff519c929f0200b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_suppress_group_checks</definition>
+        <argsstring></argsstring>
+        <name>_suppress_group_checks</name>
+        <qualifiedname>argon::argument::_suppress_group_checks</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="810" column="10" bodyfile="include/argon/argument.hpp" bodystart="810" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1aa2ea4fa0aaf4a731bb5da6affd2ad34a" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_greedy</definition>
+        <argsstring></argsstring>
+        <name>_greedy</name>
+        <qualifiedname>argon::argument::_greedy</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="811" column="10" bodyfile="include/argon/argument.hpp" bodystart="811" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1aee888007990f9afac4d56453b00103c0" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_hidden</definition>
+        <argsstring></argsstring>
+        <name>_hidden</name>
+        <qualifiedname>argon::argument::_hidden</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="812" column="10" bodyfile="include/argon/argument.hpp" bodystart="812" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a74cfaa850fb93945d1ef361390140205" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_last_flag_sign</definition>
+        <argsstring></argsstring>
+        <name>_last_flag_sign</name>
+        <qualifiedname>argon::argument::_last_flag_sign</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="815" column="10" bodyfile="include/argon/argument.hpp" bodystart="816" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a876fe05fdc74d13d6cdb5d26bb030ec8" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_ignore_predefined</definition>
+        <argsstring></argsstring>
+        <name>_ignore_predefined</name>
+        <qualifiedname>argon::argument::_ignore_predefined</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="817" column="10" bodyfile="include/argon/argument.hpp" bodystart="817" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a763b0a80234f6c787ab25cf69dc64767" prot="private" static="no" mutable="no">
+        <type>optional_specific_type&lt; std::size_t &gt;</type>
+        <definition>optional_specific_type&lt;std::size_t&gt; argon::argument&lt; ArgT, T &gt;::_count</definition>
+        <argsstring></argsstring>
+        <name>_count</name>
+        <qualifiedname>argon::argument::_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="819" column="29" bodyfile="include/argon/argument.hpp" bodystart="819" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1aa5e2f5ebe5866c43b4e7e550e8dfb17c" prot="private" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t argon::argument&lt; ArgT, T &gt;::_parsed_nvalues</definition>
+        <argsstring></argsstring>
+        <name>_parsed_nvalues</name>
+        <qualifiedname>argon::argument::_parsed_nvalues</qualifiedname>
+        <initializer>= 0ull</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="820" column="18" bodyfile="include/argon/argument.hpp" bodystart="820" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1ac8bf51854492680ce4bc8781e3762fed" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+        <definition>std::vector&lt;value_type&gt; argon::argument&lt; ArgT, T &gt;::_values</definition>
+        <argsstring></argsstring>
+        <name>_values</name>
+        <qualifiedname>argon::argument::_values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="821" column="17" bodyfile="include/argon/argument.hpp" bodystart="821" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classargon_1_1argument_1a56b3bd377b9e88a1ee41027aa1fe98d7" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::argument&lt; ArgT, T &gt;::_default_required</definition>
+        <argsstring></argsstring>
+        <name>_default_required</name>
+        <qualifiedname>argon::argument::_default_required</qualifiedname>
+        <initializer>= (<ref refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" kindref="member">type</ref> == argument_type::positional)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="824" column="27" bodyfile="include/argon/argument.hpp" bodystart="824" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1acda8bf7513d22af7fd3e7aebca3097de" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref></type>
+        <definition>constexpr nargs::range argon::argument&lt; ArgT, T &gt;::_default_nargs_range</definition>
+        <argsstring></argsstring>
+        <name>_default_nargs_range</name>
+        <qualifiedname>argon::argument::_default_nargs_range</qualifiedname>
+        <initializer>=
+        (<ref refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" kindref="member">type</ref> == argument_type::positional) ? <ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref>(1ull) : <ref refid="group__argon-core_1gace1efbe7840377d5aabac048a7664521" kindref="member">nargs::any</ref>()</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="825" column="35" bodyfile="include/argon/argument.hpp" bodystart="825" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classargon_1_1argument_1a7f86d458cdc6cec70ff14b2640b9fc27" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>constexpr <ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref></type>
+        <definition>constexpr nargs::range argon::argument&lt; ArgT, T &gt;::_default_nargs_range_actual</definition>
+        <argsstring></argsstring>
+        <name>_default_nargs_range_actual</name>
+        <qualifiedname>argon::argument::_default_nargs_range_actual</qualifiedname>
+        <initializer>=
+        traits::c_is_none&lt;<ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref>&gt; ? <ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref>(0ull) : _default_nargs_range</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="827" column="35" bodyfile="include/argon/argument.hpp" bodystart="827" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classargon_1_1argument_1a894b6b454399d6c43b533d6abd290b74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument&lt; ArgT, T &gt;::argument</definition>
+        <argsstring>()=delete</argsstring>
+        <name>argument</name>
+        <qualifiedname>argon::argument::argument</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="64" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a68efd00d3e85d59c425e0ae3d6559c1e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument&lt; ArgT, T &gt;::argument</definition>
+        <argsstring>(argument_name name)</argsstring>
+        <name>argument</name>
+        <qualifiedname>argon::argument::argument</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref></type>
+          <declname>name</declname>
+        </param>
+    <requiresclause>(type == argument_type::positional)    </requiresclause>
+        <briefdescription>
+<para>Positional argument constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the positional argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>The constructor is enabled only if <computeroutput>type</computeroutput> is <computeroutput>argument_type::positional</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="69" column="5" bodyfile="include/argon/argument.hpp" bodystart="69" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a1a2cd5748495fe73753ea16365250fb6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>argon::argument&lt; ArgT, T &gt;::argument</definition>
+        <argsstring>(argument_name name)</argsstring>
+        <name>argument</name>
+        <qualifiedname>argon::argument::argument</qualifiedname>
+        <param>
+          <type><ref refid="classargon_1_1argument__name" kindref="compound">argument_name</ref></type>
+          <declname>name</declname>
+        </param>
+    <requiresclause>(type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Optional argument constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The name of the optional argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="note"><para>The constructor is enabled only if <computeroutput>type</computeroutput> is <computeroutput>argument_type::optional</computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="78" column="5" bodyfile="include/argon/argument.hpp" bodystart="78" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1af6557cb08ad38b905daa5fb525a80497" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_positional</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_positional</name>
+        <qualifiedname>argon::argument::is_positional</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a2db0b614cfe795c86a04636e0e6e4c9b">is_positional</reimplements>
+        <briefdescription>
+<para>Checks if the argument is positional. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument&apos;s <computeroutput>type</computeroutput> is <computeroutput>argument_type::positional</computeroutput>, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="87" column="11" bodyfile="include/argon/argument.hpp" bodystart="87" bodyend="89"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a85dd711574db085713fd40b6380b6035" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_optional</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_optional</name>
+        <qualifiedname>argon::argument::is_optional</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ad85b811867eacd3a28dde0398f8b8206">is_optional</reimplements>
+        <briefdescription>
+<para>Checks if the argument is optional. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument&apos;s <computeroutput>type</computeroutput> is <computeroutput>argument_type::optional</computeroutput>, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="93" column="11" bodyfile="include/argon/argument.hpp" bodystart="93" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1af4fd7d0939dd5919057be8865ed6f969" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>const <ref refid="classargon_1_1argument__name" kindref="compound">argon::argument_name</ref> &amp;</type>
+        <definition>const argon::argument_name &amp; argon::argument&lt; ArgT, T &gt;::name</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>name</name>
+        <qualifiedname>argon::argument::name</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1af773069f7a26df22deb7de35d73aff57">name</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference the name of the positional argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="98" column="33" bodyfile="include/argon/argument.hpp" bodystart="98" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1af08e9b79cb5aaef7bc694ed0e6b44b51" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>const std::string &amp;</type>
+        <definition>const std::string &amp; argon::argument&lt; ArgT, T &gt;::help</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>help</name>
+        <qualifiedname>argon::argument::help</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a7334857070a8a5daceb05d102031a82f">help</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The help message for the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="103" column="24" bodyfile="include/argon/argument.hpp" bodystart="103" bodyend="105"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a5fae60f4d97f9aae95b375db1d6a1a68" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_hidden</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_hidden</name>
+        <qualifiedname>argon::argument::is_hidden</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a2bfc22d6529b49296f60354b04663370">is_hidden</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument is hidden, <computeroutput>false</computeroutput> otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="108" column="11" bodyfile="include/argon/argument.hpp" bodystart="108" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1acdac1d2679065f1b39236f2278d4a849" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_required</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_required</name>
+        <qualifiedname>argon::argument::is_required</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a6ccc3525f8f3c928adcf08a880882641">is_required</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument is required, <computeroutput>false</computeroutput> otherwise </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="113" column="11" bodyfile="include/argon/argument.hpp" bodystart="113" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ad31ed548061ffbe8c440592e57bc337b" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::suppresses_arg_checks</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>suppresses_arg_checks</name>
+        <qualifiedname>argon::argument::suppresses_arg_checks</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1aa50363bfa2a7c1cb5565a279e4ac8587">suppresses_arg_checks</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if argument checks suppressing is enabled for the argument, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="118" column="11" bodyfile="include/argon/argument.hpp" bodystart="118" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a4b24dbb5631886d2092a5db8d79cdf98" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::suppresses_group_checks</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>suppresses_group_checks</name>
+        <qualifiedname>argon::argument::suppresses_group_checks</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ae3f932a111c9737b500b593fd880ab8c">suppresses_group_checks</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if argument group checks suppressing is enabled for the argument, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="123" column="11" bodyfile="include/argon/argument.hpp" bodystart="123" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aa5fb3cea83b1bfa39f0d5c448f413ec4" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_greedy</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_greedy</name>
+        <qualifiedname>argon::argument::is_greedy</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ace252104f0b91dab2d4413c3e19b6010">is_greedy</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument is greedy, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="128" column="11" bodyfile="include/argon/argument.hpp" bodystart="128" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a3feaca0e7ed4d09bd79ca971a42d5c15" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::help</definition>
+        <argsstring>(std::string_view help_msg) noexcept</argsstring>
+        <name>help</name>
+        <qualifiedname>argon::argument::help</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>help_msg</declname>
+        </param>
+        <briefdescription>
+<para>Set the help message for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>help_msg</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The help message to set. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="137" column="14" bodyfile="include/argon/argument.hpp" bodystart="137" bodyend="140"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a715d8235912e11685cd2ef11b7995ee0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::hidden</definition>
+        <argsstring>(const bool h=true) noexcept</argsstring>
+        <name>hidden</name>
+        <qualifiedname>argon::argument::hidden</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>h</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>hidden</computeroutput> attribute for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>h</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="145" column="14" bodyfile="include/argon/argument.hpp" bodystart="145" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a0c20d7f66e0f7f6da6f49871ba34a427" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::required</definition>
+        <argsstring>(const bool value=true)</argsstring>
+        <name>required</name>
+        <qualifiedname>argon::argument::required</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>value</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Set the <computeroutput>required</computeroutput> attribute of the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value (default: <computeroutput>true</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1invalid__configuration" kindref="compound">argon::invalid_configuration</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument is configured to suppress argument/group checks. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="154" column="14" bodyfile="include/argon/argument.hpp" bodystart="154" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a7e2b635e596f3ef3c4811275a322fb9c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::suppress_arg_checks</definition>
+        <argsstring>(const bool value=true)</argsstring>
+        <name>suppress_arg_checks</name>
+        <qualifiedname>argon::argument::suppress_arg_checks</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>value</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Enable/disable suppressing argument checks for other arguments. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value (default: <computeroutput>true</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1invalid__configuration" kindref="compound">argon::invalid_configuration</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument is configured to be required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="168" column="14" bodyfile="include/argon/argument.hpp" bodystart="168" bodyend="176"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a75f5dc0c3fd93d6f26c426eec47e5f8c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::suppress_group_checks</definition>
+        <argsstring>(const bool value=true)</argsstring>
+        <name>suppress_group_checks</name>
+        <qualifiedname>argon::argument::suppress_group_checks</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>value</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+<para>Enable/disable suppressing argument group checks. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value (default: <computeroutput>true</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername><ref refid="structargon_1_1invalid__configuration" kindref="compound">argon::invalid_configuration</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the argument is configured to be required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="182" column="14" bodyfile="include/argon/argument.hpp" bodystart="182" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ae0400940be98039ebdbfb6bef6d6852b" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::greedy</definition>
+        <argsstring>(const bool value=true) noexcept</argsstring>
+        <name>greedy</name>
+        <qualifiedname>argon::argument::greedy</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>value</declname>
+          <defval>true</defval>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set the <computeroutput>greedy</computeroutput> attribute of the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value (default: <computeroutput>true</computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="196" column="14" bodyfile="include/argon/argument.hpp" bodystart="196" bodyend="201"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aada10434b76919f4938f7eb2718d5797" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::nargs</definition>
+        <argsstring>(const nargs::range &amp;range) noexcept</argsstring>
+        <name>nargs</name>
+        <qualifiedname>argon::argument::nargs</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1nargs_1_1range" kindref="compound">nargs::range</ref> &amp;</type>
+          <declname>range</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set the nargs range for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The attribute value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="207" column="14" bodyfile="include/argon/argument.hpp" bodystart="207" bodyend="212"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a88446e3dd6cbe4fec58246b4117fe773" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::nargs</definition>
+        <argsstring>(const count_type n) noexcept</argsstring>
+        <name>nargs</name>
+        <qualifiedname>argon::argument::nargs</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" kindref="member">count_type</ref></type>
+          <declname>n</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set the nargs range for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>n</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The exact bound for the nargs range attribute. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="218" column="14" bodyfile="include/argon/argument.hpp" bodystart="218" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a939f343c124a86988a839568cfeebdaf" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::nargs</definition>
+        <argsstring>(const count_type lower, const count_type upper) noexcept</argsstring>
+        <name>nargs</name>
+        <qualifiedname>argon::argument::nargs</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" kindref="member">count_type</ref></type>
+          <declname>lower</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" kindref="member">count_type</ref></type>
+          <declname>upper</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set the nargs range for the optional argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lower</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The lower bound for the nargs range attribute. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>upper</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The upper bound for the nargs range attribute. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="229" column="14" bodyfile="include/argon/argument.hpp" bodystart="229" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a46a4d91da035ff9dcbc64d87a8d74c14" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_action_category</type>
+            <declname>AC</declname>
+            <defname>AC</defname>
+            <defval><ref refid="structargon_1_1action_1_1value" kindref="compound">action::value</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Fs</declname>
+            <defname>Fs</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::actions</definition>
+        <argsstring>(Fs &amp;&amp;... value_actions) noexcept</argsstring>
+        <name>actions</name>
+        <qualifiedname>argon::argument::actions</qualifiedname>
+        <param>
+          <type>Fs &amp;&amp;...</type>
+          <declname>value_actions</declname>
+        </param>
+    <requiresclause>(std::same_as&lt;AC, action::value&gt; and not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Set multiple <emphasis>value</emphasis> actions for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>AC</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The action category type (defaults to <computeroutput><ref refid="structargon_1_1action_1_1value" kindref="compound">argon::action::value</ref></computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Fs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The raw callable types. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value_actions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A variadic list of callables to be executed sequentially after the argument&apos;s value is parsed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="242" column="14" bodyfile="include/argon/argument.hpp" bodystart="242" bodyend="247"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ad9e04bc7b3cec61183127ef5c34cd2de" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_action_category</type>
+            <declname>AC</declname>
+            <defname>AC</defname>
+          </param>
+          <param>
+            <type>traits::c_state_action...</type>
+            <declname>Fs</declname>
+            <defname>Fs</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::actions</definition>
+        <argsstring>(Fs &amp;&amp;... state_actions)</argsstring>
+        <name>actions</name>
+        <qualifiedname>argon::argument::actions</qualifiedname>
+        <param>
+          <type>Fs &amp;&amp;...</type>
+          <declname>state_actions</declname>
+        </param>
+    <requiresclause>(std::same_as&lt;AC, action::on_flag&gt; and type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Set multiple <emphasis>on-flag</emphasis> actions for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>AC</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The action category type (must be explicitly set to <computeroutput><ref refid="structargon_1_1action_1_1on__flag" kindref="compound">argon::action::on_flag</ref></computeroutput>). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Fs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the state action callables or predefined action tags. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>state_actions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A variadic list of predefined tags (e.g., <computeroutput><ref refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kindref="member">action::discard_parsed</ref></computeroutput>, <computeroutput><ref refid="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" kindref="member">action::store</ref></computeroutput>) or generic invocable callables. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only for optional arguments. </para>
+</simplesect>
+<simplesect kind="note"><para>On-flag actions are executed immediately after parsing the argument&apos;s flag, before parsing any subsequent values. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="257" column="14" bodyfile="include/argon/argument.hpp" bodystart="257" bodyend="264"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aec153114bcb1124867cd0db100a28378" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_state_action...</type>
+            <declname>Actions</declname>
+            <defname>Actions</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::negative</definition>
+        <argsstring>(std::string_view prefix, Actions &amp;&amp;... state_actions)</argsstring>
+        <name>negative</name>
+        <qualifiedname>argon::argument::negative</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>prefix</declname>
+        </param>
+        <param>
+          <type>Actions &amp;&amp;...</type>
+          <declname>state_actions</declname>
+        </param>
+    <requiresclause>(type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Set the negative prefix and associated state actions for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Actions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the state action callables or predefined action tags. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>prefix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The negative prefix string (e.g., &quot;no-&quot;, &quot;disable-&quot;). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>state_actions</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A variadic list of predefined tags (like <computeroutput><ref refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kindref="member">action::discard_parsed</ref></computeroutput>) or generic invocable callables executed when the negative flag is used. If left empty, sensible defaults are automatically applied. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>If no actions are provided, the default behavior is storing the logical inverse of the positive flag for booleans (via <computeroutput><ref refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kindref="member">action::discard_parsed</ref></computeroutput> and <computeroutput><ref refid="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" kindref="member">action::store</ref></computeroutput>), and clearing all values (via <computeroutput><ref refid="group__argon-actions_1ga0bfc3603e18d8087125c332694892131" kindref="member">action::discard_all</ref></computeroutput>) for others. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only for optional arguments. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="276" column="14" bodyfile="include/argon/argument.hpp" bodystart="276" bodyend="307"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aebcc4a0ed144945942c6e3fe509e5e36" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_range_of&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref>, <ref refid="group__argon-traits_1gga3ed1bf396f76655f438f8a3ce8f66fa6ae0a23947029316880c29e8533d8662a3" kindref="member">traits::type_validator::convertible</ref> &gt;</type>
+            <declname>CR</declname>
+            <defname>CR</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::choices</definition>
+        <argsstring>(const CR &amp;choices) noexcept</argsstring>
+        <name>choices</name>
+        <qualifiedname>argon::argument::choices</qualifiedname>
+        <param>
+          <type>const CR &amp;</type>
+          <declname>choices</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and std::equality_comparable&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add the choices for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>CR</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The choices range type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>choices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The range of valid choices for the argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if: </para>
+</simplesect>
+<simplesect kind="note"><para>- <computeroutput>value_type</computeroutput> must not be <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput> and must be equality comparable </para>
+</simplesect>
+<simplesect kind="note"><para>- <computeroutput>CR</computeroutput> must be a range such that its value type is convertible to the argument&apos;s <computeroutput>value_type</computeroutput> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="317" column="14" bodyfile="include/argon/argument.hpp" bodystart="317" bodyend="323"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a7cfa3ae29ed15415ed1f9abe2ead7779" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::choices</definition>
+        <argsstring>(std::initializer_list&lt; value_type &gt; choices) noexcept</argsstring>
+        <name>choices</name>
+        <qualifiedname>argon::argument::choices</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+          <declname>choices</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and std::equality_comparable&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add the choices for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>choices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The list of valid choices for the argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput> and is equality comparable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="329" column="14" bodyfile="include/argon/argument.hpp" bodystart="329" bodyend="333"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a611e8b3bfc0b6442ce535d1ca3c62248" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::choices</definition>
+        <argsstring>(const std::convertible_to&lt; value_type &gt; auto &amp;... choices) noexcept</argsstring>
+        <name>choices</name>
+        <qualifiedname>argon::argument::choices</qualifiedname>
+        <param>
+          <type>const std::convertible_to&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; auto &amp;...</type>
+          <declname>choices</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and std::equality_comparable&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add the choices for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The types of the choices. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>choices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The list of valid choices for the argument. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput> and is equality comparable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="340" column="14" bodyfile="include/argon/argument.hpp" bodystart="340" bodyend="345"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aec78933264ed6b4985c290d55382a0e7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_range_of&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref>, <ref refid="group__argon-traits_1gga3ed1bf396f76655f438f8a3ce8f66fa6ae0a23947029316880c29e8533d8662a3" kindref="member">traits::type_validator::convertible</ref> &gt;</type>
+            <declname>CR</declname>
+            <defname>CR</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::default_values</definition>
+        <argsstring>(const CR &amp;values) noexcept</argsstring>
+        <name>default_values</name>
+        <qualifiedname>argon::argument::default_values</qualifiedname>
+        <param>
+          <type>const CR &amp;</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and std::equality_comparable&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add default values for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The default values to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="attention"><para>Setting the default values resets the <computeroutput>required</computeroutput> attribute to <computeroutput>false</computeroutput>. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="353" column="14" bodyfile="include/argon/argument.hpp" bodystart="353" bodyend="360"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a85d8c3dfca16ca72f43959c302d38bd2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::default_values</definition>
+        <argsstring>(std::initializer_list&lt; value_type &gt; values) noexcept</argsstring>
+        <name>default_values</name>
+        <qualifiedname>argon::argument::default_values</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and std::equality_comparable&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add default values for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The default values to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="attention"><para>Setting the default values resets the <computeroutput>required</computeroutput> attribute to <computeroutput>false</computeroutput>. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="367" column="14" bodyfile="include/argon/argument.hpp" bodystart="367" bodyend="371"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a9334a62df634c22961348a8e504c29a2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::default_values</definition>
+        <argsstring>(const std::convertible_to&lt; value_type &gt; auto &amp;... values) noexcept</argsstring>
+        <name>default_values</name>
+        <qualifiedname>argon::argument::default_values</qualifiedname>
+        <param>
+          <type>const std::convertible_to&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; auto &amp;...</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Add default values for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The default values to add. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the argument instance. </para>
+</simplesect>
+<simplesect kind="attention"><para>Setting the default values resets the <computeroutput>required</computeroutput> attribute to <computeroutput>false</computeroutput>. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="378" column="14" bodyfile="include/argon/argument.hpp" bodystart="378" bodyend="384"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a3c91ada8588dc061d3fb29adf855c9c2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_range_of&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref>, <ref refid="group__argon-traits_1gga3ed1bf396f76655f438f8a3ce8f66fa6ae0a23947029316880c29e8533d8662a3" kindref="member">traits::type_validator::convertible</ref> &gt;</type>
+            <declname>CR</declname>
+            <defname>CR</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::implicit_values</definition>
+        <argsstring>(const CR &amp;values) noexcept</argsstring>
+        <name>implicit_values</name>
+        <qualifiedname>argon::argument::implicit_values</qualifiedname>
+        <param>
+          <type>const CR &amp;</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Add implicit values for the optional argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>CR</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The choices range type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The range of implicit values to set. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the optional argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only for optional arguments and if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="392" column="14" bodyfile="include/argon/argument.hpp" bodystart="392" bodyend="398"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a4c9562478d207dcbe79de2ab269728a7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::implicit_values</definition>
+        <argsstring>(std::initializer_list&lt; value_type &gt; values) noexcept</argsstring>
+        <name>implicit_values</name>
+        <qualifiedname>argon::argument::implicit_values</qualifiedname>
+        <param>
+          <type>std::initializer_list&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Add implicit values for the optional argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The initializer list of implicit values to set. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the optional argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only for optional arguments and if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="404" column="14" bodyfile="include/argon/argument.hpp" bodystart="404" bodyend="408"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a5316a4a4014bbe2a69b5ba14b3c688d1" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref> &amp;</type>
+        <definition>argument &amp; argon::argument&lt; ArgT, T &gt;::implicit_values</definition>
+        <argsstring>(const std::convertible_to&lt; value_type &gt; auto &amp;... values) noexcept</argsstring>
+        <name>implicit_values</name>
+        <qualifiedname>argon::argument::implicit_values</qualifiedname>
+        <param>
+          <type>const std::convertible_to&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt; auto &amp;...</type>
+          <declname>values</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt; and type == argument_type::optional)    </requiresclause>
+        <briefdescription>
+<para>Add a implicit values for the optional argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>values</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The implicit values to set. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the optional argument instance. </para>
+</simplesect>
+<simplesect kind="note"><para>The method is enabled only for optional arguments and if <computeroutput>value_type</computeroutput> is not <computeroutput><ref refid="structargon_1_1none__type" kindref="compound">none_type</ref></computeroutput>. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="414" column="14" bodyfile="include/argon/argument.hpp" bodystart="414" bodyend="419"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a3b6b47058432a82f433a62f2172916cc" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::is_used</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>is_used</name>
+        <qualifiedname>argon::argument::is_used</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ac7fc46e7a312a1d8b7dea9b6ab967087">is_used</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument is used, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="424" column="11" bodyfile="include/argon/argument.hpp" bodystart="424" bodyend="426"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a943c705b8e4fd22d4a790ed7bc089954" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t argon::argument&lt; ArgT, T &gt;::count</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>count</name>
+        <qualifiedname>argon::argument::count</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1af51adc2abc1dc0723ac79357edcb2bbb">count</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The number of times the argument has been used. </para>
+</simplesect>
+<simplesect kind="note"><para>- For positional arguments, the count is either <computeroutput>0</computeroutput> (not used) or <computeroutput>1</computeroutput> (used). </para>
+</simplesect>
+<simplesect kind="note"><para>- For optional arguments, the count reflects the number of times the argument&apos;s flag has been used. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="431" column="18" bodyfile="include/argon/argument.hpp" bodystart="431" bodyend="436"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a455648b0dd29fac086538d26ff6026c6" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::has_value</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>has_value</name>
+        <qualifiedname>argon::argument::has_value</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ab0790653c1c625caf583e96308200cde">has_value</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument has a value, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+<simplesect kind="note"><para>An argument is considered to have a value if it has parsed values or predefined values (default/implicit). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="440" column="11" bodyfile="include/argon/argument.hpp" bodystart="440" bodyend="442"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a6c9d60f92e984be858d2ddfe1f993eec" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::has_parsed_values</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>has_parsed_values</name>
+        <qualifiedname>argon::argument::has_parsed_values</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1ab8b3f678a1cd178c62cc4c9f885abff5">has_parsed_values</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if parsed values are available for the argument, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="445" column="11" bodyfile="include/argon/argument.hpp" bodystart="445" bodyend="447"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ab5452c3ca9bede930a7ed2545ab95fc5" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::has_predefined_values</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>has_predefined_values</name>
+        <qualifiedname>argon::argument::has_predefined_values</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a6b181eef0935241e0bfb67926ce6a740">has_predefined_values</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument has predefined values, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="450" column="11" bodyfile="include/argon/argument.hpp" bodystart="450" bodyend="452"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a281cc1fef58d4f6c94dae82104e7e155" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="traits_8hpp_1a00c9d2e476e59310593683f2d2d01f41" kindref="member">traits::argument_result_type</ref>&lt; T &gt;</type>
+        <definition>traits::argument_result_type&lt; T &gt; argon::argument&lt; ArgT, T &gt;::value</definition>
+        <argsstring>() const override</argsstring>
+        <name>value</name>
+        <qualifiedname>argon::argument::value</qualifiedname>
+        <reimplements refid="classargon_1_1typed__argument__base_1a6d5b57f3d96073b018e7f9a35440abe0">value</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the stored value of the argument. </para>
+</simplesect>
+<simplesect kind="note"><para>If multiple values are available, the first one is returned. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::logic_error</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if no values are available. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="457" column="35" bodyfile="include/argon/argument.hpp" bodystart="457" bodyend="467"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1af652392a9b5d65f57290f5ba7fe2d550" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::convertible_to&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+            <declname>U</declname>
+            <defname>U</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref></type>
+        <definition>value_type argon::argument&lt; ArgT, T &gt;::value_or</definition>
+        <argsstring>(U &amp;&amp;fallback_value) const</argsstring>
+        <name>value_or</name>
+        <qualifiedname>argon::argument::value_or</qualifiedname>
+        <param>
+          <type>U &amp;&amp;</type>
+          <declname>fallback_value</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+<para>Get the value of the argument, if it has any, or a fallback value, if not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>U</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fallback value type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>fallback_value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The fallback value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value of the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="474" column="17" bodyfile="include/argon/argument.hpp" bodystart="474" bodyend="484"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a37076f081aa3d18826c97b1e81cf4e57" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>const std::vector&lt; T &gt; &amp; argon::argument&lt; ArgT, T &gt;::values</definition>
+        <argsstring>() const override</argsstring>
+        <name>values</name>
+        <qualifiedname>argon::argument::values</qualifiedname>
+        <reimplements refid="classargon_1_1typed__argument__base_1a82034a6261a172143f63dd667c982905">values</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Reference to the vector of parsed values for the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="487" column="24" bodyfile="include/argon/argument.hpp" bodystart="487" bodyend="489"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classargon_1_1argument_1a7983785b610714f001d07ccb0fb70830" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>void</type>
+        <definition>void argon::argument&lt; ArgT, T &gt;::reset</definition>
+        <argsstring>() noexcept override</argsstring>
+        <name>reset</name>
+        <qualifiedname>argon::argument::reset</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a69b60ca7c747de5010c15766fea47115">reset</reimplements>
+        <briefdescription>
+<para>Reset the argument&apos;s state, clearing parsed values and resetting counters. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="511" column="10" bodyfile="include/argon/argument.hpp" bodystart="511" bodyend="518"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a22fed24bc7af8461c86b72b8ec4ad5f0" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>detail::help_builder</type>
+        <definition>detail::help_builder argon::argument&lt; ArgT, T &gt;::help_builder</definition>
+        <argsstring>(const bool verbose) const noexcept override</argsstring>
+        <name>help_builder</name>
+        <qualifiedname>argon::argument::help_builder</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a210ecfec3b89319862e02448740e3e0d">help_builder</reimplements>
+        <param>
+          <type>const bool</type>
+          <declname>verbose</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>verbose</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The verbosity mode value. If <computeroutput>true</computeroutput> all non-default parameters will be included in the output. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A help message builder object for the argument. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="520" column="27" bodyfile="include/argon/argument.hpp" bodystart="520" bodyend="547"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a19d49e901cdb9092fbc1cd55460730ab" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::mark_used</definition>
+        <argsstring>() override</argsstring>
+        <name>mark_used</name>
+        <qualifiedname>argon::argument::mark_used</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a4ef8f2a2be245e5ab012046c482d4a59">mark_used</reimplements>
+        <briefdescription>
+<para>Mark the argument as used. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument accepts further values, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="551" column="10" bodyfile="include/argon/argument.hpp" bodystart="551" bodyend="561"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1af482051c13d5528925915f42c30f0b04" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::mark_negative_used</definition>
+        <argsstring>() override</argsstring>
+        <name>mark_negative_used</name>
+        <qualifiedname>argon::argument::mark_negative_used</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a3aa6a582773564f4c9edc966cc846ea1">mark_negative_used</reimplements>
+        <briefdescription>
+<para>Mark the argument&apos;s negative flag as used. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument accepts further values, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="563" column="10" bodyfile="include/argon/argument.hpp" bodystart="563" bodyend="572"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a7b3a97495a16e4be03d5b4964559c771" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::set_value</definition>
+        <argsstring>(const std::string &amp;str_value) override</argsstring>
+        <name>set_value</name>
+        <qualifiedname>argon::argument::set_value</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1a1fbc006874ecb9a3177fce55914f9475">set_value</reimplements>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Set the value for the argument. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The string representation of the value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para><computeroutput>true</computeroutput> if the argument accepts further values, <computeroutput>false</computeroutput> otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="574" column="10" bodyfile="include/argon/argument.hpp" bodystart="574" bodyend="576"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ab31ca3581ce404f9b392fa9301fc8bdc" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>std::weak_ordering</type>
+        <definition>std::weak_ordering argon::argument&lt; ArgT, T &gt;::nvalues_ordering</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>nvalues_ordering</name>
+        <qualifiedname>argon::argument::nvalues_ordering</qualifiedname>
+        <reimplements refid="classargon_1_1argument__base_1aa7a4080d4134fb6b44056a1d1b71b56d">nvalues_ordering</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The ordering relationship of argument range. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="578" column="25" bodyfile="include/argon/argument.hpp" bodystart="578" bodyend="589"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1aca84c3fad995259fccc713f5ef2e13f0" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>const std::vector&lt; T &gt; &amp; argon::argument&lt; ArgT, T &gt;::_values_impl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>_values_impl</name>
+        <qualifiedname>argon::argument::_values_impl</qualifiedname>
+    <requiresclause>(traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="591" column="24" bodyfile="include/argon/argument.hpp" bodystart="591" bodyend="595"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1ae1ea8603bc8c76c239d08ab3dd722994" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>const std::vector&lt; T &gt; &amp; argon::argument&lt; ArgT, T &gt;::_values_impl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>_values_impl</name>
+        <qualifiedname>argon::argument::_values_impl</qualifiedname>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="597" column="24" bodyfile="include/argon/argument.hpp" bodystart="597" bodyend="609"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a8b43e12afabde2e11d36c38c8d63d1c8" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_has_predefined_values_impl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>_has_predefined_values_impl</name>
+        <qualifiedname>argon::argument::_has_predefined_values_impl</qualifiedname>
+    <requiresclause>(traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="611" column="11" bodyfile="include/argon/argument.hpp" bodystart="611" bodyend="615"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a32b36121f29dce52c656fa411a367f5c" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_has_predefined_values_impl</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>_has_predefined_values_impl</name>
+        <qualifiedname>argon::argument::_has_predefined_values_impl</qualifiedname>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="617" column="11" bodyfile="include/argon/argument.hpp" bodystart="617" bodyend="634"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a98da4f9c701bfb96ca151df4385fb815" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const std::vector&lt; T &gt; &amp;</type>
+        <definition>const std::vector&lt; T &gt; &amp; argon::argument&lt; ArgT, T &gt;::_predefined_values</definition>
+        <argsstring>() const</argsstring>
+        <name>_predefined_values</name>
+        <qualifiedname>argon::argument::_predefined_values</qualifiedname>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="636" column="24" bodyfile="include/argon/argument.hpp" bodystart="636" bodyend="661"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a4976ab4a9222e957a0b78b5fee023d08" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_accepts_further_values</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>_accepts_further_values</name>
+        <qualifiedname>argon::argument::_accepts_further_values</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="663" column="11" bodyfile="include/argon/argument.hpp" bodystart="663" bodyend="665"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a6cf8375c406229f4627e063d7b255f5a" prot="private" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_is_valid_choice</definition>
+        <argsstring>(const value_type &amp;value) const noexcept</argsstring>
+        <name>_is_valid_choice</name>
+        <qualifiedname>argon::argument::_is_valid_choice</qualifiedname>
+        <param>
+          <type>const <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="667" column="11" bodyfile="include/argon/argument.hpp" bodystart="667" bodyend="672"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a77665e4250e0df886ef4552e1a50036c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_set_value_impl</definition>
+        <argsstring>(const std::string &amp;str_value)</argsstring>
+        <name>_set_value_impl</name>
+        <qualifiedname>argon::argument::_set_value_impl</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>str_value</declname>
+        </param>
+    <requiresclause>(traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="674" column="10" bodyfile="include/argon/argument.hpp" bodystart="674" bodyend="682"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a6f5ed5d3d09abfc0e286a1d3092eb01f" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool argon::argument&lt; ArgT, T &gt;::_set_value_impl</definition>
+        <argsstring>(const std::string &amp;str_value)</argsstring>
+        <name>_set_value_impl</name>
+        <qualifiedname>argon::argument::_set_value_impl</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>str_value</declname>
+        </param>
+    <requiresclause>(not traits::c_is_none&lt;value_type&gt;)    </requiresclause>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="684" column="10" bodyfile="include/argon/argument.hpp" bodystart="684" bodyend="744"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a309c79ca14eecab5fb7abfeddcfd14e5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_value_action&lt; <ref refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kindref="member">value_type</ref> &gt;</type>
+            <declname>F</declname>
+            <defname>F</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void argon::argument&lt; ArgT, T &gt;::_add_value_action</definition>
+        <argsstring>(F &amp;&amp;f)</argsstring>
+        <name>_add_value_action</name>
+        <qualifiedname>argon::argument::_add_value_action</qualifiedname>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>f</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="749" column="10" bodyfile="include/argon/argument.hpp" bodystart="749" bodyend="760"/>
+      </memberdef>
+      <memberdef kind="function" id="classargon_1_1argument_1a333e95d675114bc0baa8623eb41ac5f8" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>traits::c_state_action</type>
+            <declname>F</declname>
+            <defname>F</defname>
+          </param>
+        </templateparamlist>
+        <type>state_action_type</type>
+        <definition>state_action_type argon::argument&lt; ArgT, T &gt;::_compile_state_action</definition>
+        <argsstring>(F &amp;&amp;action)</argsstring>
+        <name>_compile_state_action</name>
+        <qualifiedname>argon::argument::_compile_state_action</qualifiedname>
+        <param>
+          <type>F &amp;&amp;</type>
+          <declname>action</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="763" column="23" bodyfile="include/argon/argument.hpp" bodystart="763" bodyend="793"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Represents a command-line argument, either positional or optional. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This class defines the behaviour of command-line arguments - both positional and optional, depending on the given type discriminator.</para>
+<para><simplesect kind="note"><para>This class is not intended to be constructed directly, but rather throught the </para>
+</simplesect>
+<simplesect kind="note"><para>- <computeroutput>add_positional_argument</computeroutput> </para>
+</simplesect>
+<simplesect kind="note"><para>- <computeroutput>add_optional_argument</computeroutput> </para>
+</simplesect>
+<simplesect kind="note"><para>- <computeroutput>add_flag</computeroutput> </para>
+</simplesect>
+<simplesect kind="note"><para>methods of <ref refid="classargon_1_1argument__parser" kindref="compound">argon::argument_parser</ref>. </para>
+</simplesect>
+<simplesect kind="attention"><para>Some member functions are conditionally enabled/disabled depending on the argument type and value type.</para>
+</simplesect>
+Example usage: <programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classargon_1_1argument__parser" kindref="compound">argon::argument_parser</ref><sp/>parser;</highlight></codeline>
+<codeline><highlight class="normal">parser.<ref refid="classargon_1_1argument__parser_1aee72e713b044d2fedacf14e5593528cb" kindref="member">add_positional_argument</ref>(</highlight><highlight class="stringliteral">&quot;input&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;i&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;An<sp/>input<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal">parser.<ref refid="classargon_1_1argument__parser_1a3bc35842d455b80798a7d0001a563d0e" kindref="member">add_optional_argument</ref>(</highlight><highlight class="stringliteral">&quot;output&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;o&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.default_values(</highlight><highlight class="stringliteral">&quot;out.txt&quot;</highlight><highlight class="normal">)</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>.help(</highlight><highlight class="stringliteral">&quot;An<sp/>output<sp/>file<sp/>path&quot;</highlight><highlight class="normal">);</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>ArgT</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The argument type, either argon::argument_type::positional or argon::argument_type::optional. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value type accepted by the argument (defaults to std::string). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>argon::argument&lt; ArgT, T &gt;</label>
+        <link refid="classargon_1_1argument"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>argon::argument_base</label>
+        <link refid="classargon_1_1argument__base"/>
+      </node>
+      <node id="2">
+        <label>argon::typed_argument_base&lt; T &gt;</label>
+        <link refid="classargon_1_1typed__argument__base"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>argon::argument&lt; ArgT, T &gt;</label>
+        <link refid="classargon_1_1argument"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>argon::argument_base</label>
+        <link refid="classargon_1_1argument__base"/>
+      </node>
+      <node id="2">
+        <label>argon::typed_argument_base&lt; T &gt;</label>
+        <link refid="classargon_1_1typed__argument__base"/>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="include/argon/argument.hpp" line="57" column="1" bodyfile="include/argon/argument.hpp" bodystart="57" bodyend="829"/>
+    <listofallmembers>
+      <member refid="classargon_1_1argument_1a4976ab4a9222e957a0b78b5fee023d08" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_accepts_further_values</name></member>
+      <member refid="classargon_1_1argument_1a309c79ca14eecab5fb7abfeddcfd14e5" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_add_value_action</name></member>
+      <member refid="classargon_1_1argument_1a1b9098c23b1894705b4ceb4d7e4aeae3" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_choices</name></member>
+      <member refid="classargon_1_1argument_1a333e95d675114bc0baa8623eb41ac5f8" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_compile_state_action</name></member>
+      <member refid="classargon_1_1argument_1a763b0a80234f6c787ab25cf69dc64767" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_count</name></member>
+      <member refid="classargon_1_1argument_1acda8bf7513d22af7fd3e7aebca3097de" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_default_nargs_range</name></member>
+      <member refid="classargon_1_1argument_1a7f86d458cdc6cec70ff14b2640b9fc27" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_default_nargs_range_actual</name></member>
+      <member refid="classargon_1_1argument_1a56b3bd377b9e88a1ee41027aa1fe98d7" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_default_required</name></member>
+      <member refid="classargon_1_1argument_1a52fc2da36d58bef7aca5a4db3702711b" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_default_values</name></member>
+      <member refid="classargon_1_1argument_1aa2ea4fa0aaf4a731bb5da6affd2ad34a" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_greedy</name></member>
+      <member refid="classargon_1_1argument_1a8b43e12afabde2e11d36c38c8d63d1c8" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_has_predefined_values_impl</name></member>
+      <member refid="classargon_1_1argument_1a32b36121f29dce52c656fa411a367f5c" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_has_predefined_values_impl</name></member>
+      <member refid="classargon_1_1argument_1a5dc66afee492e93a9e1b50b7830752f3" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_help_msg</name></member>
+      <member refid="classargon_1_1argument_1aee888007990f9afac4d56453b00103c0" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_hidden</name></member>
+      <member refid="classargon_1_1argument_1a876fe05fdc74d13d6cdb5d26bb030ec8" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_ignore_predefined</name></member>
+      <member refid="classargon_1_1argument_1a0168615f748c11c08657a5d50cdba333" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_implicit_values</name></member>
+      <member refid="classargon_1_1argument_1a6cf8375c406229f4627e063d7b255f5a" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_is_valid_choice</name></member>
+      <member refid="classargon_1_1argument_1a74cfaa850fb93945d1ef361390140205" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_last_flag_sign</name></member>
+      <member refid="classargon_1_1argument_1a078bcb904ae608364376ce471dc6841a" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_name</name></member>
+      <member refid="classargon_1_1argument_1a28e862291e2bb24c959e2fb6b2499df5" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_nargs_range</name></member>
+      <member refid="classargon_1_1argument_1aeca51796ca106726d6b9ea4c5d485f91" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_neg_state_actions</name></member>
+      <member refid="classargon_1_1argument_1aa5e2f5ebe5866c43b4e7e550e8dfb17c" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_parsed_nvalues</name></member>
+      <member refid="classargon_1_1argument_1a98da4f9c701bfb96ca151df4385fb815" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_predefined_values</name></member>
+      <member refid="classargon_1_1argument_1a171289279fd0f862bf70cd35e9ff7773" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_required</name></member>
+      <member refid="classargon_1_1argument_1a77665e4250e0df886ef4552e1a50036c" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_set_value_impl</name></member>
+      <member refid="classargon_1_1argument_1a6f5ed5d3d09abfc0e286a1d3092eb01f" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_set_value_impl</name></member>
+      <member refid="classargon_1_1argument_1ad6e4966229344265f947607e2ce444fd" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_state_actions</name></member>
+      <member refid="classargon_1_1argument_1ab1401a540f817eb4e74cb91ae3ea3361" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_suppress_arg_checks</name></member>
+      <member refid="classargon_1_1argument_1a09d081730ec264fe9ff519c929f0200b" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_suppress_group_checks</name></member>
+      <member refid="classargon_1_1argument_1a75405825cf50029897845e25437b30a1" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_value_actions</name></member>
+      <member refid="classargon_1_1argument_1ac8bf51854492680ce4bc8781e3762fed" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_values</name></member>
+      <member refid="classargon_1_1argument_1aca84c3fad995259fccc713f5ef2e13f0" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_values_impl</name></member>
+      <member refid="classargon_1_1argument_1ae1ea8603bc8c76c239d08ab3dd722994" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>_values_impl</name></member>
+      <member refid="classargon_1_1argument_1a46a4d91da035ff9dcbc64d87a8d74c14" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>actions</name></member>
+      <member refid="classargon_1_1argument_1ad9e04bc7b3cec61183127ef5c34cd2de" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>actions</name></member>
+      <member refid="classargon_1_1argument_1a894b6b454399d6c43b533d6abd290b74" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>argument</name></member>
+      <member refid="classargon_1_1argument_1a68efd00d3e85d59c425e0ae3d6559c1e" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>argument</name></member>
+      <member refid="classargon_1_1argument_1a1a2cd5748495fe73753ea16365250fb6" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>argument</name></member>
+      <member refid="classargon_1_1argument_1aebcc4a0ed144945942c6e3fe509e5e36" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>choices</name></member>
+      <member refid="classargon_1_1argument_1a7cfa3ae29ed15415ed1f9abe2ead7779" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>choices</name></member>
+      <member refid="classargon_1_1argument_1a611e8b3bfc0b6442ce535d1ca3c62248" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>choices</name></member>
+      <member refid="classargon_1_1argument_1a943c705b8e4fd22d4a790ed7bc089954" prot="public" virt="virtual"><scope>argon::argument</scope><name>count</name></member>
+      <member refid="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>count_type</name></member>
+      <member refid="classargon_1_1argument_1aec78933264ed6b4985c290d55382a0e7" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>default_values</name></member>
+      <member refid="classargon_1_1argument_1a85d8c3dfca16ca72f43959c302d38bd2" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>default_values</name></member>
+      <member refid="classargon_1_1argument_1a9334a62df634c22961348a8e504c29a2" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>default_values</name></member>
+      <member refid="classargon_1_1argument_1ae0400940be98039ebdbfb6bef6d6852b" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>greedy</name></member>
+      <member refid="classargon_1_1argument_1a6c9d60f92e984be858d2ddfe1f993eec" prot="public" virt="virtual"><scope>argon::argument</scope><name>has_parsed_values</name></member>
+      <member refid="classargon_1_1argument_1ab5452c3ca9bede930a7ed2545ab95fc5" prot="public" virt="virtual"><scope>argon::argument</scope><name>has_predefined_values</name></member>
+      <member refid="classargon_1_1argument_1a455648b0dd29fac086538d26ff6026c6" prot="public" virt="virtual"><scope>argon::argument</scope><name>has_value</name></member>
+      <member refid="classargon_1_1argument_1af08e9b79cb5aaef7bc694ed0e6b44b51" prot="public" virt="virtual"><scope>argon::argument</scope><name>help</name></member>
+      <member refid="classargon_1_1argument_1a3feaca0e7ed4d09bd79ca971a42d5c15" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>help</name></member>
+      <member refid="classargon_1_1argument_1a22fed24bc7af8461c86b72b8ec4ad5f0" prot="private" virt="virtual"><scope>argon::argument</scope><name>help_builder</name></member>
+      <member refid="classargon_1_1argument_1a715d8235912e11685cd2ef11b7995ee0" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>hidden</name></member>
+      <member refid="classargon_1_1argument_1a3c91ada8588dc061d3fb29adf855c9c2" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>implicit_values</name></member>
+      <member refid="classargon_1_1argument_1a4c9562478d207dcbe79de2ab269728a7" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>implicit_values</name></member>
+      <member refid="classargon_1_1argument_1a5316a4a4014bbe2a69b5ba14b3c688d1" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>implicit_values</name></member>
+      <member refid="classargon_1_1argument_1aa5fb3cea83b1bfa39f0d5c448f413ec4" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_greedy</name></member>
+      <member refid="classargon_1_1argument_1a5fae60f4d97f9aae95b375db1d6a1a68" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_hidden</name></member>
+      <member refid="classargon_1_1argument_1a85dd711574db085713fd40b6380b6035" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_optional</name></member>
+      <member refid="classargon_1_1argument_1af6557cb08ad38b905daa5fb525a80497" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_positional</name></member>
+      <member refid="classargon_1_1argument_1acdac1d2679065f1b39236f2278d4a849" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_required</name></member>
+      <member refid="classargon_1_1argument_1a3b6b47058432a82f433a62f2172916cc" prot="public" virt="virtual"><scope>argon::argument</scope><name>is_used</name></member>
+      <member refid="classargon_1_1argument_1af482051c13d5528925915f42c30f0b04" prot="private" virt="virtual"><scope>argon::argument</scope><name>mark_negative_used</name></member>
+      <member refid="classargon_1_1argument_1a19d49e901cdb9092fbc1cd55460730ab" prot="private" virt="virtual"><scope>argon::argument</scope><name>mark_used</name></member>
+      <member refid="classargon_1_1argument_1af4fd7d0939dd5919057be8865ed6f969" prot="public" virt="virtual"><scope>argon::argument</scope><name>name</name></member>
+      <member refid="classargon_1_1argument_1aada10434b76919f4938f7eb2718d5797" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>nargs</name></member>
+      <member refid="classargon_1_1argument_1a88446e3dd6cbe4fec58246b4117fe773" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>nargs</name></member>
+      <member refid="classargon_1_1argument_1a939f343c124a86988a839568cfeebdaf" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>nargs</name></member>
+      <member refid="classargon_1_1argument_1aec153114bcb1124867cd0db100a28378" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>negative</name></member>
+      <member refid="classargon_1_1argument_1ab31ca3581ce404f9b392fa9301fc8bdc" prot="private" virt="virtual"><scope>argon::argument</scope><name>nvalues_ordering</name></member>
+      <member refid="classargon_1_1argument_1aaef83b82699c3f54dc3a81de8021e3d6" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>optional_specific_type</name></member>
+      <member refid="classargon_1_1argument_1a2e88861767ec67ec0c976857873c19da" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>positional_specific_type</name></member>
+      <member refid="classargon_1_1argument_1a0c20d7f66e0f7f6da6f49871ba34a427" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>required</name></member>
+      <member refid="classargon_1_1argument_1a7983785b610714f001d07ccb0fb70830" prot="private" virt="virtual"><scope>argon::argument</scope><name>reset</name></member>
+      <member refid="classargon_1_1argument_1a7b3a97495a16e4be03d5b4964559c771" prot="private" virt="virtual"><scope>argon::argument</scope><name>set_value</name></member>
+      <member refid="classargon_1_1argument_1a3a50ec0f6a4471dbec210a3e2ce6234e" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>state_action_type</name></member>
+      <member refid="classargon_1_1argument_1a7e2b635e596f3ef3c4811275a322fb9c" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>suppress_arg_checks</name></member>
+      <member refid="classargon_1_1argument_1a75f5dc0c3fd93d6f26c426eec47e5f8c" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>suppress_group_checks</name></member>
+      <member refid="classargon_1_1argument_1ad31ed548061ffbe8c440592e57bc337b" prot="public" virt="virtual"><scope>argon::argument</scope><name>suppresses_arg_checks</name></member>
+      <member refid="classargon_1_1argument_1a4b24dbb5631886d2092a5db8d79cdf98" prot="public" virt="virtual"><scope>argon::argument</scope><name>suppresses_group_checks</name></member>
+      <member refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>type</name></member>
+      <member refid="classargon_1_1argument_1a281cc1fef58d4f6c94dae82104e7e155" prot="public" virt="virtual"><scope>argon::argument</scope><name>value</name></member>
+      <member refid="classargon_1_1argument_1a4b19808bb10bc490ff1e9351ecab490c" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>value_action_type</name></member>
+      <member refid="classargon_1_1argument_1a7ff0104ccf9077dc58132bead88cd711" prot="private" virt="non-virtual"><scope>argon::argument</scope><name>value_arg_specific_type</name></member>
+      <member refid="classargon_1_1argument_1af652392a9b5d65f57290f5ba7fe2d550" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>value_or</name></member>
+      <member refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" prot="public" virt="non-virtual"><scope>argon::argument</scope><name>value_type</name></member>
+      <member refid="classargon_1_1argument_1a37076f081aa3d18826c97b1e81cf4e57" prot="public" virt="virtual"><scope>argon::argument</scope><name>values</name></member>
+      <member refid="classargon_1_1argument__base_1a7bf6556265dcbe94962d5797957e3ccf" prot="public" virt="virtual"><scope>argon::argument</scope><name>~argument_base</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

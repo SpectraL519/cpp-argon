@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structargon_1_1text__style" kind="struct" language="C++" prot="public">
+    <compoundname>argon::text_style</compoundname>
+    <includes refid="types_8hpp" local="no">argon/types.hpp</includes>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structargon_1_1text__style_1af7fe811715bab996fa87ecaaf53ba9c1" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structargon_1_1rgb__color" kindref="compound">rgb_color</ref> &gt;</type>
+        <definition>std::optional&lt;rgb_color&gt; argon::text_style::fg</definition>
+        <argsstring></argsstring>
+        <name>fg</name>
+        <qualifiedname>argon::text_style::fg</qualifiedname>
+        <initializer>= std::nullopt</initializer>
+        <briefdescription>
+<para>Foreground RGB color. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="45" column="19" bodyfile="include/argon/types.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1text__style_1af9a5b2c980f9d202a6a2ef28b3badf1e" prot="public" static="no" mutable="no">
+        <type>std::optional&lt; <ref refid="structargon_1_1rgb__color" kindref="compound">rgb_color</ref> &gt;</type>
+        <definition>std::optional&lt;rgb_color&gt; argon::text_style::bg</definition>
+        <argsstring></argsstring>
+        <name>bg</name>
+        <qualifiedname>argon::text_style::bg</qualifiedname>
+        <initializer>= std::nullopt</initializer>
+        <briefdescription>
+<para>Background RGB color. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="46" column="19" bodyfile="include/argon/types.hpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1text__style_1a31000f92c4caf3d3493dd04f10cf0f30" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::text_style::bold</definition>
+        <argsstring></argsstring>
+        <name>bold</name>
+        <qualifiedname>argon::text_style::bold</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+<para>Render text in bold. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="48" column="10" bodyfile="include/argon/types.hpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1text__style_1aa4bb05383f370ddc8e5e99ea3c6db4f9" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::text_style::italic</definition>
+        <argsstring></argsstring>
+        <name>italic</name>
+        <qualifiedname>argon::text_style::italic</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+<para>Render text in italic. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="49" column="10" bodyfile="include/argon/types.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1text__style_1a6a310b15c59a2d6ef3856989372d4632" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::text_style::underline</definition>
+        <argsstring></argsstring>
+        <name>underline</name>
+        <qualifiedname>argon::text_style::underline</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+<para>Render text with underline. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="50" column="10" bodyfile="include/argon/types.hpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structargon_1_1text__style_1ac88252914abd288295d27ed6f0b408e3" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool argon::text_style::dim</definition>
+        <argsstring></argsstring>
+        <name>dim</name>
+        <qualifiedname>argon::text_style::dim</qualifiedname>
+        <bitfield> 1 = false</bitfield>
+        <briefdescription>
+<para>Render text with dim/faint intensity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="51" column="10" bodyfile="include/argon/types.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structargon_1_1text__style_1ae9ced7bdd92adbe954500fee58cfa62a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::text_style::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>argon::text_style::empty</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para><computeroutput>true</computeroutput> if no color or text decoration options are set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="54" column="21" bodyfile="include/argon/types.hpp" bodystart="54" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="structargon_1_1text__style_1a70126cf3e84e2189b6daa2ad7dd4509a" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>constexpr bool</type>
+        <definition>constexpr bool argon::text_style::operator==</definition>
+        <argsstring>(const text_style &amp;) const noexcept=default</argsstring>
+        <name>operator==</name>
+        <qualifiedname>argon::text_style::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structargon_1_1text__style" kindref="compound">text_style</ref> &amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/types.hpp" line="59" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Styling options for text elements in the parser&apos;s help output. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/types.hpp" line="44" column="1" bodyfile="include/argon/types.hpp" bodystart="44" bodyend="60"/>
+    <listofallmembers>
+      <member refid="structargon_1_1text__style_1af9a5b2c980f9d202a6a2ef28b3badf1e" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>bg</name></member>
+      <member refid="structargon_1_1text__style_1a31000f92c4caf3d3493dd04f10cf0f30" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>bold</name></member>
+      <member refid="structargon_1_1text__style_1ac88252914abd288295d27ed6f0b408e3" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>dim</name></member>
+      <member refid="structargon_1_1text__style_1ae9ced7bdd92adbe954500fee58cfa62a" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>empty</name></member>
+      <member refid="structargon_1_1text__style_1af7fe811715bab996fa87ecaaf53ba9c1" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>fg</name></member>
+      <member refid="structargon_1_1text__style_1aa4bb05383f370ddc8e5e99ea3c6db4f9" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>italic</name></member>
+      <member refid="structargon_1_1text__style_1a70126cf3e84e2189b6daa2ad7dd4509a" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>operator==</name></member>
+      <member refid="structargon_1_1text__style_1a6a310b15c59a2d6ef3856989372d4632" prot="public" virt="non-virtual"><scope>argon::text_style</scope><name>underline</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

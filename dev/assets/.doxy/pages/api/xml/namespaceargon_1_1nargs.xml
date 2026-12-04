@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon_1_1nargs" kind="namespace" language="C++">
+    <compoundname>argon::nargs</compoundname>
+    <innerclass refid="classargon_1_1nargs_1_1range" prot="public">argon::nargs::range</innerclass>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="range_8hpp_1ab775fbb2851d477537b40f4441265265" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using argon::nargs::count_type = typedef std::size_t</definition>
+        <argsstring></argsstring>
+        <name>count_type</name>
+        <qualifiedname>argon::nargs::count_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/nargs/range.hpp" line="16" column="1" bodyfile="include/argon/nargs/range.hpp" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <member refid="group__argon-core_1ga752fe3aeb6623fcff7994d95f0484222" kind="variable"><name>min_bound</name></member>
+      <member refid="group__argon-core_1ga83b97836b7d1bb8dffe969eee07e7f63" kind="variable"><name>max_bound</name></member>
+    </sectiondef>
+    <sectiondef kind="func">
+      <member refid="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" kind="function"><name>at_least</name></member>
+      <member refid="group__argon-core_1ga9fab15b5368d3d9f99f5dbeb6c241814" kind="function"><name>more_than</name></member>
+      <member refid="group__argon-core_1gadc0154921538d71ec45e9d7bf9ce6ec2" kind="function"><name>less_than</name></member>
+      <member refid="group__argon-core_1gac772e34940e6a32612ffb864fdba0ce0" kind="function"><name>up_to</name></member>
+      <member refid="group__argon-core_1gace1efbe7840377d5aabac048a7664521" kind="function"><name>any</name></member>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/nargs/range.hpp" line="14" column="1"/>
+  </compounddef>
+</doxygen>

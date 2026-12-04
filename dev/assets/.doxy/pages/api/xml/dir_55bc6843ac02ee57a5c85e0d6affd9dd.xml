@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_55bc6843ac02ee57a5c85e0d6affd9dd" kind="dir">
+    <compoundname>include/argon</compoundname>
+    <innerdir refid="dir_93d0d4588be571cb3f4ae2e4f6c1adb6">include/argon/action</innerdir>
+    <innerdir refid="dir_e6e42478b45666abccd1b04db47c76e9">include/argon/detail</innerdir>
+    <innerdir refid="dir_2a571e216efa0a9e3efb25562ba45419">include/argon/nargs</innerdir>
+    <innerdir refid="dir_ad2d828f002975431e0746dc9f63e180">include/argon/util</innerdir>
+    <innerfile refid="argument_8hpp">argument.hpp</innerfile>
+    <innerfile refid="argument__base_8hpp">argument_base.hpp</innerfile>
+    <innerfile refid="argument__group_8hpp">argument_group.hpp</innerfile>
+    <innerfile refid="argument__name_8hpp">argument_name.hpp</innerfile>
+    <innerfile refid="argument__parser_8hpp">argument_parser.hpp</innerfile>
+    <innerfile refid="exceptions_8hpp">exceptions.hpp</innerfile>
+    <innerfile refid="traits_8hpp">traits.hpp</innerfile>
+    <innerfile refid="types_8hpp">types.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/"/>
+  </compounddef>
+</doxygen>

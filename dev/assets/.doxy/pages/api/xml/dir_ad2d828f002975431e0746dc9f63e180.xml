@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="dir_ad2d828f002975431e0746dc9f63e180" kind="dir">
+    <compoundname>include/argon/util</compoundname>
+    <innerfile refid="string_8hpp">string.hpp</innerfile>
+    <innerfile refid="typing_8hpp">typing.hpp</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/util/"/>
+  </compounddef>
+</doxygen>

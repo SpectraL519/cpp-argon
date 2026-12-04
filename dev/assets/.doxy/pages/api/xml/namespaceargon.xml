@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon" kind="namespace" language="C++">
+    <compoundname>argon</compoundname>
+    <innerclass refid="classargon_1_1argument" prot="public">argon::argument</innerclass>
+    <innerclass refid="classargon_1_1argument__base" prot="public">argon::argument_base</innerclass>
+    <innerclass refid="classargon_1_1argument__group" prot="public">argon::argument_group</innerclass>
+    <innerclass refid="classargon_1_1argument__name" prot="public">argon::argument_name</innerclass>
+    <innerclass refid="classargon_1_1argument__parser" prot="public">argon::argument_parser</innerclass>
+    <innerclass refid="structargon_1_1argument__parser__exception" prot="public">argon::argument_parser_exception</innerclass>
+    <innerclass refid="structargon_1_1dynamic__name__t" prot="public">argon::dynamic_name_t</innerclass>
+    <innerclass refid="structargon_1_1format__config" prot="public">argon::format_config</innerclass>
+    <innerclass refid="structargon_1_1invalid__configuration" prot="public">argon::invalid_configuration</innerclass>
+    <innerclass refid="structargon_1_1lookup__failure" prot="public">argon::lookup_failure</innerclass>
+    <innerclass refid="structargon_1_1none__type" prot="public">argon::none_type</innerclass>
+    <innerclass refid="structargon_1_1parsing__failure" prot="public">argon::parsing_failure</innerclass>
+    <innerclass refid="structargon_1_1rgb__color" prot="public">argon::rgb_color</innerclass>
+    <innerclass refid="structargon_1_1text__style" prot="public">argon::text_style</innerclass>
+    <innerclass refid="structargon_1_1type__error" prot="public">argon::type_error</innerclass>
+    <innerclass refid="classargon_1_1typed__argument__base" prot="public">argon::typed_argument_base</innerclass>
+    <innernamespace refid="namespaceargon_1_1action">argon::action</innernamespace>
+    <innernamespace refid="namespaceargon_1_1nargs">argon::nargs</innernamespace>
+    <innernamespace refid="namespaceargon_1_1traits">argon::traits</innernamespace>
+    <innernamespace refid="namespaceargon_1_1util">argon::util</innernamespace>
+    <sectiondef kind="enum">
+      <member refid="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" kind="enum"><name>argument_type</name></member>
+      <member refid="group__argon-core_1ga6f4e285446f343a2ce9609856af536d9" kind="enum"><name>argument_name_discriminator</name></member>
+      <member refid="group__argon-core_1ga958295d6fc5c8ff8b1da658b1dde6778" kind="enum"><name>default_argument</name></member>
+      <member refid="group__argon-core_1gab8f65b0dfa4b37b711459d07c5aed420" kind="enum"><name>unknown_policy</name></member>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="argument_8hpp_1a85d6286f8478bab68a60b8d1b94a792a" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+            <defval>std::string</defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref>&lt; argument_type::positional, T &gt;</type>
+        <definition>using argon::positional_argument = typedef argument&lt;argument_type::positional, T&gt;</definition>
+        <argsstring></argsstring>
+        <name>positional_argument</name>
+        <qualifiedname>argon::positional_argument</qualifiedname>
+        <briefdescription>
+<para>Positional argument alias. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value type accepted by the argument (defaults to std::string). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para><ref refid="classargon_1_1argument" kindref="compound">argon::argument</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="835" column="1" bodyfile="include/argon/argument.hpp" bodystart="835" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="argument_8hpp_1a9344d75afd7e0ca8c715287660b4e685" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+            <defval>std::string</defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classargon_1_1argument" kindref="compound">argument</ref>&lt; argument_type::optional, T &gt;</type>
+        <definition>using argon::optional_argument = typedef argument&lt;argument_type::optional, T&gt;</definition>
+        <argsstring></argsstring>
+        <name>optional_argument</name>
+        <qualifiedname>argon::optional_argument</qualifiedname>
+        <briefdescription>
+<para>Optional argument alias. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>T</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value type accepted by the argument (defaults to std::string). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para><ref refid="classargon_1_1argument" kindref="compound">argon::argument</ref> </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/argument.hpp" line="841" column="1" bodyfile="include/argon/argument.hpp" bodystart="841" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <member refid="group__argon-core_1ga724b3ffce6311f3e06f19d80b93e622e" kind="variable"><name>dynamic_name</name></member>
+    </sectiondef>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="predefined_8hpp_1a097eadabf7ca7f9dbe79691a356fa5ac" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; argon::operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;os, const argument_parser &amp;) noexcept</argsstring>
+        <name>operator&lt;&lt;</name>
+        <qualifiedname>argon::operator&lt;&lt;</qualifiedname>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>os</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classargon_1_1argument__parser" kindref="compound">argument_parser</ref> &amp;</type>
+          <defname>parser</defname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>An <computeroutput>os &lt;&lt; parser</computeroutput> operation is equivalent to a <computeroutput>parser.print_help(_verbose, os)</computeroutput> call, where <computeroutput>_verbose</computeroutput> is the inner verbosity mode, which can be set with the verbose function.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>os</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The output stream. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>parser</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The argument parser to print. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The modified output stream. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/predefined.hpp" line="18" column="1" bodyfile="include/argon/argument_parser.hpp" bodystart="991" bodyend="994" declfile="include/argon/action/predefined.hpp" declline="18" declcolumn="1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/predefined.hpp" line="15" column="1"/>
+  </compounddef>
+</doxygen>

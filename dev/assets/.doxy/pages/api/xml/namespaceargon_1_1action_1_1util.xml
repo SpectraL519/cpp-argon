@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespaceargon_1_1action_1_1util" kind="namespace" language="C++">
+    <compoundname>argon::action::util</compoundname>
+    <innerclass refid="structargon_1_1action_1_1util_1_1apply__visitor" prot="public">argon::action::util::apply_visitor</innerclass>
+    <sectiondef kind="typedef">
+      <member refid="group__argon-util_1ga571be165d27c891ce8ab18cc486277aa" kind="typedef"><name>state_callable_type</name></member>
+      <memberdef kind="typedef" id="util_8hpp_1a146332e063605839ce7fb36de5a1d26f" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>traits::c_argument_value_type</type>
+            <declname>T</declname>
+            <defname>T</defname>
+          </param>
+        </templateparamlist>
+        <type>std::variant&lt; std::function&lt; void(const T &amp;)&gt;, std::function&lt; void(T &amp;)&gt; &gt;</type>
+        <definition>using argon::action::util::value_action_variant_type = typedef std::variant&lt; std::function&lt;void(const T&amp;)&gt;, std::function&lt;void(T&amp;)&gt; &gt;</definition>
+        <argsstring></argsstring>
+        <name>value_action_variant_type</name>
+        <qualifiedname>argon::action::util::value_action_variant_type</qualifiedname>
+        <briefdescription>
+<para>Variant type used to store different value action signatures. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="include/argon/action/util.hpp" line="24" column="1" bodyfile="include/argon/action/util.hpp" bodystart="27" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="include/argon/action/util.hpp" line="16" column="1"/>
+  </compounddef>
+</doxygen>

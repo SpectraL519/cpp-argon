@@ -1,0 +1,624 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.9.8" xml:lang="en-US">
+  <compound refid="structargon_1_1action_1_1util_1_1apply__visitor" kind="struct"><name>argon::action::util::apply_visitor</name>
+    <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1aace87fe374bc6d0d0c71c2b86c878c14" kind="typedef"><name>value_type</name></member>
+    <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1a8c0fc90464731f5eea70f6ab5c984c4e" kind="variable"><name>value</name></member>
+    <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1ab56c8e4d814e73feab8ad0cb176d6ac7" kind="function"><name>operator()</name></member>
+    <member refid="structargon_1_1action_1_1util_1_1apply__visitor_1a21e912e5fe67c8cfdf5f841c43202197" kind="function"><name>operator()</name></member>
+  </compound>
+  <compound refid="classargon_1_1argument" kind="class"><name>argon::argument</name>
+    <member refid="classargon_1_1argument_1af1b7a22f4e6c460a2613405305b92417" kind="typedef"><name>value_type</name></member>
+    <member refid="classargon_1_1argument_1a5c2b2b3ab6c0df23f9880edb63c0dc96" kind="typedef"><name>count_type</name></member>
+    <member refid="classargon_1_1argument_1a4b19808bb10bc490ff1e9351ecab490c" kind="typedef"><name>value_action_type</name></member>
+    <member refid="classargon_1_1argument_1a3a50ec0f6a4471dbec210a3e2ce6234e" kind="typedef"><name>state_action_type</name></member>
+    <member refid="classargon_1_1argument_1a7ff0104ccf9077dc58132bead88cd711" kind="typedef"><name>value_arg_specific_type</name></member>
+    <member refid="classargon_1_1argument_1a2e88861767ec67ec0c976857873c19da" kind="typedef"><name>positional_specific_type</name></member>
+    <member refid="classargon_1_1argument_1aaef83b82699c3f54dc3a81de8021e3d6" kind="typedef"><name>optional_specific_type</name></member>
+    <member refid="classargon_1_1argument_1a03a835f7e0f01da6bb5b8cfa1f864991" kind="variable"><name>type</name></member>
+    <member refid="classargon_1_1argument_1a078bcb904ae608364376ce471dc6841a" kind="variable"><name>_name</name></member>
+    <member refid="classargon_1_1argument_1a5dc66afee492e93a9e1b50b7830752f3" kind="variable"><name>_help_msg</name></member>
+    <member refid="classargon_1_1argument_1a28e862291e2bb24c959e2fb6b2499df5" kind="variable"><name>_nargs_range</name></member>
+    <member refid="classargon_1_1argument_1a52fc2da36d58bef7aca5a4db3702711b" kind="variable"><name>_default_values</name></member>
+    <member refid="classargon_1_1argument_1a0168615f748c11c08657a5d50cdba333" kind="variable"><name>_implicit_values</name></member>
+    <member refid="classargon_1_1argument_1a1b9098c23b1894705b4ceb4d7e4aeae3" kind="variable"><name>_choices</name></member>
+    <member refid="classargon_1_1argument_1a75405825cf50029897845e25437b30a1" kind="variable"><name>_value_actions</name></member>
+    <member refid="classargon_1_1argument_1ad6e4966229344265f947607e2ce444fd" kind="variable"><name>_state_actions</name></member>
+    <member refid="classargon_1_1argument_1aeca51796ca106726d6b9ea4c5d485f91" kind="variable"><name>_neg_state_actions</name></member>
+    <member refid="classargon_1_1argument_1a171289279fd0f862bf70cd35e9ff7773" kind="variable"><name>_required</name></member>
+    <member refid="classargon_1_1argument_1ab1401a540f817eb4e74cb91ae3ea3361" kind="variable"><name>_suppress_arg_checks</name></member>
+    <member refid="classargon_1_1argument_1a09d081730ec264fe9ff519c929f0200b" kind="variable"><name>_suppress_group_checks</name></member>
+    <member refid="classargon_1_1argument_1aa2ea4fa0aaf4a731bb5da6affd2ad34a" kind="variable"><name>_greedy</name></member>
+    <member refid="classargon_1_1argument_1aee888007990f9afac4d56453b00103c0" kind="variable"><name>_hidden</name></member>
+    <member refid="classargon_1_1argument_1a74cfaa850fb93945d1ef361390140205" kind="variable"><name>_last_flag_sign</name></member>
+    <member refid="classargon_1_1argument_1a876fe05fdc74d13d6cdb5d26bb030ec8" kind="variable"><name>_ignore_predefined</name></member>
+    <member refid="classargon_1_1argument_1a763b0a80234f6c787ab25cf69dc64767" kind="variable"><name>_count</name></member>
+    <member refid="classargon_1_1argument_1aa5e2f5ebe5866c43b4e7e550e8dfb17c" kind="variable"><name>_parsed_nvalues</name></member>
+    <member refid="classargon_1_1argument_1ac8bf51854492680ce4bc8781e3762fed" kind="variable"><name>_values</name></member>
+    <member refid="classargon_1_1argument_1a56b3bd377b9e88a1ee41027aa1fe98d7" kind="variable"><name>_default_required</name></member>
+    <member refid="classargon_1_1argument_1acda8bf7513d22af7fd3e7aebca3097de" kind="variable"><name>_default_nargs_range</name></member>
+    <member refid="classargon_1_1argument_1a7f86d458cdc6cec70ff14b2640b9fc27" kind="variable"><name>_default_nargs_range_actual</name></member>
+    <member refid="classargon_1_1argument_1a894b6b454399d6c43b533d6abd290b74" kind="function"><name>argument</name></member>
+    <member refid="classargon_1_1argument_1a68efd00d3e85d59c425e0ae3d6559c1e" kind="function"><name>argument</name></member>
+    <member refid="classargon_1_1argument_1a1a2cd5748495fe73753ea16365250fb6" kind="function"><name>argument</name></member>
+    <member refid="classargon_1_1argument_1af6557cb08ad38b905daa5fb525a80497" kind="function"><name>is_positional</name></member>
+    <member refid="classargon_1_1argument_1a85dd711574db085713fd40b6380b6035" kind="function"><name>is_optional</name></member>
+    <member refid="classargon_1_1argument_1af4fd7d0939dd5919057be8865ed6f969" kind="function"><name>name</name></member>
+    <member refid="classargon_1_1argument_1af08e9b79cb5aaef7bc694ed0e6b44b51" kind="function"><name>help</name></member>
+    <member refid="classargon_1_1argument_1a5fae60f4d97f9aae95b375db1d6a1a68" kind="function"><name>is_hidden</name></member>
+    <member refid="classargon_1_1argument_1acdac1d2679065f1b39236f2278d4a849" kind="function"><name>is_required</name></member>
+    <member refid="classargon_1_1argument_1ad31ed548061ffbe8c440592e57bc337b" kind="function"><name>suppresses_arg_checks</name></member>
+    <member refid="classargon_1_1argument_1a4b24dbb5631886d2092a5db8d79cdf98" kind="function"><name>suppresses_group_checks</name></member>
+    <member refid="classargon_1_1argument_1aa5fb3cea83b1bfa39f0d5c448f413ec4" kind="function"><name>is_greedy</name></member>
+    <member refid="classargon_1_1argument_1a3feaca0e7ed4d09bd79ca971a42d5c15" kind="function"><name>help</name></member>
+    <member refid="classargon_1_1argument_1a715d8235912e11685cd2ef11b7995ee0" kind="function"><name>hidden</name></member>
+    <member refid="classargon_1_1argument_1a0c20d7f66e0f7f6da6f49871ba34a427" kind="function"><name>required</name></member>
+    <member refid="classargon_1_1argument_1a7e2b635e596f3ef3c4811275a322fb9c" kind="function"><name>suppress_arg_checks</name></member>
+    <member refid="classargon_1_1argument_1a75f5dc0c3fd93d6f26c426eec47e5f8c" kind="function"><name>suppress_group_checks</name></member>
+    <member refid="classargon_1_1argument_1ae0400940be98039ebdbfb6bef6d6852b" kind="function"><name>greedy</name></member>
+    <member refid="classargon_1_1argument_1aada10434b76919f4938f7eb2718d5797" kind="function"><name>nargs</name></member>
+    <member refid="classargon_1_1argument_1a88446e3dd6cbe4fec58246b4117fe773" kind="function"><name>nargs</name></member>
+    <member refid="classargon_1_1argument_1a939f343c124a86988a839568cfeebdaf" kind="function"><name>nargs</name></member>
+    <member refid="classargon_1_1argument_1a46a4d91da035ff9dcbc64d87a8d74c14" kind="function"><name>actions</name></member>
+    <member refid="classargon_1_1argument_1ad9e04bc7b3cec61183127ef5c34cd2de" kind="function"><name>actions</name></member>
+    <member refid="classargon_1_1argument_1aec153114bcb1124867cd0db100a28378" kind="function"><name>negative</name></member>
+    <member refid="classargon_1_1argument_1aebcc4a0ed144945942c6e3fe509e5e36" kind="function"><name>choices</name></member>
+    <member refid="classargon_1_1argument_1a7cfa3ae29ed15415ed1f9abe2ead7779" kind="function"><name>choices</name></member>
+    <member refid="classargon_1_1argument_1a611e8b3bfc0b6442ce535d1ca3c62248" kind="function"><name>choices</name></member>
+    <member refid="classargon_1_1argument_1aec78933264ed6b4985c290d55382a0e7" kind="function"><name>default_values</name></member>
+    <member refid="classargon_1_1argument_1a85d8c3dfca16ca72f43959c302d38bd2" kind="function"><name>default_values</name></member>
+    <member refid="classargon_1_1argument_1a9334a62df634c22961348a8e504c29a2" kind="function"><name>default_values</name></member>
+    <member refid="classargon_1_1argument_1a3c91ada8588dc061d3fb29adf855c9c2" kind="function"><name>implicit_values</name></member>
+    <member refid="classargon_1_1argument_1a4c9562478d207dcbe79de2ab269728a7" kind="function"><name>implicit_values</name></member>
+    <member refid="classargon_1_1argument_1a5316a4a4014bbe2a69b5ba14b3c688d1" kind="function"><name>implicit_values</name></member>
+    <member refid="classargon_1_1argument_1a3b6b47058432a82f433a62f2172916cc" kind="function"><name>is_used</name></member>
+    <member refid="classargon_1_1argument_1a943c705b8e4fd22d4a790ed7bc089954" kind="function"><name>count</name></member>
+    <member refid="classargon_1_1argument_1a455648b0dd29fac086538d26ff6026c6" kind="function"><name>has_value</name></member>
+    <member refid="classargon_1_1argument_1a6c9d60f92e984be858d2ddfe1f993eec" kind="function"><name>has_parsed_values</name></member>
+    <member refid="classargon_1_1argument_1ab5452c3ca9bede930a7ed2545ab95fc5" kind="function"><name>has_predefined_values</name></member>
+    <member refid="classargon_1_1argument_1a281cc1fef58d4f6c94dae82104e7e155" kind="function"><name>value</name></member>
+    <member refid="classargon_1_1argument_1af652392a9b5d65f57290f5ba7fe2d550" kind="function"><name>value_or</name></member>
+    <member refid="classargon_1_1argument_1a37076f081aa3d18826c97b1e81cf4e57" kind="function"><name>values</name></member>
+    <member refid="classargon_1_1argument_1a7983785b610714f001d07ccb0fb70830" kind="function"><name>reset</name></member>
+    <member refid="classargon_1_1argument_1a22fed24bc7af8461c86b72b8ec4ad5f0" kind="function"><name>help_builder</name></member>
+    <member refid="classargon_1_1argument_1a19d49e901cdb9092fbc1cd55460730ab" kind="function"><name>mark_used</name></member>
+    <member refid="classargon_1_1argument_1af482051c13d5528925915f42c30f0b04" kind="function"><name>mark_negative_used</name></member>
+    <member refid="classargon_1_1argument_1a7b3a97495a16e4be03d5b4964559c771" kind="function"><name>set_value</name></member>
+    <member refid="classargon_1_1argument_1ab31ca3581ce404f9b392fa9301fc8bdc" kind="function"><name>nvalues_ordering</name></member>
+    <member refid="classargon_1_1argument_1aca84c3fad995259fccc713f5ef2e13f0" kind="function"><name>_values_impl</name></member>
+    <member refid="classargon_1_1argument_1ae1ea8603bc8c76c239d08ab3dd722994" kind="function"><name>_values_impl</name></member>
+    <member refid="classargon_1_1argument_1a8b43e12afabde2e11d36c38c8d63d1c8" kind="function"><name>_has_predefined_values_impl</name></member>
+    <member refid="classargon_1_1argument_1a32b36121f29dce52c656fa411a367f5c" kind="function"><name>_has_predefined_values_impl</name></member>
+    <member refid="classargon_1_1argument_1a98da4f9c701bfb96ca151df4385fb815" kind="function"><name>_predefined_values</name></member>
+    <member refid="classargon_1_1argument_1a4976ab4a9222e957a0b78b5fee023d08" kind="function"><name>_accepts_further_values</name></member>
+    <member refid="classargon_1_1argument_1a6cf8375c406229f4627e063d7b255f5a" kind="function"><name>_is_valid_choice</name></member>
+    <member refid="classargon_1_1argument_1a77665e4250e0df886ef4552e1a50036c" kind="function"><name>_set_value_impl</name></member>
+    <member refid="classargon_1_1argument_1a6f5ed5d3d09abfc0e286a1d3092eb01f" kind="function"><name>_set_value_impl</name></member>
+    <member refid="classargon_1_1argument_1a309c79ca14eecab5fb7abfeddcfd14e5" kind="function"><name>_add_value_action</name></member>
+    <member refid="classargon_1_1argument_1a333e95d675114bc0baa8623eb41ac5f8" kind="function"><name>_compile_state_action</name></member>
+  </compound>
+  <compound refid="classargon_1_1argument__base" kind="class"><name>argon::argument_base</name>
+    <member refid="classargon_1_1argument__base_1a60712c866a37f30e1c8b8a7a4e653b17" kind="friend"><name>::argon::argument_parser</name></member>
+    <member refid="classargon_1_1argument__base_1a7bf6556265dcbe94962d5797957e3ccf" kind="function"><name>~argument_base</name></member>
+    <member refid="classargon_1_1argument__base_1a2db0b614cfe795c86a04636e0e6e4c9b" kind="function"><name>is_positional</name></member>
+    <member refid="classargon_1_1argument__base_1ad85b811867eacd3a28dde0398f8b8206" kind="function"><name>is_optional</name></member>
+    <member refid="classargon_1_1argument__base_1af773069f7a26df22deb7de35d73aff57" kind="function"><name>name</name></member>
+    <member refid="classargon_1_1argument__base_1a7334857070a8a5daceb05d102031a82f" kind="function"><name>help</name></member>
+    <member refid="classargon_1_1argument__base_1a2bfc22d6529b49296f60354b04663370" kind="function"><name>is_hidden</name></member>
+    <member refid="classargon_1_1argument__base_1a6ccc3525f8f3c928adcf08a880882641" kind="function"><name>is_required</name></member>
+    <member refid="classargon_1_1argument__base_1aa50363bfa2a7c1cb5565a279e4ac8587" kind="function"><name>suppresses_arg_checks</name></member>
+    <member refid="classargon_1_1argument__base_1ae3f932a111c9737b500b593fd880ab8c" kind="function"><name>suppresses_group_checks</name></member>
+    <member refid="classargon_1_1argument__base_1ace252104f0b91dab2d4413c3e19b6010" kind="function"><name>is_greedy</name></member>
+    <member refid="classargon_1_1argument__base_1ac7fc46e7a312a1d8b7dea9b6ab967087" kind="function"><name>is_used</name></member>
+    <member refid="classargon_1_1argument__base_1af51adc2abc1dc0723ac79357edcb2bbb" kind="function"><name>count</name></member>
+    <member refid="classargon_1_1argument__base_1ab0790653c1c625caf583e96308200cde" kind="function"><name>has_value</name></member>
+    <member refid="classargon_1_1argument__base_1ab8b3f678a1cd178c62cc4c9f885abff5" kind="function"><name>has_parsed_values</name></member>
+    <member refid="classargon_1_1argument__base_1a6b181eef0935241e0bfb67926ce6a740" kind="function"><name>has_predefined_values</name></member>
+    <member refid="classargon_1_1argument__base_1a69b60ca7c747de5010c15766fea47115" kind="function"><name>reset</name></member>
+    <member refid="classargon_1_1argument__base_1a210ecfec3b89319862e02448740e3e0d" kind="function"><name>help_builder</name></member>
+    <member refid="classargon_1_1argument__base_1a4ef8f2a2be245e5ab012046c482d4a59" kind="function"><name>mark_used</name></member>
+    <member refid="classargon_1_1argument__base_1a3aa6a582773564f4c9edc966cc846ea1" kind="function"><name>mark_negative_used</name></member>
+    <member refid="classargon_1_1argument__base_1a1fbc006874ecb9a3177fce55914f9475" kind="function"><name>set_value</name></member>
+    <member refid="classargon_1_1argument__base_1aa7a4080d4134fb6b44056a1d1b71b56d" kind="function"><name>nvalues_ordering</name></member>
+  </compound>
+  <compound refid="classargon_1_1argument__group" kind="class"><name>argon::argument_group</name>
+    <member refid="classargon_1_1argument__group_1a177692500d143aa0f923ae2f0be72c3d" kind="typedef"><name>arg_ptr_t</name></member>
+    <member refid="classargon_1_1argument__group_1a0bcade9cdf1d6136348bc0b9707c1c4a" kind="typedef"><name>arg_ptr_vec_t</name></member>
+    <member refid="classargon_1_1argument__group_1a48c24326493dd6f87ebc97197d58d586" kind="friend"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__group_1a1a729fe374fd1de61e3b150334c5dbaf" kind="variable"><name>_parser</name></member>
+    <member refid="classargon_1_1argument__group_1a8be69f42ee1b1199b23c323672d9b3ba" kind="variable"><name>_arguments</name></member>
+    <member refid="classargon_1_1argument__group_1a57b1182430b6c9f20c267fac79baabd6" kind="variable"><name>_name</name></member>
+    <member refid="classargon_1_1argument__group_1a316c4d29c055032f468f49b349d0b004" kind="variable"><name>_prefix</name></member>
+    <member refid="classargon_1_1argument__group_1afe46971249abf5eb4cb8696c6140d4cf" kind="variable"><name>_suffix</name></member>
+    <member refid="classargon_1_1argument__group_1a2196a9f9244bab26ccbeee4c5b0c227c" kind="variable"><name>_description</name></member>
+    <member refid="classargon_1_1argument__group_1a2ebe5b41977037e5c05d36f728031dcc" kind="variable"><name>_hidden</name></member>
+    <member refid="classargon_1_1argument__group_1a1c800e604fc51cbfafe658a75536ee8d" kind="variable"><name>_required</name></member>
+    <member refid="classargon_1_1argument__group_1acb5d646fbf2ee4df89e95c5cc8d146dd" kind="variable"><name>_mutually_exclusive</name></member>
+    <member refid="classargon_1_1argument__group_1a4b790ef4a6bf762a4f0abcce58c5ca78" kind="function"><name>argument_group</name></member>
+    <member refid="classargon_1_1argument__group_1ae3c3b73046ff2d3cd7981c0597a34638" kind="function"><name>name</name></member>
+    <member refid="classargon_1_1argument__group_1a8916c0c35b502d5a7a614e37c4ba5ff4" kind="function"><name>description</name></member>
+    <member refid="classargon_1_1argument__group_1a94101f5c3d99348df2e4ca28f6c98fa5" kind="function"><name>description</name></member>
+    <member refid="classargon_1_1argument__group_1a0e6ced80b2d9f624b3b0c2af124a9981" kind="function"><name>hidden</name></member>
+    <member refid="classargon_1_1argument__group_1adfbe4e322f399b3f434d864e534638ae" kind="function"><name>is_hidden</name></member>
+    <member refid="classargon_1_1argument__group_1a05f7ad10a90299391b3f3d2c099cf934" kind="function"><name>required</name></member>
+    <member refid="classargon_1_1argument__group_1afe8713f3b9f301718f31b34e52d3f102" kind="function"><name>is_required</name></member>
+    <member refid="classargon_1_1argument__group_1ad9f1737189b18461faa9c3ef4aad8086" kind="function"><name>mutually_exclusive</name></member>
+    <member refid="classargon_1_1argument__group_1ac43739395a15ebda8b1a77ea2a5b37e5" kind="function"><name>is_mutually_exclusive</name></member>
+    <member refid="classargon_1_1argument__group_1a8961264d90e2306501aca01f9219fdfd" kind="function"><name>with_prefix</name></member>
+    <member refid="classargon_1_1argument__group_1ad843857230cdda58c85a34cc00e91b1f" kind="function"><name>prefix</name></member>
+    <member refid="classargon_1_1argument__group_1a864f51b5e8be297a60b8c0dbeae1d717" kind="function"><name>with_suffix</name></member>
+    <member refid="classargon_1_1argument__group_1a324ce26b3343fdde1ba03c69606a2d82" kind="function"><name>suffix</name></member>
+    <member refid="classargon_1_1argument__group_1a8c6c7505b6502ce78e8918baf1a70134" kind="function"><name>is_used</name></member>
+    <member refid="classargon_1_1argument__group_1af29c6c1b1874f55355dab9210950b28a" kind="function"><name>count</name></member>
+    <member refid="classargon_1_1argument__group_1af36ae2144d84374a2fd3645396ee1d85" kind="function"><name>has_value</name></member>
+    <member refid="classargon_1_1argument__group_1a7a9eb504bec10babb559383baaa46a38" kind="function"><name>value</name></member>
+    <member refid="classargon_1_1argument__group_1a57e181e090ce8ee5b5bc98b542e6f589" kind="function"><name>value_or</name></member>
+    <member refid="classargon_1_1argument__group_1a291ed098644cc7e21e88d5150937c649" kind="function"><name>values</name></member>
+    <member refid="classargon_1_1argument__group_1aab8ce06b64824fbf98ec0190026a6462" kind="function"><name>create</name></member>
+    <member refid="classargon_1_1argument__group_1ace69e5c226f6d91d64c00a460d3bf890" kind="function"><name>argument_group</name></member>
+    <member refid="classargon_1_1argument__group_1aeec067a2ed97d8515c56775f9d2e64ba" kind="function"><name>_add_argument</name></member>
+    <member refid="classargon_1_1argument__group_1a1929e1797b9b5dc8f6891598f645a021" kind="function"><name>_format_arg_name</name></member>
+  </compound>
+  <compound refid="classargon_1_1argument__name" kind="class"><name>argon::argument_name</name>
+    <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0" kind="enum"><name>match_type</name></member>
+    <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a073c73b802ccd3492bdc5f26beff9a43" kind="enumvalue"><name>m_any</name></member>
+    <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a1259d2e32ec8785dba837d4009bbab15" kind="enumvalue"><name>m_primary</name></member>
+    <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a897ae212b5ff9c86b311d0b062310e1c" kind="enumvalue"><name>m_secondary</name></member>
+    <member refid="classargon_1_1argument__name_1a353d81e1e8869d5bff90cc3bcc61ddc0a668c5c84ec51d7338b710bb88385ad10" kind="enumvalue"><name>m_negative</name></member>
+    <member refid="classargon_1_1argument__name_1ac37e71e22df7f1e101882eb13dd52298" kind="variable"><name>flag_char_sentinel</name></member>
+    <member refid="classargon_1_1argument__name_1af31012774f896503897e1e89a6f6ddb4" kind="variable"><name>_primary</name></member>
+    <member refid="classargon_1_1argument__name_1a7184523cbbe24ee1d463f5767cb7ab17" kind="variable"><name>_secondary</name></member>
+    <member refid="classargon_1_1argument__name_1a7ba1959f1a0b1676ccee61423b1bdde1" kind="variable"><name>_negative_prefix</name></member>
+    <member refid="classargon_1_1argument__name_1ae4cd93b689e8fe3c07a704dc50db91e2" kind="variable"><name>_flag_char</name></member>
+    <member refid="classargon_1_1argument__name_1ab55a2b3ddb74838a919f307fc2495649" kind="function"><name>argument_name</name></member>
+    <member refid="classargon_1_1argument__name_1a2e427c6fdf839c87b895517c77f77ef4" kind="function"><name>argument_name</name></member>
+    <member refid="classargon_1_1argument__name_1a2792c2d9dabd31fe79d6b46367825c33" kind="function"><name>argument_name</name></member>
+    <member refid="classargon_1_1argument__name_1a3ff51c0427962306db48fc333e9f591f" kind="function"><name>operator=</name></member>
+    <member refid="classargon_1_1argument__name_1a447e79e64a536faf2d558937a47c110d" kind="function"><name>operator=</name></member>
+    <member refid="classargon_1_1argument__name_1a7760f5cc6dae8aaaac75db4bfe6de68a" kind="function"><name>argument_name</name></member>
+    <member refid="classargon_1_1argument__name_1a6d42dfa26d684839a1d5644ae8fc8df4" kind="function"><name>~argument_name</name></member>
+    <member refid="classargon_1_1argument__name_1abbdcdb2fea94c3aea89f2d30d3358fc6" kind="function"><name>operator==</name></member>
+    <member refid="classargon_1_1argument__name_1ab1f11a975431c3e2a0413e69b91cf6de" kind="function"><name>has_primary</name></member>
+    <member refid="classargon_1_1argument__name_1a5dc2e4f6a5b6199f24d78385a8ecdb69" kind="function"><name>has_secondary</name></member>
+    <member refid="classargon_1_1argument__name_1a3a5a34aceae16232961eea5e2d900abd" kind="function"><name>has_negative</name></member>
+    <member refid="classargon_1_1argument__name_1a745f1eaf1c06e5e93d62368ccec00b20" kind="function"><name>primary</name></member>
+    <member refid="classargon_1_1argument__name_1a3c65d0413c73e3babf3404b0ff47b2f5" kind="function"><name>secondary</name></member>
+    <member refid="classargon_1_1argument__name_1a04f423fd506315fbdd8e4a0e749748f1" kind="function"><name>negative_prefix</name></member>
+    <member refid="classargon_1_1argument__name_1aa7e46cf142aa626ed8363d93fb32e3dd" kind="function"><name>flag_char</name></member>
+    <member refid="classargon_1_1argument__name_1adc6aff12f6a2c73be0f0853ba163c4d3" kind="function"><name>negative_prefix</name></member>
+    <member refid="classargon_1_1argument__name_1a18868b0cc65e0fb0ce21530c7aa9e579" kind="function"><name>match</name></member>
+    <member refid="classargon_1_1argument__name_1a8e5eac3b54798e7d8376107e06edb136" kind="function"><name>match</name></member>
+    <member refid="classargon_1_1argument__name_1adb5670e17c69d7438a4cde6722030032" kind="function"><name>str</name></member>
+    <member refid="classargon_1_1argument__name_1af67eccd32b26b5db123ce8e90602ef83" kind="friend"><name>operator&lt;&lt;</name></member>
+  </compound>
+  <compound refid="classargon_1_1argument__parser" kind="class"><name>argon::argument_parser</name>
+    <member refid="classargon_1_1argument__parser_1ad03905bfd4c3ae726cf862a393f03b98" kind="enum"><name>name_resolution</name></member>
+    <member refid="classargon_1_1argument__parser_1ad03905bfd4c3ae726cf862a393f03b98a8b371f13d7de4300703ddb9173f6e8e6" kind="enumvalue"><name>unresolved</name></member>
+    <member refid="classargon_1_1argument__parser_1ad03905bfd4c3ae726cf862a393f03b98a6aadfec98c1e3d96f4d4568a18afadcb" kind="enumvalue"><name>statically_resolved</name></member>
+    <member refid="classargon_1_1argument__parser_1ad03905bfd4c3ae726cf862a393f03b98a372ac5d590c85a5815e76492bab6f64c" kind="enumvalue"><name>dynamically_resolved</name></member>
+    <member refid="classargon_1_1argument__parser_1adb6a64fd0f058b20112777d7b378a129" kind="typedef"><name>arg_ptr_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a1d88aa960ba9c65e63718e2a3a8d1656" kind="typedef"><name>arg_ptr_vec_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a5c906c77532f0914611a681f4ed5597c" kind="typedef"><name>arg_ptr_vec_iter_t</name></member>
+    <member refid="classargon_1_1argument__parser_1aea00d07f3e47609a6b4daa0e8264841e" kind="typedef"><name>arg_group_ptr_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a117d57a28cb5295b8e527ded6fa1a006" kind="typedef"><name>arg_group_ptr_vec_t</name></member>
+    <member refid="classargon_1_1argument__parser_1af44b23b6426d4b9abd1d765684d45a2e" kind="typedef"><name>arg_parser_ptr_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a9ead8418503ec22c92e6c5fb35711e50" kind="typedef"><name>arg_parser_ptr_vec_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a01901f48ad59cc8ad1f90896ae2dd1c0" kind="typedef"><name>arg_token_vec_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a29de53b8f6431597e27c27baed086189" kind="typedef"><name>arg_token_vec_iter_t</name></member>
+    <member refid="classargon_1_1argument__parser_1a28b21bae4928cec6b7d83d9fd6674068" kind="variable"><name>_name</name></member>
+    <member refid="classargon_1_1argument__parser_1a0dc4e5d7d14ba0345ccace8929fec508" kind="variable"><name>_full_name</name></member>
+    <member refid="classargon_1_1argument__parser_1abd186f8c7cbe9dbfbe0c983c2e10e3ef" kind="variable"><name>_description</name></member>
+    <member refid="classargon_1_1argument__parser_1ae795ae8417b357e8d6fc164351731739" kind="variable"><name>_version</name></member>
+    <member refid="classargon_1_1argument__parser_1ac8a8bd042ed90dbcc91c120d92525f13" kind="variable"><name>_unknown_policy</name></member>
+    <member refid="classargon_1_1argument__parser_1a276922ef2268bed14165b6a9d7cd346e" kind="variable"><name>_flag_char</name></member>
+    <member refid="classargon_1_1argument__parser_1a2676a3f05f0ab2e04956abc614d1f72c" kind="variable"><name>_primary_flag_prefix</name></member>
+    <member refid="classargon_1_1argument__parser_1aa867ed68f1f1f60af24de36697142cd2" kind="variable"><name>_format_cfg</name></member>
+    <member refid="classargon_1_1argument__parser_1adf8628d4ce0f6e3ac495e44b3a2d4b1e" kind="variable"><name>_handler</name></member>
+    <member refid="classargon_1_1argument__parser_1a1bdda86170fb7228e82c1e6c5b4cb33d" kind="variable"><name>_name_res</name></member>
+    <member refid="classargon_1_1argument__parser_1a07eca954c5ea4b76714c523f47db95e6" kind="variable"><name>_positional_args</name></member>
+    <member refid="classargon_1_1argument__parser_1adb4d79908823d0ee8fe0b8bd752231e9" kind="variable"><name>_optional_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a43673f5cd3dd531df84eab26b32f1b27" kind="variable"><name>_argument_groups</name></member>
+    <member refid="classargon_1_1argument__parser_1ae073d5c8ad400375a55d7e90c41c8ddb" kind="variable"><name>_gr_positional_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a360d0f4e763bfe77012c7991633213a9" kind="variable"><name>_gr_optional_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a3514bcc38d63ff4fc784f4c453900f66" kind="variable"><name>_subparsers</name></member>
+    <member refid="classargon_1_1argument__parser_1a3a8c67d84a96d1865a1baed38d6d2e7b" kind="variable"><name>_verbose</name></member>
+    <member refid="classargon_1_1argument__parser_1ab5503b35fe49e2d3cce25e63b9d2136c" kind="variable"><name>_invoked</name></member>
+    <member refid="classargon_1_1argument__parser_1a4fb822cfa88420572c5baf0c9552d852" kind="variable"><name>_finalized</name></member>
+    <member refid="classargon_1_1argument__parser_1a52fe4b97bb74022749b4665ce03afa02" kind="variable"><name>_assign_char</name></member>
+    <member refid="classargon_1_1argument__parser_1a6a6dafd90562f7f778fc0ff1a36de070" kind="variable"><name>_primary_flag_prefix_length</name></member>
+    <member refid="classargon_1_1argument__parser_1ac1fd20494dc066b0158ddf489165a825" kind="variable"><name>_secondary_flag_prefix_length</name></member>
+    <member refid="classargon_1_1argument__parser_1ad7f33cef1210ccd6a99fc1c3b1756e2a" kind="function"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a86724445559db361c93a5a209fe48508" kind="function"><name>operator=</name></member>
+    <member refid="classargon_1_1argument__parser_1aa5f484420336dabd474c3a6012c9f7c6" kind="function"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a0f11886fe98be5a8dfdb46f13b1d5a77" kind="function"><name>operator=</name></member>
+    <member refid="classargon_1_1argument__parser_1aff65df85043b6236c1ae9d2b6a27372d" kind="function"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a80433ad3e2bb4ac72c2331b5bcfaf917" kind="function"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a4798080eb553a7dceb2c3726375a45ed" kind="function"><name>~argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a67fdaa306c79ce01798f9d07f975835e" kind="function"><name>name</name></member>
+    <member refid="classargon_1_1argument__parser_1a3973ea4a2dd3f33b0b5864fc6ae10b8a" kind="function"><name>full_name</name></member>
+    <member refid="classargon_1_1argument__parser_1a9e77695098fda9a23b923aebc5a7f4d7" kind="function"><name>version</name></member>
+    <member refid="classargon_1_1argument__parser_1aba3500fba1ac0a167fd8275635388ed0" kind="function"><name>version</name></member>
+    <member refid="classargon_1_1argument__parser_1ad09424775cc8c28b75604d645c031ce0" kind="function"><name>description</name></member>
+    <member refid="classargon_1_1argument__parser_1ac3027c26bcce37fa7f3bf6e9ccf8867a" kind="function"><name>description</name></member>
+    <member refid="classargon_1_1argument__parser_1a974a58d12188af472767a32f22379253" kind="function"><name>verbose</name></member>
+    <member refid="classargon_1_1argument__parser_1a34a0ab9516c70de17ec2f39c680cf27f" kind="function"><name>is_verbose</name></member>
+    <member refid="classargon_1_1argument__parser_1a300c06ff2ac37e13955375107d0d97a5" kind="function"><name>unknown_arguments_policy</name></member>
+    <member refid="classargon_1_1argument__parser_1a003adf524e5a2240ead9132e70384309" kind="function"><name>unknown_arguments_policy</name></member>
+    <member refid="classargon_1_1argument__parser_1ab2f01bcfd5b7a49afa5320c427289627" kind="function"><name>flag_char</name></member>
+    <member refid="classargon_1_1argument__parser_1a2a606f7a8c1d0109b25dd5e5d5faf185" kind="function"><name>flag_char</name></member>
+    <member refid="classargon_1_1argument__parser_1a4d1a3be0ecf6875ffe6fac908a924ed0" kind="function"><name>formatting</name></member>
+    <member refid="classargon_1_1argument__parser_1abdf700c674d13ebadf22d1c510f5a48a" kind="function"><name>formatting</name></member>
+    <member refid="classargon_1_1argument__parser_1a4b5c3ce25000d84fa23907f62e9680a6" kind="function"><name>handler</name></member>
+    <member refid="classargon_1_1argument__parser_1a1e582e833ef56b6ddcf99b1c2c56c4d7" kind="function"><name>handler</name></member>
+    <member refid="classargon_1_1argument__parser_1a4c55ac4974df866b339a73c8cdc77004" kind="function"><name>default_arguments</name></member>
+    <member refid="classargon_1_1argument__parser_1a673235d5d1688d8089a5dbb7ea618e8a" kind="function"><name>default_arguments</name></member>
+    <member refid="classargon_1_1argument__parser_1adf0231ef611a6a87bbc069e35fe12759" kind="function"><name>default_arguments</name></member>
+    <member refid="classargon_1_1argument__parser_1aee72e713b044d2fedacf14e5593528cb" kind="function"><name>add_positional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a4066a245e21da7a72f0bd27c0ab3a3c1" kind="function"><name>add_positional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a3bc35842d455b80798a7d0001a563d0e" kind="function"><name>add_optional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a8246c6f54eadb2c4c78b839f742dd65a" kind="function"><name>add_optional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a3a29f33ddd76c3c22f1afb87f1347cbc" kind="function"><name>add_optional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a28af3c79b97466564b65a5466bc86a3c" kind="function"><name>add_optional_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1adfe30227cf18e1c4453fc6ccab7bb35c" kind="function"><name>add_flag</name></member>
+    <member refid="classargon_1_1argument__parser_1a90ba2505e21037f2d48430212989d509" kind="function"><name>add_flag</name></member>
+    <member refid="classargon_1_1argument__parser_1afcd6f46fcdc0d42007c347f76459c53d" kind="function"><name>add_flag</name></member>
+    <member refid="classargon_1_1argument__parser_1a05f4cf338cf07552339e2123a98321e4" kind="function"><name>add_flag</name></member>
+    <member refid="classargon_1_1argument__parser_1a59380b1f5e97b2dccb3f89b5b0288b9a" kind="function"><name>argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a036ccde9f5346b019bbbb77ac21223e5" kind="function"><name>add_group</name></member>
+    <member refid="classargon_1_1argument__parser_1a5726360be15a72df81c24d07551a0879" kind="function"><name>group</name></member>
+    <member refid="classargon_1_1argument__parser_1a9973a3589773492057f3a812cc417572" kind="function"><name>group</name></member>
+    <member refid="classargon_1_1argument__parser_1a82c7d2fef8a548a1da5491d07886c801" kind="function"><name>add_subparser</name></member>
+    <member refid="classargon_1_1argument__parser_1ae03d610af297ff94224b1c24c850623e" kind="function"><name>subparser</name></member>
+    <member refid="classargon_1_1argument__parser_1a2dac5885f970689b83016687c1fe34c7" kind="function"><name>subparser</name></member>
+    <member refid="classargon_1_1argument__parser_1a43e99f316aaab1f09b6b6d67422d4718" kind="function"><name>parse_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a8891caaa86be2a662fc686d281a05797" kind="function"><name>parse_args</name></member>
+    <member refid="classargon_1_1argument__parser_1aea8c2d741d19f62a7d6d2a3701397565" kind="function"><name>try_parse_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a976d04dae08834988a9ce7a06b2fcec0" kind="function"><name>try_parse_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a4a22f3561a191902a1571ebf2b21f595" kind="function"><name>parse_known_args</name></member>
+    <member refid="classargon_1_1argument__parser_1acebdbec79abf9b507aa2725322600670" kind="function"><name>parse_known_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a9854717949501c51902d95e9dea53a18" kind="function"><name>try_parse_known_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a3600d603faaef7d2be097ffb8fa170bf" kind="function"><name>try_parse_known_args</name></member>
+    <member refid="classargon_1_1argument__parser_1a0e71701cb4333548027aa3a1c7a30289" kind="function"><name>invoked</name></member>
+    <member refid="classargon_1_1argument__parser_1ab4a24710bc9c115330ee47ea027e9b79" kind="function"><name>finalized</name></member>
+    <member refid="classargon_1_1argument__parser_1ad946457faa13ece06513113c6db3c127" kind="function"><name>resolved_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1ab740c8c985af1ed56cf2f06ec8ab2954" kind="function"><name>is_used</name></member>
+    <member refid="classargon_1_1argument__parser_1ab2fadff5c6d5e1ff60a195685a5b35dd" kind="function"><name>has_value</name></member>
+    <member refid="classargon_1_1argument__parser_1a504d67e6f7383c266e061732174dd265" kind="function"><name>count</name></member>
+    <member refid="classargon_1_1argument__parser_1af62f14d85ba706fcd3d035a72774ea53" kind="function"><name>value</name></member>
+    <member refid="classargon_1_1argument__parser_1af4822aeb7ffe73cd5204e7a9b246982c" kind="function"><name>value_or</name></member>
+    <member refid="classargon_1_1argument__parser_1ac6cdc90f3d74860c078073297780b4df" kind="function"><name>values</name></member>
+    <member refid="classargon_1_1argument__parser_1a754669b802c8038d6c64d712e7c1c837" kind="function"><name>reset</name></member>
+    <member refid="classargon_1_1argument__parser_1a033d6fcc07b8f7f83240d8184fada3ec" kind="function"><name>print_help</name></member>
+    <member refid="classargon_1_1argument__parser_1a04d31e913201a29a5b7586c2bfdab75d" kind="function"><name>print_version</name></member>
+    <member refid="classargon_1_1argument__parser_1aeae32e2a82ba92d715da825b1086ced8" kind="friend"><name>operator&lt;&lt;</name></member>
+    <member refid="classargon_1_1argument__parser_1ae34a4d0d6f00bba62bedcd42b6ed825f" kind="function"><name>assign_char</name></member>
+    <member refid="classargon_1_1argument__parser_1a225a705dea4c3c9cdc308c0a30935ed4" kind="function"><name>argument_parser</name></member>
+    <member refid="classargon_1_1argument__parser_1a8432ec57b237e232022ed6e9a2016ec4" kind="function"><name>_resolve_name</name></member>
+    <member refid="classargon_1_1argument__parser_1a3314a70536d8533087cd50360e6b9fb9" kind="function"><name>_update_name</name></member>
+    <member refid="classargon_1_1argument__parser_1a762c813dc433d4ce3e82f23e384d3f40" kind="function"><name>_verify_arg_name_pattern</name></member>
+    <member refid="classargon_1_1argument__parser_1ace46b4d7342e5a01497ae5c8e24dc9bd" kind="function"><name>_name_match_predicate</name></member>
+    <member refid="classargon_1_1argument__parser_1ac6d0086d9d20efd96f877b78d8f85171" kind="function"><name>_name_match_predicate</name></member>
+    <member refid="classargon_1_1argument__parser_1a2225ad4e01a24c834d7210cf3b84cbbe" kind="function"><name>_is_arg_name_used</name></member>
+    <member refid="classargon_1_1argument__parser_1a6f877308fff09d2f016bc84c9df83400" kind="function"><name>_validate_group</name></member>
+    <member refid="classargon_1_1argument__parser_1a997efe8c7c40498bd94b87e87a89a112" kind="function"><name>_invoke_handler</name></member>
+    <member refid="classargon_1_1argument__parser_1a6b82307a26d0200805533cc5300337e2" kind="function"><name>_parse_args_impl</name></member>
+    <member refid="classargon_1_1argument__parser_1ad591127a55adb3e3cdb548167739a292" kind="function"><name>_validate_argument_configuration</name></member>
+    <member refid="classargon_1_1argument__parser_1a51ec71855973bc63e1002941160277a7" kind="function"><name>_tokenize</name></member>
+    <member refid="classargon_1_1argument__parser_1a9b1a7de91595d473e4e8ab780b4a9483" kind="function"><name>_tokenize_arg</name></member>
+    <member refid="classargon_1_1argument__parser_1a9d4528daca1458e9dfe4378e07320532" kind="function"><name>_deduce_token_type</name></member>
+    <member refid="classargon_1_1argument__parser_1a77b207514fd0f21221ee8f23f85fb396" kind="function"><name>_validate_flag_token</name></member>
+    <member refid="classargon_1_1argument__parser_1adc5b84bc69462467a757a2d6ad3f0aef" kind="function"><name>_validate_compound_flag_token</name></member>
+    <member refid="classargon_1_1argument__parser_1a78ae507366ee6f6455d59b9dbc9d0969" kind="function"><name>_find_opt_arg</name></member>
+    <member refid="classargon_1_1argument__parser_1aefc1dce5f7335d67d0013188e6f1d732" kind="function"><name>_strip_flag_prefix</name></member>
+    <member refid="classargon_1_1argument__parser_1a096a2578f3c16f363bfda4a12ccd76dd" kind="function"><name>_parse_token</name></member>
+    <member refid="classargon_1_1argument__parser_1a3a6019d6fa91e2309ab49e4a4dbc58df" kind="function"><name>_parse_flag_token</name></member>
+    <member refid="classargon_1_1argument__parser_1aa2a054e8cbf936994fda1ccc3e92d6c0" kind="function"><name>_parse_value_token</name></member>
+    <member refid="classargon_1_1argument__parser_1a6357af3ebdddf3ee1c92f65eec57deb3" kind="function"><name>_set_argument_value</name></member>
+    <member refid="classargon_1_1argument__parser_1aa09ded1443124ad8e01e1289e0319964" kind="function"><name>_verify_final_state</name></member>
+    <member refid="classargon_1_1argument__parser_1a4372ba77a6fd57e6ac3f0dc21b2bbf32" kind="function"><name>_are_checks_suppressed</name></member>
+    <member refid="classargon_1_1argument__parser_1ae6730f40fb6aa27804651d4e3c98adc6" kind="function"><name>_verify_group_requirements</name></member>
+    <member refid="classargon_1_1argument__parser_1ab244d8b49bdf338a03cf8ea7a8da7215" kind="function"><name>_verify_argument_requirements</name></member>
+    <member refid="classargon_1_1argument__parser_1afc2763b8aeea47cde38d673a69d8f9fc" kind="function"><name>_get_argument</name></member>
+    <member refid="classargon_1_1argument__parser_1a806d74208e5a103737fa2e904ab148f1" kind="function"><name>_print_subparsers</name></member>
+    <member refid="classargon_1_1argument__parser_1a85280ae0bd9e1e12476ce7aaf7dbbd82" kind="function"><name>_print_group</name></member>
+  </compound>
+  <compound refid="structargon_1_1argument__parser__exception" kind="struct"><name>argon::argument_parser_exception</name>
+    <member refid="structargon_1_1argument__parser__exception_1a60ed9fa2b68d8a156506d75f6f271f08" kind="function"><name>argument_parser_exception</name></member>
+  </compound>
+  <compound refid="structargon_1_1action_1_1discard__all__t" kind="struct"><name>argon::action::discard_all_t</name>
+  </compound>
+  <compound refid="structargon_1_1action_1_1discard__parsed__t" kind="struct"><name>argon::action::discard_parsed_t</name>
+  </compound>
+  <compound refid="structargon_1_1dynamic__name__t" kind="struct"><name>argon::dynamic_name_t</name>
+    <member refid="structargon_1_1dynamic__name__t_1a4ed3fcaa47c70fa3f0b2a381730c4f8e" kind="function"><name>dynamic_name_t</name></member>
+  </compound>
+  <compound refid="structargon_1_1format__config" kind="struct"><name>argon::format_config</name>
+    <member refid="structargon_1_1format__config_1a3e5e8a9b24857ebed449009bb6401fa8" kind="variable"><name>indent_width</name></member>
+    <member refid="structargon_1_1format__config_1acb9b6178b4c8affa4caded36ddfeb552" kind="variable"><name>max_line_width</name></member>
+    <member refid="structargon_1_1format__config_1abeba9a55176adb187e1c892def3fac62" kind="variable"><name>base_style</name></member>
+    <member refid="structargon_1_1format__config_1a0a87bc79faf003f71617f3b7dd95043d" kind="variable"><name>header_style</name></member>
+    <member refid="structargon_1_1format__config_1a32a1f1f38955c2c86eb5ceec582bea76" kind="variable"><name>arg_style</name></member>
+    <member refid="structargon_1_1format__config_1ac331b860c550031d029954e12d11de8c" kind="variable"><name>param_style</name></member>
+  </compound>
+  <compound refid="structargon_1_1invalid__configuration" kind="struct"><name>argon::invalid_configuration</name>
+    <member refid="structargon_1_1invalid__configuration_1ab6e7aca31da056402a023a3fd39139bc" kind="function"><name>invalid_configuration</name></member>
+    <member refid="structargon_1_1invalid__configuration_1a2566fa7d44719bd182166630da743994" kind="function"><name>invalid_argument_name</name></member>
+    <member refid="structargon_1_1invalid__configuration_1ab880ebef20b8fa844bd64400bb91c58e" kind="function"><name>argument_name_used</name></member>
+  </compound>
+  <compound refid="structargon_1_1traits_1_1is__instantiation__of" kind="struct"><name>argon::traits::is_instantiation_of</name>
+  </compound>
+  <compound refid="structargon_1_1traits_1_1is__instantiation__of_3_01U_3_01Args_8_8_8_01_4_00_01U_01_4" kind="struct"><name>argon::traits::is_instantiation_of&lt; U&lt; Args... &gt;, U &gt;</name>
+  </compound>
+  <compound refid="structargon_1_1lookup__failure" kind="struct"><name>argon::lookup_failure</name>
+    <member refid="structargon_1_1lookup__failure_1a4e0ef9555884064be705117c1a66ce9b" kind="function"><name>lookup_failure</name></member>
+    <member refid="structargon_1_1lookup__failure_1a79821199ffaab10bd8499500963ae3c8" kind="function"><name>argument_not_found</name></member>
+  </compound>
+  <compound refid="structargon_1_1none__type" kind="struct"><name>argon::none_type</name>
+  </compound>
+  <compound refid="structargon_1_1action_1_1on__flag" kind="struct"><name>argon::action::on_flag</name>
+    <member refid="structargon_1_1action_1_1on__flag_1a54275ffee7ec59cddfd0ed641a04bef0" kind="typedef"><name>type</name></member>
+  </compound>
+  <compound refid="structargon_1_1parsing__failure" kind="struct"><name>argon::parsing_failure</name>
+    <member refid="structargon_1_1parsing__failure_1a34573ae7a91d667b26feaa5f76c33bef" kind="function"><name>parsing_failure</name></member>
+    <member refid="structargon_1_1parsing__failure_1a2f3fd48216d961433b99975be28bd4bd" kind="function"><name>unknown_argument</name></member>
+    <member refid="structargon_1_1parsing__failure_1a48acf581819d771062a37eb222535b6b" kind="function"><name>invalid_nvalues</name></member>
+  </compound>
+  <compound refid="structargon_1_1argument__parser_1_1parsing__state" kind="struct"><name>argon::argument_parser::parsing_state</name>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1a05ad36855bb055024b13e0e856caa5fa" kind="variable"><name>curr_arg</name></member>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1aa5e0c3e9555b2d59b3b0ffeecd2032a7" kind="variable"><name>curr_pos_arg_it</name></member>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1aaf95c3aeab4460100b924035b770fd7b" kind="variable"><name>parse_known_only</name></member>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1a7b8e87fa7bd04a862ba34820537a7b79" kind="variable"><name>unknown_args</name></member>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1a85e55e0c78de2025eea92ee9b145b762" kind="function"><name>parsing_state</name></member>
+    <member refid="structargon_1_1argument__parser_1_1parsing__state_1a9e8b940f9726597cd3713e0c00d96435" kind="function"><name>set_parser</name></member>
+  </compound>
+  <compound refid="classargon_1_1nargs_1_1range" kind="class"><name>argon::nargs::range</name>
+    <member refid="classargon_1_1nargs_1_1range_1a8c86b62d7c1d0af1bde1b318c1ddb937" kind="variable"><name>_lower_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1aa9f62dbd2ad7671b9f9329746ed5f360" kind="variable"><name>_upper_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a17a7bb99391f371a704bdf93ee71441b" kind="function"><name>range</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a7074541cded48ef871643a5667ab33fb" kind="function"><name>range</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ae38467f9dec24c75dc1921ca6d19ed59" kind="function"><name>range</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ae2e31fbcd60fc9393156490cdaa75b04" kind="function"><name>has_explicit_lower_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a3e2117a9b570149dfd4944fe8c1eaa78" kind="function"><name>has_explicit_upper_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a3249b94e87e8fdf7ee4d0a90239712ea" kind="function"><name>is_explicitly_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a8e608398de95be71f5bdd1d531de1b3e" kind="function"><name>is_exactly_bound</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a1adc6a2927df037a5a3c29ad083f7e7b" kind="function"><name>operator==</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a3864030fa8c040e5b68dcdf6beef85e9" kind="friend"><name>operator&lt;=&gt;</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ab94c0c76ca0213b5aeb8ce77e451d92f" kind="friend"><name>operator&lt;&lt;</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1aa58f0f088a51433ff5f6ab97c7ea7bbc" kind="friend"><name>at_least</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1a6060ce9b14e07488636e990da162e206" kind="friend"><name>more_than</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ac72b80e1cc5d2322d4255b67de9b1557" kind="friend"><name>less_than</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ae7a19bba97e269d4b4e39ed07c65be13" kind="friend"><name>up_to</name></member>
+    <member refid="classargon_1_1nargs_1_1range_1ab09be2768d35431928aa8ae6795709f2" kind="friend"><name>any</name></member>
+  </compound>
+  <compound refid="structargon_1_1rgb__color" kind="struct"><name>argon::rgb_color</name>
+    <member refid="structargon_1_1rgb__color_1a090a6e49bb4b858074c73f487894d815" kind="variable"><name>r</name></member>
+    <member refid="structargon_1_1rgb__color_1aff03ae931fd2615929fb8bfe5098ed0f" kind="variable"><name>g</name></member>
+    <member refid="structargon_1_1rgb__color_1a82a5f021315afdd6912fb04ceefdb7e8" kind="variable"><name>b</name></member>
+    <member refid="structargon_1_1rgb__color_1a1a83ef75562ae0cfab5fa51cb7a6124d" kind="function"><name>operator==</name></member>
+  </compound>
+  <compound refid="structargon_1_1action_1_1store__t" kind="struct"><name>argon::action::store_t</name>
+    <member refid="structargon_1_1action_1_1store__t_1acb461e4a42384acb7bca7f08b56eeae3" kind="variable"><name>values</name></member>
+  </compound>
+  <compound refid="structargon_1_1text__style" kind="struct"><name>argon::text_style</name>
+    <member refid="structargon_1_1text__style_1af7fe811715bab996fa87ecaaf53ba9c1" kind="variable"><name>fg</name></member>
+    <member refid="structargon_1_1text__style_1af9a5b2c980f9d202a6a2ef28b3badf1e" kind="variable"><name>bg</name></member>
+    <member refid="structargon_1_1text__style_1a31000f92c4caf3d3493dd04f10cf0f30" kind="variable"><name>bold</name></member>
+    <member refid="structargon_1_1text__style_1aa4bb05383f370ddc8e5e99ea3c6db4f9" kind="variable"><name>italic</name></member>
+    <member refid="structargon_1_1text__style_1a6a310b15c59a2d6ef3856989372d4632" kind="variable"><name>underline</name></member>
+    <member refid="structargon_1_1text__style_1ac88252914abd288295d27ed6f0b408e3" kind="variable"><name>dim</name></member>
+    <member refid="structargon_1_1text__style_1ae9ced7bdd92adbe954500fee58cfa62a" kind="function"><name>empty</name></member>
+    <member refid="structargon_1_1text__style_1a70126cf3e84e2189b6daa2ad7dd4509a" kind="function"><name>operator==</name></member>
+  </compound>
+  <compound refid="structargon_1_1type__error" kind="struct"><name>argon::type_error</name>
+    <member refid="structargon_1_1type__error_1a551e8fbdc54da16a1a2c7dedc6317a24" kind="function"><name>type_error</name></member>
+    <member refid="structargon_1_1type__error_1a18ed5772d4a08cd4f84e8b436b6d70df" kind="function"><name>invalid_value_type</name></member>
+    <member refid="structargon_1_1type__error_1a525480109df8c4da7eca1188a76288f7" kind="function"><name>invalid_value_type</name></member>
+  </compound>
+  <compound refid="classargon_1_1typed__argument__base" kind="class"><name>argon::typed_argument_base</name>
+    <member refid="classargon_1_1typed__argument__base_1a6d5b57f3d96073b018e7f9a35440abe0" kind="function"><name>value</name></member>
+    <member refid="classargon_1_1typed__argument__base_1a82034a6261a172143f63dd667c982905" kind="function"><name>values</name></member>
+  </compound>
+  <compound refid="structargon_1_1action_1_1value" kind="struct"><name>argon::action::value</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__action__category" kind="concept"><name>argon::traits::c_action_category</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__argument__value__type" kind="concept"><name>argon::traits::c_argument_value_type</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__arithmetic" kind="concept"><name>argon::traits::c_arithmetic</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__forward__iterator__of" kind="concept"><name>argon::traits::c_forward_iterator_of</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__forward__range__of" kind="concept"><name>argon::traits::c_forward_range_of</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__instantiation__of" kind="concept"><name>argon::traits::c_instantiation_of</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__is__none" kind="concept"><name>argon::traits::c_is_none</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__modify__callable" kind="concept"><name>argon::traits::c_modify_callable</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__observe__callable" kind="concept"><name>argon::traits::c_observe_callable</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__one__of" kind="concept"><name>argon::traits::c_one_of</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__range__of" kind="concept"><name>argon::traits::c_range_of</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__readable" kind="concept"><name>argon::traits::c_readable</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__state__action" kind="concept"><name>argon::traits::c_state_action</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__state__action__specifier" kind="concept"><name>argon::traits::c_state_action_specifier</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__trivially__readable" kind="concept"><name>argon::traits::c_trivially_readable</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__valid__type" kind="concept"><name>argon::traits::c_valid_type</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__value__action" kind="concept"><name>argon::traits::c_value_action</name>
+  </compound>
+  <compound refid="conceptargon_1_1traits_1_1c__writable" kind="concept"><name>argon::traits::c_writable</name>
+  </compound>
+  <compound refid="namespaceargon" kind="namespace"><name>argon</name>
+    <member refid="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" kind="enum"><name>argument_type</name></member>
+    <member refid="group__argon-core_1ga6f4e285446f343a2ce9609856af536d9" kind="enum"><name>argument_name_discriminator</name></member>
+    <member refid="group__argon-core_1ga958295d6fc5c8ff8b1da658b1dde6778" kind="enum"><name>default_argument</name></member>
+    <member refid="group__argon-core_1gab8f65b0dfa4b37b711459d07c5aed420" kind="enum"><name>unknown_policy</name></member>
+    <member refid="argument_8hpp_1a85d6286f8478bab68a60b8d1b94a792a" kind="typedef"><name>positional_argument</name></member>
+    <member refid="argument_8hpp_1a9344d75afd7e0ca8c715287660b4e685" kind="typedef"><name>optional_argument</name></member>
+    <member refid="group__argon-core_1ga724b3ffce6311f3e06f19d80b93e622e" kind="variable"><name>dynamic_name</name></member>
+    <member refid="predefined_8hpp_1a097eadabf7ca7f9dbe79691a356fa5ac" kind="function"><name>operator&lt;&lt;</name></member>
+  </compound>
+  <compound refid="namespaceargon_1_1action" kind="namespace"><name>argon::action</name>
+    <member refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kind="variable"><name>discard_parsed</name></member>
+    <member refid="group__argon-actions_1ga0bfc3603e18d8087125c332694892131" kind="variable"><name>discard_all</name></member>
+    <member refid="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" kind="function"><name>store</name></member>
+    <member refid="group__argon-actions_1ga8f52577799e91c1aacae1455de7f5f01" kind="function"><name>store</name></member>
+    <member refid="group__argon-actions_1gaa2a12ca9573f1c298d13aca6d68dd192" kind="function"><name>print_help</name></member>
+    <member refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kind="function"><name>check_file_exists</name></member>
+    <member refid="group__argon-actions_1ga5d4c1fd1c09c5fc413d68edc4ec63004" kind="function"><name>gt</name></member>
+    <member refid="group__argon-actions_1ga2267921b4d05db28e42209f395cbaaa8" kind="function"><name>geq</name></member>
+    <member refid="group__argon-actions_1ga1ee526069344431a5759a9c9aed9b40e" kind="function"><name>lt</name></member>
+    <member refid="group__argon-actions_1ga85581eac1a60571aafc3b25deceac352" kind="function"><name>leq</name></member>
+    <member refid="group__argon-actions_1ga79791b752bde27c1a07171320a0131b9" kind="function"><name>within</name></member>
+  </compound>
+  <compound refid="namespaceargon_1_1action_1_1util" kind="namespace"><name>argon::action::util</name>
+    <member refid="group__argon-util_1ga571be165d27c891ce8ab18cc486277aa" kind="typedef"><name>state_callable_type</name></member>
+    <member refid="util_8hpp_1a146332e063605839ce7fb36de5a1d26f" kind="typedef"><name>value_action_variant_type</name></member>
+  </compound>
+  <compound refid="namespaceargon_1_1nargs" kind="namespace"><name>argon::nargs</name>
+    <member refid="range_8hpp_1ab775fbb2851d477537b40f4441265265" kind="typedef"><name>count_type</name></member>
+    <member refid="group__argon-core_1ga752fe3aeb6623fcff7994d95f0484222" kind="variable"><name>min_bound</name></member>
+    <member refid="group__argon-core_1ga83b97836b7d1bb8dffe969eee07e7f63" kind="variable"><name>max_bound</name></member>
+    <member refid="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" kind="function"><name>at_least</name></member>
+    <member refid="group__argon-core_1ga9fab15b5368d3d9f99f5dbeb6c241814" kind="function"><name>more_than</name></member>
+    <member refid="group__argon-core_1gadc0154921538d71ec45e9d7bf9ce6ec2" kind="function"><name>less_than</name></member>
+    <member refid="group__argon-core_1gac772e34940e6a32612ffb864fdba0ce0" kind="function"><name>up_to</name></member>
+    <member refid="group__argon-core_1gace1efbe7840377d5aabac048a7664521" kind="function"><name>any</name></member>
+  </compound>
+  <compound refid="namespaceargon_1_1traits" kind="namespace"><name>argon::traits</name>
+    <member refid="group__argon-traits_1ga3ed1bf396f76655f438f8a3ce8f66fa6" kind="enum"><name>type_validator</name></member>
+    <member refid="traits_8hpp_1a00c9d2e476e59310593683f2d2d01f41" kind="typedef"><name>argument_result_type</name></member>
+    <member refid="group__argon-traits_1ga0b758b2bd5824515a8f76ab81f366d9e" kind="variable"><name>is_instantiation_of_v</name></member>
+    <member refid="group__argon-traits_1gad442f578cd26bbeb508e242594a29209" kind="variable"><name>is_valid_type_v</name></member>
+  </compound>
+  <compound refid="namespaceargon_1_1util" kind="namespace"><name>argon::util</name>
+    <member refid="group__argon-util_1gad8739dc5c8e748104fab71e285991864" kind="function"><name>as_string</name></member>
+    <member refid="string_8hpp_1aba846525fe3d0d1b7f9e4720676a7f32" kind="function"><name>contains_whitespaces</name></member>
+    <member refid="group__argon-util_1gac23f1aef1861b94c8ede068669ecfd09" kind="function"><name>join</name></member>
+    <member refid="group__argon-util_1gadcc7701de62c3b984c83ba08934075eb" kind="function"><name>wrap_text</name></member>
+    <member refid="string_8hpp_1a024ff63a155a487dbc01e483bab8a1b4" kind="function"><name>align_text</name></member>
+    <member refid="group__argon-util_1ga697086a1647670328a544c9dcb97c8a1" kind="function"><name>demangled_type_name</name></member>
+  </compound>
+  <compound refid="groups_8dox" kind="file"><name>groups.dox</name>
+  </compound>
+  <compound refid="predefined_8hpp" kind="file"><name>predefined.hpp</name>
+  </compound>
+  <compound refid="action_2types_8hpp" kind="file"><name>types.hpp</name>
+  </compound>
+  <compound refid="types_8hpp" kind="file"><name>types.hpp</name>
+  </compound>
+  <compound refid="util_8hpp" kind="file"><name>util.hpp</name>
+  </compound>
+  <compound refid="argument_8hpp" kind="file"><name>argument.hpp</name>
+  </compound>
+  <compound refid="argument__base_8hpp" kind="file"><name>argument_base.hpp</name>
+  </compound>
+  <compound refid="argument__group_8hpp" kind="file"><name>argument_group.hpp</name>
+  </compound>
+  <compound refid="argument__name_8hpp" kind="file"><name>argument_name.hpp</name>
+  </compound>
+  <compound refid="argument__parser_8hpp" kind="file"><name>argument_parser.hpp</name>
+  </compound>
+  <compound refid="ansi_8hpp" kind="file"><name>ansi.hpp</name>
+  </compound>
+  <compound refid="argument__token_8hpp" kind="file"><name>argument_token.hpp</name>
+  </compound>
+  <compound refid="help__builder_8hpp" kind="file"><name>help_builder.hpp</name>
+  </compound>
+  <compound refid="exceptions_8hpp" kind="file"><name>exceptions.hpp</name>
+  </compound>
+  <compound refid="range_8hpp" kind="file"><name>range.hpp</name>
+  </compound>
+  <compound refid="action_2traits_8hpp" kind="file"><name>traits.hpp</name>
+  </compound>
+  <compound refid="traits_8hpp" kind="file"><name>traits.hpp</name>
+  </compound>
+  <compound refid="string_8hpp" kind="file"><name>string.hpp</name>
+  </compound>
+  <compound refid="typing_8hpp" kind="file"><name>typing.hpp</name>
+  </compound>
+  <compound refid="group__argon" kind="group"><name>argon</name>
+  </compound>
+  <compound refid="group__argon-core" kind="group"><name>argon-core</name>
+    <member refid="group__argon-core_1ga4b32eb6291a15bebf85d8ebbd3147845" kind="enum"><name>argument_type</name></member>
+    <member refid="group__argon-core_1gga4b32eb6291a15bebf85d8ebbd3147845ae2d45ea19c2efd31814277330dcdb556" kind="enumvalue"><name>positional</name></member>
+    <member refid="group__argon-core_1gga4b32eb6291a15bebf85d8ebbd3147845ad57c24f3fe52d16e7169b912dd647f0d" kind="enumvalue"><name>optional</name></member>
+    <member refid="group__argon-core_1ga6f4e285446f343a2ce9609856af536d9" kind="enum"><name>argument_name_discriminator</name></member>
+    <member refid="group__argon-core_1gga6f4e285446f343a2ce9609856af536d9af9977027e35d0052c62c1e26e00b7d13" kind="enumvalue"><name>n_primary</name></member>
+    <member refid="group__argon-core_1gga6f4e285446f343a2ce9609856af536d9acea61f9e13585d906e14d77960bc70f1" kind="enumvalue"><name>n_secondary</name></member>
+    <member refid="group__argon-core_1ga958295d6fc5c8ff8b1da658b1dde6778" kind="enum"><name>default_argument</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a918ad2ff30cfa8b5018b0479aadef7cd" kind="enumvalue"><name>p_input</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a08173b515fb5e9d04aaa45529dad7c24" kind="enumvalue"><name>p_output</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778a35447aaf0d5b59ba78774b40b1b1ded1" kind="enumvalue"><name>o_help</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ae3191f2b88ede314edc7f94b307400fa" kind="enumvalue"><name>o_version</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ac8c00f381cee43220c6d98b5a8f21697" kind="enumvalue"><name>o_input</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778af1e87ef28487009304dc738499c3f34e" kind="enumvalue"><name>o_output</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778ae1406910c5c7c468ef44e20e870bfb76" kind="enumvalue"><name>o_multi_input</name></member>
+    <member refid="group__argon-core_1gga958295d6fc5c8ff8b1da658b1dde6778af3ad2a215c254891e783ed81e7e7669d" kind="enumvalue"><name>o_multi_output</name></member>
+    <member refid="group__argon-core_1gab8f65b0dfa4b37b711459d07c5aed420" kind="enum"><name>unknown_policy</name></member>
+    <member refid="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420ae11185b6e35c1b767174dc988aa0f179" kind="enumvalue"><name>fail</name></member>
+    <member refid="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a1ea4c3ab05ee0c6d4de30740443769cb" kind="enumvalue"><name>warn</name></member>
+    <member refid="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a567bc1d268f135496de3d5b946b691f3" kind="enumvalue"><name>ignore</name></member>
+    <member refid="group__argon-core_1ggab8f65b0dfa4b37b711459d07c5aed420a2d7ea658370d04bd31d1bb8497ca7ef5" kind="enumvalue"><name>as_values</name></member>
+    <member refid="group__argon-core_1ga752fe3aeb6623fcff7994d95f0484222" kind="variable"><name>min_bound</name></member>
+    <member refid="group__argon-core_1ga83b97836b7d1bb8dffe969eee07e7f63" kind="variable"><name>max_bound</name></member>
+    <member refid="group__argon-core_1ga724b3ffce6311f3e06f19d80b93e622e" kind="variable"><name>dynamic_name</name></member>
+    <member refid="group__argon-core_1ga25313ab35820ce4c5c405665ace3e7d3" kind="function"><name>at_least</name></member>
+    <member refid="group__argon-core_1ga9fab15b5368d3d9f99f5dbeb6c241814" kind="function"><name>more_than</name></member>
+    <member refid="group__argon-core_1gadc0154921538d71ec45e9d7bf9ce6ec2" kind="function"><name>less_than</name></member>
+    <member refid="group__argon-core_1gac772e34940e6a32612ffb864fdba0ce0" kind="function"><name>up_to</name></member>
+    <member refid="group__argon-core_1gace1efbe7840377d5aabac048a7664521" kind="function"><name>any</name></member>
+  </compound>
+  <compound refid="group__argon-actions" kind="group"><name>argon-actions</name>
+    <member refid="group__argon-actions_1gabfd290a0da2ba9e2c4dad406c2a180de" kind="variable"><name>discard_parsed</name></member>
+    <member refid="group__argon-actions_1ga0bfc3603e18d8087125c332694892131" kind="variable"><name>discard_all</name></member>
+    <member refid="group__argon-actions_1ga52b656a9f9dd2d1fcf84dc4d8c007dbd" kind="function"><name>store</name></member>
+    <member refid="group__argon-actions_1ga8f52577799e91c1aacae1455de7f5f01" kind="function"><name>store</name></member>
+    <member refid="group__argon-actions_1gaa2a12ca9573f1c298d13aca6d68dd192" kind="function"><name>print_help</name></member>
+    <member refid="group__argon-actions_1ga0fd3bde626d9e5fa854a741d9b0b7c2b" kind="function"><name>check_file_exists</name></member>
+    <member refid="group__argon-actions_1ga5d4c1fd1c09c5fc413d68edc4ec63004" kind="function"><name>gt</name></member>
+    <member refid="group__argon-actions_1ga2267921b4d05db28e42209f395cbaaa8" kind="function"><name>geq</name></member>
+    <member refid="group__argon-actions_1ga1ee526069344431a5759a9c9aed9b40e" kind="function"><name>lt</name></member>
+    <member refid="group__argon-actions_1ga85581eac1a60571aafc3b25deceac352" kind="function"><name>leq</name></member>
+    <member refid="group__argon-actions_1ga79791b752bde27c1a07171320a0131b9" kind="function"><name>within</name></member>
+  </compound>
+  <compound refid="group__argon-traits" kind="group"><name>argon-traits</name>
+    <member refid="group__argon-traits_1ga3ed1bf396f76655f438f8a3ce8f66fa6" kind="enum"><name>type_validator</name></member>
+    <member refid="group__argon-traits_1gga3ed1bf396f76655f438f8a3ce8f66fa6a51037a4a37730f52c8732586d3aaa316" kind="enumvalue"><name>same</name></member>
+    <member refid="group__argon-traits_1gga3ed1bf396f76655f438f8a3ce8f66fa6ae0a23947029316880c29e8533d8662a3" kind="enumvalue"><name>convertible</name></member>
+    <member refid="group__argon-traits_1ga0b758b2bd5824515a8f76ab81f366d9e" kind="variable"><name>is_instantiation_of_v</name></member>
+    <member refid="group__argon-traits_1gad442f578cd26bbeb508e242594a29209" kind="variable"><name>is_valid_type_v</name></member>
+  </compound>
+  <compound refid="group__argon-exceptions" kind="group"><name>argon-exceptions</name>
+  </compound>
+  <compound refid="group__argon-util" kind="group"><name>argon-util</name>
+    <member refid="group__argon-util_1ga571be165d27c891ce8ab18cc486277aa" kind="typedef"><name>state_callable_type</name></member>
+    <member refid="group__argon-util_1gad8739dc5c8e748104fab71e285991864" kind="function"><name>as_string</name></member>
+    <member refid="group__argon-util_1gac23f1aef1861b94c8ede068669ecfd09" kind="function"><name>join</name></member>
+    <member refid="group__argon-util_1gadcc7701de62c3b984c83ba08934075eb" kind="function"><name>wrap_text</name></member>
+    <member refid="group__argon-util_1ga697086a1647670328a544c9dcb97c8a1" kind="function"><name>demangled_type_name</name></member>
+  </compound>
+  <compound refid="dir_93d0d4588be571cb3f4ae2e4f6c1adb6" kind="dir"><name>include/argon/action</name>
+  </compound>
+  <compound refid="dir_55bc6843ac02ee57a5c85e0d6affd9dd" kind="dir"><name>include/argon</name>
+  </compound>
+  <compound refid="dir_cc003da16e2403633cf5c60a1adc2bda" kind="dir"><name>docs/config</name>
+  </compound>
+  <compound refid="dir_e6e42478b45666abccd1b04db47c76e9" kind="dir"><name>include/argon/detail</name>
+  </compound>
+  <compound refid="dir_49e56c817e5e54854c35e136979f97ca" kind="dir"><name>docs</name>
+  </compound>
+  <compound refid="dir_d44c64559bbebec7f509842c48db8b23" kind="dir"><name>include</name>
+  </compound>
+  <compound refid="dir_2a571e216efa0a9e3efb25562ba45419" kind="dir"><name>include/argon/nargs</name>
+  </compound>
+  <compound refid="dir_ad2d828f002975431e0746dc9f63e180" kind="dir"><name>include/argon/util</name>
+  </compound>
+</doxygenindex>
