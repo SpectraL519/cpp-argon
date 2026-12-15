@@ -25,3 +25,6 @@ docs/pages/api/
 
 # other
 *tmp*/
+
+# local-only agent skill manifests (e.g. private Notion skills)
+.agents/skills.json

@@ -9,6 +9,7 @@ on:
       - scripts/**
       - docs/scripts/**
       - include/**
+      - examples/**
       - tests/include/**
       - tests/source/**
       - tests/app/**

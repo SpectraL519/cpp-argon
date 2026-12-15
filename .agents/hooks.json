@@ -1,0 +1,25 @@
+{
+  "auto-format": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python ./hooks/auto_format.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "quality-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "uv run python ./hooks/stop_check.py",
+        "timeout": 30
+      }
+    ]
+  }
+}
