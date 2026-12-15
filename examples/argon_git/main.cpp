@@ -1,26 +1,29 @@
 #include <argon/argument_parser.hpp>
 
 int main(int argc, char* argv[]) {
+    constexpr argon::format_config help_fmt{
+        .base_style = {.fg = {{190, 195, 200}}},
+        .header_style = {.fg = {{95, 175, 115}}, .bold = true},
+        .arg_style = {.fg = {{45, 135, 140}}, .bold = true},
+        .param_style = {.fg = {{140, 155, 165}}, .italic = true, .dim = true}
+    };
+
     // top-level git parser
     argon::argument_parser git("argon-git");
     git.version("v0.1.0")
         .description("A minimal Git CLI clone built with CPP-ARGON")
         .default_arguments(argon::default_argument::o_help, argon::default_argument::o_version)
-        .formatting({
-            .base_style = {.fg = {{190, 195, 200}}},
-            .header_style = {.fg = {{95, 175, 115}}, .bold = true},
-            .arg_style = {.fg = {{45, 135, 140}}, .bold = true},
-            .param_style = {.fg = {{140, 155, 165}}, .italic = true, .dim = true}
-        });
+        .formatting(help_fmt);
 
     // subcommand: init
     auto& init =
         git.add_subparser("init")
             .default_arguments(argon::default_argument::o_help)
             .description("Create an empty Git repository or reinitialize an existing one")
+            .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
-                std::cout << "Initializing " << (p.is_used("bare") ? "bare " : "")
-                          << "repository.." << std::endl;
+                std::cout << "Initializing " << (p.is_used("bare") ? "bare " : "") << "repository.."
+                          << std::endl;
             });
     init.add_optional_argument<argon::none_type>("bare").help("Create a bare repository");
 
@@ -29,6 +32,7 @@ int main(int argc, char* argv[]) {
         git.add_subparser("add")
             .default_arguments(argon::default_argument::o_help)
             .description("Add file contents to the index")
+            .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
                 const auto& pathspec = p.values("pathspec");
                 if (p.value<bool>("update")) {
@@ -58,6 +62,7 @@ int main(int argc, char* argv[]) {
         git.add_subparser("commit")
             .default_arguments(argon::default_argument::o_help)
             .description("Record changes to the repository")
+            .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
                 std::cout << "Committing";
 
@@ -84,6 +89,7 @@ int main(int argc, char* argv[]) {
         git.add_subparser("status")
             .default_arguments(argon::default_argument::o_help)
             .description("Show the working tree status")
+            .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
                 if (p.value<bool>("short"))
                     std::cout << "On branch main\nM file1.cpp\n?? file2.cpp\n";
@@ -97,9 +103,10 @@ int main(int argc, char* argv[]) {
         git.add_subparser("push")
             .default_arguments(argon::default_argument::o_help)
             .description("Update remote refs along with associated objects")
+            .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
-                std::cout << "Pushing branch " << p.value("branch") << " to "
-                          << p.value("remote") << std::endl;
+                std::cout << "Pushing branch " << p.value("branch") << " to " << p.value("remote")
+                          << std::endl;
             });
     push.add_positional_argument("remote").required(false).default_values("origin").help(
         "Remote repository (e.g. origin)"
