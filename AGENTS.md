@@ -17,7 +17,7 @@
 - **Cross-compiler & build-system parity:** CI compiles with strict warnings (`-Werror -Wall -Wextra -Wcast-align -Wconversion -Wunreachable-code -Wuninitialized -pedantic` on GCC/Clang; `/W4 /WX` on MSVC) and builds examples with both CMake and Bazel. Avoid compiler-specific extensions and keep `BUILD.bazel`, `MODULE.bazel`, and `examples/` in sync when adding/moving headers or changing public APIs.
 - **Formatting & license headers:** C++ formatting (`include/`, `tests/` excluding `tests/external/`, `examples/`) follows `.clang-format` (`clang-format-18`); Python formatting follows `ruff`. Every C++ file under `include/` must begin with the 3-line MIT license header (verified by `scripts/check_license.py`), `/// @file argon/...`, and `#pragma once`.
 - **Documentation required:** Any change affecting the public API or user-visible behavior must update Doxygen comments, relevant guides under `docs/pages/argon/` (and `README.md` if applicable), and pass `make build-docs`.
-- **Version control:** Prefer `git` (ignore `.jj` unless asked). Read-only commands (`git status`, `git diff`, `git log`) are allowed anytime; never commit, amend, rebase, reset, or push unless explicitly requested.
+- **Version control:** Prefer `git` and `gh` for GitHub PRs. **Never** work on `master` or `gh-pages`. Read-only commands (`git status`, `git diff`, `git log`, `git branch`, `gh pr view`, `gh pr checks`) are allowed anytime; always ask the user before creating/switching branches, committing, pushing, rebasing, or opening a PR—and **never** run `gh pr merge` (the user merges PRs). Follow the `git-workflow` skill for branching, commit, and PR conventions.
 
 ## Workflows (Skills)
 
@@ -26,3 +26,4 @@ Use the project skills under `.agents/skills/` as the single source of truth for
 - **`verify-change`** — Run before finishing any C++ or Python change (build/run `build-agent/` tests & examples, check formatting and license headers).
 - **`update-docs`** — Run whenever a change affects the public API or user-visible behavior (Doxygen, `@ingroup`, MkDocs guides, `make build-docs`).
 - **`bump-version`** — Run when bumping or releasing a version (`CMakeLists.txt`, `Doxyfile`, `MODULE.bazel`, `pyproject.toml`, `scripts/check_version.py`).
+- **`git-workflow`** — Run whenever creating branches, committing changes, or opening a GitHub PR (`git` branching model, PR title/description format, `gh` usage).

@@ -1,4 +1,18 @@
 {
+  "vcs-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python ./hooks/vcs_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
   "auto-format": {
     "PostToolUse": [
       {
