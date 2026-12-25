@@ -163,6 +163,9 @@ void add_default_argument(const default_argument, argument_parser&) noexcept;
 /// @ingroup argon-core
 class argument_parser {
 public:
+    /// @brief Callback type for post-parsing handlers.
+    using handler_type = std::function<void(argument_parser&)>;
+
     argument_parser(const argument_parser&) = delete;
     argument_parser& operator=(const argument_parser&) = delete;
 
@@ -304,13 +307,13 @@ public:
     ///
     /// @param fn The handler callable with signature `void(argument_parser&)`.
     /// @return Reference to the argument parser.
-    argument_parser& handler(std::function<void(argument_parser&)> fn) noexcept {
+    argument_parser& handler(handler_type fn) noexcept {
         this->_handler = std::move(fn);
         return *this;
     }
 
     /// @return The configured post-parsing handler callback.
-    [[nodiscard]] const std::function<void(argument_parser&)>& handler() const noexcept {
+    [[nodiscard]] const handler_type& handler() const noexcept {
         return this->_handler;
     }
 
@@ -639,7 +642,7 @@ public:
         return **it;
     }
 
-    /// @brief Parses the command-line arguments.
+    /// @brief Parses the command-line arguments and invokes the resolved parser's handler if set.
     ///
     /// Roughly equivalent to:
     /// ```cpp
@@ -657,7 +660,7 @@ public:
         this->parse_args(std::span(argv + 1, static_cast<std::size_t>(argc - 1)));
     }
 
-    /// @brief Parses the command-line arguments.
+    /// @brief Parses the command-line arguments and invokes the resolved parser's handler if set.
     /// @tparam ArgvRange The argument range type.
     /// @param argv_rng A range of command-line argument values.
     /// @note `argv_rng` must be a `std::ranges::forward_range` with a value type convertible to `std::string`.
@@ -667,19 +670,8 @@ public:
     /// @throws std::logic_error if the program name has not been resolved before calling this function.
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
     void parse_args(const ArgvRange& argv_rng) {
-        if (this->_name_res == name_resolution::unresolved)
-            throw std::logic_error("Dynamic program name must be resolved before calling parsing "
-                                   "the program's arguments");
-
-        parsing_state state(*this);
-        this->_parse_args_impl(std::ranges::begin(argv_rng), std::ranges::end(argv_rng), state);
-
-        if (not state.unknown_args.empty())
-            throw parsing_failure(std::format(
-                "Failed to deduce the argument for values [{}]", util::join(state.unknown_args)
-            ));
-
-        this->_invoke_handler();
+        auto result = this->_parse(argv_rng, false);
+        _invoke_handler(*result.active_parser);
     }
 
     /// @brief Parses the command-line arguments and exits on error.
@@ -700,9 +692,10 @@ public:
 
     /// @brief Parses the command-line arguments and exits on error.
     ///
-    /// Calls `parse_args(argv_rng)` in a try-catch block. If an error is thrown, then its
-    /// message and the parser are printed to `std::cerr` and the function exists with
-    /// `EXIT_FAILURE` status.
+    /// Calls the argument parsing routine in a try-catch block. If an `argon::argument_parser_exception`
+    /// is thrown during parsing, its message and the resolved parser are printed to `std::cerr` and the
+    /// function exits with `EXIT_FAILURE` status. After parsing succeeds, the resolved parser's handler
+    /// (if configured) is invoked outside the try-catch block so handler exceptions propagate normally.
     ///
     /// @tparam ArgvRange The argument range type.
     /// @param argv_rng A range of command-line argument values.
@@ -710,21 +703,15 @@ public:
     /// @attention This overload of the `try_parse_args` function assumes that the program name argument has already been discarded.
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
     void try_parse_args(const ArgvRange& argv_rng) {
-        try {
-            this->parse_args(argv_rng);
-        }
-        catch (const argon::argument_parser_exception& err) {
-            std::cerr << "[argon::error] " << err.what() << std::endl
-                      << this->resolved_parser() << std::endl;
-            std::exit(EXIT_FAILURE);
-        }
+        auto result = this->_try_parse(argv_rng, false);
+        _invoke_handler(*result.active_parser);
     }
 
-    /// @brief Parses the known command-line arguments.
+    /// @brief Parses the known command-line arguments and invokes the resolved parser's handler if set.
     ///
     /// Roughly equivalent to:
     /// ```cpp
-    /// try_parse_known_args(std::span(argv + 1, static_cast<std::size_t>(argc - 1)))
+    /// parse_known_args(std::span(argv + 1, static_cast<std::size_t>(argc - 1)))
     /// ```
     ///
     /// An argument is considered "known" if it was defined using the parser's argument declaraion methods:
@@ -744,7 +731,7 @@ public:
         return this->parse_known_args(std::span(argv + 1, static_cast<std::size_t>(argc - 1)));
     }
 
-    /// @brief Parses the known command-line arguments.
+    /// @brief Parses the known command-line arguments and invokes the resolved parser's handler if set.
     ///
     /// * An argument is considered "known" if it was defined using the parser's argument declaraion methods:
     /// - `add_positional_argument`
@@ -760,15 +747,9 @@ public:
     /// @throws std::logic_error if the program name has not been resolved before calling this function.
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
     std::vector<std::string> parse_known_args(const ArgvRange& argv_rng) {
-        if (this->_name_res == name_resolution::unresolved)
-            throw std::logic_error("Dynamic program name must be resolved before calling parsing "
-                                   "the program's arguments");
-
-        parsing_state state(*this, true);
-        this->_parse_args_impl(std::ranges::begin(argv_rng), std::ranges::end(argv_rng), state);
-        this->_invoke_handler();
-
-        return std::move(state.unknown_args);
+        auto result = this->_parse(argv_rng, true);
+        _invoke_handler(*result.active_parser);
+        return std::move(result.unknown_args);
     }
 
     /// @brief Parses the known command-line arguments and exits on error.
@@ -790,9 +771,11 @@ public:
 
     /// @brief Parses known the command-line arguments and exits on error.
     ///
-    /// Calls `parse_known_args(argv_rng)` in a try-catch block. If an error is thrown, then its message
-    /// and the parser are printed to `std::cerr` and the function exists with `EXIT_FAILURE` status.
-    /// Otherwise the result of `parse_known_args(argv_rng)` is returned.
+    /// Calls the known-argument parsing routine in a try-catch block. If an `argon::argument_parser_exception`
+    /// is thrown during parsing, its message and the resolved parser are printed to `std::cerr` and the
+    /// function exits with `EXIT_FAILURE` status. After parsing succeeds, the resolved parser's handler
+    /// (if configured) is invoked outside the try-catch block so handler exceptions propagate normally,
+    /// and the vector of unknown arguments is returned.
     ///
     /// @tparam ArgvRange The argument range type.
     /// @param argv_rng A range of command-line argument values.
@@ -801,14 +784,9 @@ public:
     /// @attention This overload of the `try_parse_known_args` function assumes that the program name argument has already been discarded.
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
     std::vector<std::string> try_parse_known_args(const ArgvRange& argv_rng) {
-        try {
-            return this->parse_known_args(argv_rng);
-        }
-        catch (const argon::argument_parser_exception& err) {
-            std::cerr << "[argon::error] " << err.what() << std::endl
-                      << this->resolved_parser() << std::endl;
-            std::exit(EXIT_FAILURE);
-        }
+        auto result = this->_try_parse(argv_rng, true);
+        _invoke_handler(*result.active_parser);
+        return std::move(result.unknown_args);
     }
 
     // --- parsing state and argument value getters ---
@@ -826,15 +804,12 @@ public:
         return this->_finalized;
     }
 
-    /// @brief Returns the *deepest invoked parser*.
+    /// @brief Returns the *deepest invoked parser* from the most recent parsing pass.
     /// @return Reference to the finalized parser that ultimately processed the arguments.
     [[nodiscard]] argument_parser& resolved_parser() noexcept {
-        const auto used_subparser_it = std::ranges::find_if(
-            this->_subparsers, [](const auto& subparser) { return subparser->_invoked; }
-        );
-        if (used_subparser_it == this->_subparsers.end())
+        if (this->_last_resolved == nullptr)
             return *this;
-        return (*used_subparser_it)->resolved_parser();
+        return this->_last_resolved->resolved_parser();
     }
 
     /// @brief Check if a specific argument was used in the command-line.
@@ -928,6 +903,7 @@ public:
         }
         this->_invoked = false;
         this->_finalized = false;
+        this->_last_resolved = nullptr;
 
         // reset arguments
         for (const auto& arg : this->_positional_args)
@@ -1024,18 +1000,26 @@ private:
 
     struct parsing_state {
         parsing_state(argument_parser& parser, const bool parse_known_only = false)
-        : curr_arg(nullptr),
+        : active_parser(&parser),
+          curr_arg(nullptr),
           curr_pos_arg_it(parser._positional_args.begin()),
           parse_known_only(parse_known_only) {}
 
         void set_parser(argument_parser& parser) {
+            this->active_parser = &parser;
             this->curr_arg = nullptr;
             this->curr_pos_arg_it = parser._positional_args.begin();
         }
 
+        argument_parser* active_parser;
         arg_ptr_t curr_arg;
         arg_ptr_vec_iter_t curr_pos_arg_it;
         const bool parse_known_only;
+        std::vector<std::string> unknown_args = {};
+    };
+
+    struct parse_result {
+        argument_parser* active_parser = nullptr;
         std::vector<std::string> unknown_args = {};
     };
 
@@ -1142,10 +1126,38 @@ private:
             ));
     }
 
-    void _invoke_handler() {
-        auto& resolved = this->resolved_parser();
+    static void _invoke_handler(argument_parser& resolved) {
         if (resolved._handler)
             resolved._handler(resolved);
+    }
+
+    template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
+    parse_result _parse(const ArgvRange& argv_rng, const bool parse_known_only) {
+        if (this->_name_res == name_resolution::unresolved)
+            throw std::logic_error("Dynamic program name must be resolved before calling parsing "
+                                   "the program's arguments");
+
+        parsing_state state(*this, parse_known_only);
+        this->_parse_args_impl(std::ranges::begin(argv_rng), std::ranges::end(argv_rng), state);
+
+        if (not parse_known_only and not state.unknown_args.empty())
+            throw parsing_failure(std::format(
+                "Failed to deduce the argument for values [{}]", util::join(state.unknown_args)
+            ));
+
+        return {state.active_parser, std::move(state.unknown_args)};
+    }
+
+    template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
+    parse_result _try_parse(const ArgvRange& argv_rng, const bool parse_known_only) {
+        try {
+            return this->_parse(argv_rng, parse_known_only);
+        }
+        catch (const argon::argument_parser_exception& err) {
+            std::cerr << "[argon::error] " << err.what() << std::endl
+                      << this->resolved_parser() << std::endl;
+            std::exit(EXIT_FAILURE);
+        }
     }
 
     template <traits::c_forward_iterator_of<std::string, traits::type_validator::convertible> AIt>
@@ -1160,11 +1172,14 @@ private:
                 });
             if (subparser_it != this->_subparsers.end()) {
                 auto& subparser = **subparser_it;
+                this->_last_resolved = &subparser;
                 state.set_parser(subparser);
                 subparser._parse_args_impl(++args_begin, args_end, state);
                 return;
             }
         }
+
+        this->_last_resolved = nullptr;
 
         // process command-line arguments within the current parser
         this->_validate_argument_configuration();
@@ -1666,7 +1681,7 @@ private:
     std::string _primary_flag_prefix = "--";
 
     format_config _format_cfg{};
-    std::function<void(argument_parser&)> _handler{};
+    handler_type _handler{};
 
     // --- parsing cfg & state ---
 
@@ -1677,6 +1692,7 @@ private:
     argument_group& _gr_positional_args;
     argument_group& _gr_optional_args;
     arg_parser_ptr_vec_t _subparsers = {};
+    argument_parser* _last_resolved = nullptr;
 
     // --- cfg flags ---
 

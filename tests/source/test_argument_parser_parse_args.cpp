@@ -2308,6 +2308,12 @@ TEST_CASE_FIXTURE(
         sut.parse_args(std::vector<std::string>{"ok", "--unknown"}), argon::parsing_failure
     );
     CHECK_FALSE(called);
+
+    sut.reset();
+    CHECK_THROWS_AS(
+        sut.parse_args(std::vector<std::string>{"ok", "extra_positional"}), argon::parsing_failure
+    );
+    CHECK_FALSE(called);
 }
 
 TEST_CASE_FIXTURE(
@@ -2346,6 +2352,72 @@ TEST_CASE_FIXTURE(
     sut.reset();
     sut.parse_args(std::vector<std::string>{});
     CHECK_EQ(call_count, 2);
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "parse_args() without reset() should invoke the latest resolved subparser or root handler"
+) {
+    int root_calls = 0;
+    int first_calls = 0;
+    int second_calls = 0;
+
+    sut.add_flag("verbose", "v");
+    sut.handler([&](argon::argument_parser& p) {
+        CHECK(p.finalized());
+        ++root_calls;
+    });
+
+    auto& first = sut.add_subparser("first");
+    first.add_positional_argument("req").required();
+    first.handler([&](argon::argument_parser& p) {
+        CHECK(p.finalized());
+        ++first_calls;
+    });
+
+    auto& second = sut.add_subparser("second");
+    second.handler([&](argon::argument_parser& p) {
+        CHECK(p.finalized());
+        ++second_calls;
+    });
+
+    // Pass 1: invoke first subparser
+    sut.parse_args(std::vector<std::string>{"first", "val"});
+    CHECK_EQ(&sut.resolved_parser(), &first);
+    CHECK_EQ(first_calls, 1);
+    CHECK_EQ(second_calls, 0);
+    CHECK_EQ(root_calls, 0);
+
+    // Pass 2 (no reset): switch to second subparser
+    sut.parse_args(std::vector<std::string>{"second"});
+    CHECK_EQ(&sut.resolved_parser(), &second);
+    CHECK_EQ(first_calls, 1);
+    CHECK_EQ(second_calls, 1);
+    CHECK_EQ(root_calls, 0);
+
+    // Pass 3 (no reset): invoke root parser directly
+    sut.parse_args(std::vector<std::string>{"-v"});
+    CHECK_EQ(&sut.resolved_parser(), &sut);
+    CHECK_EQ(first_calls, 1);
+    CHECK_EQ(second_calls, 1);
+    CHECK_EQ(root_calls, 1);
+}
+
+TEST_CASE_FIXTURE(
+    test_argument_parser_parse_args,
+    "Exceptions thrown inside a handler should propagate out of parse_* and try_parse_*"
+) {
+    sut.handler([](argon::argument_parser& p) { (void)p.value("nonexistent"); });
+
+    CHECK_THROWS_AS(sut.parse_args(std::vector<std::string>{}), argon::lookup_failure);
+    CHECK_THROWS_AS(sut.try_parse_args(std::vector<std::string>{}), argon::lookup_failure);
+    CHECK_THROWS_AS(sut.parse_known_args(std::vector<std::string>{}), argon::lookup_failure);
+    CHECK_THROWS_AS(sut.try_parse_known_args(std::vector<std::string>{}), argon::lookup_failure);
+
+    sut.handler([](argon::argument_parser&) { throw std::runtime_error("handler failure"); });
+
+    CHECK_THROWS_AS(sut.parse_args(std::vector<std::string>{}), std::runtime_error);
+    CHECK_THROWS_AS(sut.try_parse_args(std::vector<std::string>{}), std::runtime_error);
 }
 
 TEST_SUITE_END(); // test_argument_parser_parse_args;

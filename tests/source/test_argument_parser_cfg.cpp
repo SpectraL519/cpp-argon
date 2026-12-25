@@ -235,7 +235,9 @@ TEST_CASE_FIXTURE(
     test_argument_parser_cfg, "handler() setter should update and clear the handler callback"
 ) {
     bool called = false;
-    sut.handler([&](argon::argument_parser&) { called = true; });
+    argon::argument_parser::handler_type fn = [&](const argon::argument_parser&) { called = true; };
+    auto& ref = sut.handler(fn);
+    CHECK_EQ(&ref, &sut);
     REQUIRE(static_cast<bool>(sut.handler()));
 
     sut.handler()(sut);

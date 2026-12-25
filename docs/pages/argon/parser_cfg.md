@@ -204,7 +204,7 @@ parser.parse_args(cli_args);
 
 ## Post-Parsing Handlers
 
-You can attach a callback to any `argument_parser` (including [subparsers](subparsers.md)) using `.handler()`, which accepts a callable with signature `void(argon::argument_parser&)`:
+You can attach a callback to any `argument_parser` (including [subparsers](subparsers.md)) using `.handler()`, which accepts an `argon::argument_parser::handler_type` (`std::function<void(argon::argument_parser&)>`):
 
 ```cpp
 argon::argument_parser parser("app");
@@ -214,6 +214,8 @@ build.add_flag("release", "r");
 build.handler([](argon::argument_parser& p) {
     if (p.value<bool>("release"))
         std::cout << "Building in release mode...\n";
+    else
+        std::cout << "Building in debug mode...\n";
 });
 
 parser.try_parse_args(argc, argv); // automatically invokes `build`'s handler if selected
@@ -221,6 +223,8 @@ parser.try_parse_args(argc, argv); // automatically invokes `build`'s handler if
 
 > [!NOTE]
 >
-> - Only the handler of the **deepest invoked parser** (`resolved_parser()`) is executed, and only after parsing and validation complete without errors.
+> - Both `parse_args()` / `try_parse_args()` and `parse_known_args()` / `try_parse_known_args()` automatically invoke the handler once parsing and validation succeed.
+> - Only the handler of the **deepest invoked parser** from the current parsing pass (`resolved_parser()`) is executed.
 > - If a subparser is invoked and has no handler configured, its parent parser's handler is **not** called.
+> - In `try_parse_args()` and `try_parse_known_args()`, the handler runs **outside** the internal `try`/`catch` block—so any exceptions thrown by your handler (including `argon::argument_parser_exception`) propagate normally to the caller instead of triggering a CLI error exit.
 > - Calling `reset()` preserves configured handlers. Passing `nullptr` to `handler()` clears an existing handler.

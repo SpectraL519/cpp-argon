@@ -19,17 +19,18 @@ To parse command-line arguments, use of of the parser's available `parse_args` m
 >
 > To simplify error handling, the `argument_parser` class provides `try_parse_args` methods which will automatically catch these exceptions, print the error message as well as the help message of the *deepest used parser* (see [Subparsers](subparsers.md)), and exit with a failure status.
 >
-> Internally, this is equivalent to:
+> Internally, this catches parsing and configuration exceptions thrown before any [post-parsing handler](parser_cfg.md#post-parsing-handlers) is executed:
 >
 > ```cpp
 > try {
->     parser.parse_args(...);
+>     // parse and validate arguments
 > }
 > catch (const argon::argument_parser_exception& err) {
 >     std::cerr << "[argon::error] " << err.what() << std::endl 
 >               << parser.resolved_parser() << std::endl;
 >     std::exit(EXIT_FAILURE);
 > }
+> // invokes resolved_parser().handler() if configured (exceptions propagate normally)
 > ```
 
 The simple example below demonstrates how the argument parsing structure should look in your application:
@@ -391,7 +392,7 @@ unknown = value0, value3, --unrecognized, value
 
 > [!TIP]
 >
-> Similarly to `parse_args`, `parse_known_args` has a `try` equivalent (`try_parse_known_args`) which will automatically catch configuration exceptions, print the error message, and exit with a failure status.
+> Similarly to `parse_args`, `parse_known_args` automatically invokes the resolved parser's [post-parsing handler](parser_cfg.md#post-parsing-handlers) (if configured) before returning the unknown arguments, and has a `try` equivalent (`try_parse_known_args`) which catches parsing/configuration exceptions, prints the error message, and exits with a failure status (while letting handler exceptions propagate).
 
 ---
 
