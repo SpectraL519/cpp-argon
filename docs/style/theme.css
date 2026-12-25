@@ -12,6 +12,11 @@
 
     --md-text-color: #334155;
     --md-typeset-color: #0F172A;
+
+    --argon-help-base: rgb(51, 65, 85);
+    --argon-help-header: rgb(22, 128, 61);
+    --argon-help-arg: rgb(14, 116, 144);
+    --argon-help-param: rgb(100, 116, 139);
 }
 
 /* Dark Mode */
@@ -30,6 +35,11 @@
 
     --md-text-color: #E2E8F0;
     --md-typeset-color: #F8FAFC;
+
+    --argon-help-base: rgb(190, 195, 200);
+    --argon-help-header: rgb(95, 175, 115);
+    --argon-help-arg: rgb(45, 135, 140);
+    --argon-help-param: rgb(140, 155, 165);
 }
 
 /* Dynamic Header */

@@ -151,3 +151,26 @@ submodule_init : invoked=true, finalized=true
 
 Resolved parser : init (argon-git submodule init)
 ```
+
+---
+
+## Subcommand Handlers
+
+Instead of manually checking `finalized()` or `resolved_parser()` in an `if`/`else` chain after parsing, you can attach a [post-parsing handler](parser_cfg.md#post-parsing-handlers) directly to each subparser using `.handler()`:
+
+```cpp
+argon::argument_parser git("argon-git");
+
+auto& status = git.add_subparser("status");
+status.add_flag("short", "s");
+status.handler([](argon::argument_parser& p) {
+    if (p.value<bool>("short"))
+        std::cout << "M file1.cpp\n";
+    else
+        std::cout << "nothing to commit, working tree clean\n";
+});
+
+git.try_parse_args(argc, argv); // automatically dispatches to `status`'s handler
+```
+
+Only the handler of the deepest selected subparser is executed, and only after parsing and validation succeed. If the selected subparser has no handler configured, no parent handler is invoked.

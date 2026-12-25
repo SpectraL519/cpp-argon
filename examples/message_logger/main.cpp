@@ -8,10 +8,12 @@ int main(int argc, char** argv) {
         .default_arguments(argon::default_argument::o_help);
 
     // Output mode selector arguments - exactly one argument must be used
-    auto& out_mode = parser.add_group("Output Mode")
-        .description("Defines the possible output (logging) modes - exactly one must be selected")
-        .required()
-        .mutually_exclusive();
+    auto& out_mode =
+        parser.add_group("Output Mode")
+            .description("Defines the possible output (logging) modes - exactly one must be "
+                         "selected")
+            .required()
+            .mutually_exclusive();
     parser.add_optional_argument(out_mode, "file", "f")
         .nargs(1)
         .help("Write the message into a given file");
