@@ -50,7 +50,8 @@ inline action::store_t<std::remove_cvref_t<V>> store(V&& val, Vs&&... vals) noex
 template <std::ranges::range R>
 requires(not traits::c_argument_value_type<std::remove_cvref_t<R>>)
     and traits::c_argument_value_type<std::remove_cvref_t<std::ranges::range_value_t<R>>>
-inline action::store_t<std::remove_cvref_t<std::ranges::range_value_t<R>>> store(R&& range
+inline action::store_t<std::remove_cvref_t<std::ranges::range_value_t<R>>> store(
+    R&& range
 ) noexcept {
     using value_type = std::remove_cvref_t<std::ranges::range_value_t<R>>;
     std::vector<value_type> vals;
@@ -101,7 +102,7 @@ inline auto check_file_exists() noexcept {
 template <argon::traits::c_arithmetic T>
 auto gt(const T lower_bound) noexcept {
     return [lower_bound](const T& value) {
-        if (not (value > lower_bound))
+        if (not(value > lower_bound))
             throw std::out_of_range(
                 std::format("Value `{}` must be greater than `{}`!", value, lower_bound)
             );
@@ -115,7 +116,7 @@ auto gt(const T lower_bound) noexcept {
 template <argon::traits::c_arithmetic T>
 auto geq(const T lower_bound) noexcept {
     return [lower_bound](const T& value) {
-        if (not (value >= lower_bound))
+        if (not(value >= lower_bound))
             throw std::out_of_range(
                 std::format("Value `{}` must be greater than or equal to `{}`!", value, lower_bound)
             );
@@ -129,7 +130,7 @@ auto geq(const T lower_bound) noexcept {
 template <argon::traits::c_arithmetic T>
 auto lt(const T upper_bound) noexcept {
     return [upper_bound](const T& value) {
-        if (not (value < upper_bound))
+        if (not(value < upper_bound))
             throw std::out_of_range(
                 std::format("Value `{}` must be less than `{}`!", value, upper_bound)
             );
@@ -143,7 +144,7 @@ auto lt(const T upper_bound) noexcept {
 template <argon::traits::c_arithmetic T>
 auto leq(const T upper_bound) noexcept {
     return [upper_bound](const T& value) {
-        if (not (value <= upper_bound))
+        if (not(value <= upper_bound))
             throw std::out_of_range(
                 std::format("Value `{}` must be less than or equal to `{}`!", value, upper_bound)
             );
@@ -171,14 +172,16 @@ auto within(const T lower_bound, const T upper_bound) noexcept {
             and (RightInclusive ? value <= upper_bound : value < upper_bound);
 
         if (not is_valid)
-            throw std::out_of_range(std::format(
-                "Value `{}` must be in interval {}{}, {}{}!",
-                value,
-                left_brace,
-                lower_bound,
-                upper_bound,
-                right_brace
-            ));
+            throw std::out_of_range(
+                std::format(
+                    "Value `{}` must be in interval {}{}, {}{}!",
+                    value,
+                    left_brace,
+                    lower_bound,
+                    upper_bound,
+                    right_brace
+                )
+            );
     };
 }
 

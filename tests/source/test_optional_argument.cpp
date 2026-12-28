@@ -360,7 +360,7 @@ TEST_CASE_FIXTURE(
     mark_used(sut); // trigger the on-flag action
 
     REQUIRE(sut.has_parsed_values());
-    CHECK_EQ(sut.values(), (std::vector<sut_value_type>{10, 20, 30}));
+    CHECK_EQ(sut.values(), std::vector<sut_value_type>{10, 20, 30});
 }
 
 TEST_CASE_FIXTURE(
@@ -686,7 +686,7 @@ TEST_CASE_FIXTURE(
 
     SUBCASE("observe action") {
         const auto is_power_of_two = [](const sut_value_type n) {
-            if (not ((n > 0) and (n & (n - 1)) == 0)) {
+            if (not((n > 0) and (n & (n - 1)) == 0)) {
                 throw std::runtime_error(std::format("Value `{}` is not a power of 2", n));
             }
         };
@@ -714,8 +714,9 @@ TEST_CASE_FIXTURE(
 
     SUBCASE("multiple mixed actions execute sequentially") {
         sut_value_type capture = 0;
-        sut.actions<argon::action::on_flag>([&]() { capture = 100; }
-        ) // Only executes on flag parsing.actions
+        sut.actions<argon::action::on_flag>([&]() {
+               capture = 100;
+           }) // Only executes on flag parsing.actions
             .actions(
                 [&](const sut_value_type& v) { capture += v; },
                 [](sut_value_type& v) { v += 1; },

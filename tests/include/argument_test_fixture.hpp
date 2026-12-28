@@ -60,8 +60,9 @@ struct argument_test_fixture {
     }
 
     template <argument_type ArgT, c_argument_value_type T>
-    [[nodiscard]] help_builder get_help_builder(const argument<ArgT, T>& arg, const bool verbose)
-        const {
+    [[nodiscard]] help_builder get_help_builder(
+        const argument<ArgT, T>& arg, const bool verbose
+    ) const {
         return arg.help_builder(verbose);
     }
 

@@ -172,7 +172,8 @@ TEST_CASE("build should fall back to verbose multiline output if string is too w
     CHECK_EQ(sut.build(narrow_fmt), expected.str());
 }
 
-TEST_CASE("build_base and build should apply arg, base, and param styles without breaking alignment"
+TEST_CASE(
+    "build_base and build should apply arg, base, and param styles without breaking alignment"
 ) {
     constexpr argon::format_config styled_fmt{
         .indent_width = 2u,

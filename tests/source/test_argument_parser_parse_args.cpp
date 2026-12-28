@@ -1855,7 +1855,7 @@ TEST_CASE_FIXTURE(
     CHECK_EQ(group.count(opt_base_name), 1ull); // Used once (one flag provided)
     CHECK_EQ(group.value(opt_base_name), opt_val1);
     CHECK_EQ(group.value_or(opt_base_name, fallback_str), opt_val1);
-    CHECK_EQ(group.values(opt_base_name), (std::vector<std::string>{opt_val1, opt_val2}));
+    CHECK_EQ(group.values(opt_base_name), std::vector<std::string>{opt_val1, opt_val2});
 
     // Verify group getters for a boolean flag
     CHECK(group.has_value(flag_base_name));

@@ -114,7 +114,7 @@ RequiresExpressionIndentation: OuterScope
 
 InsertBraces:                     false
 RemoveBracesLLVM:                 false
-RemoveParentheses:                ReturnStatement
+RemoveParentheses:                Leave
 RemoveSemicolon:                  true
 InsertNewlineAtEOF:               true
 InsertTrailingCommas:             None

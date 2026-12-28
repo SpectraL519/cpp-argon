@@ -47,7 +47,7 @@ def main() -> None:
 
     if target.suffix in CPP_EXTENSIONS:
         if is_under(rel_path, CPP_ROOTS) and not is_under(rel_path, CPP_EXCLUDED):
-            formatter = shutil.which("clang-format-18") or shutil.which("clang-format")
+            formatter = shutil.which("clang-format-20") or shutil.which("clang-format")
             if formatter:
                 subprocess.run(
                     [formatter, "-i", str(target)],

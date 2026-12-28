@@ -24,5 +24,5 @@ uv run python scripts/check_version.py
 The script exits `0` and prints the unified version on stdout if all four files match; otherwise it reports any mismatch.
 
 ## 3. Verify Formatting & Docs
-- Run `uv run python scripts/format.py --check -exe clang-format-18` if any C++ files were touched.
+- Run `uv run python scripts/format.py --check -exe clang-format-20` if any C++ files were touched.
 - Run `make build-docs` to confirm Doxygen and MkDocs build cleanly with the new version.

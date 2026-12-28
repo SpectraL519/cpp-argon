@@ -52,8 +52,10 @@ TEST_CASE("is_flag_token should return true if the token's type is a flag") {
     CHECK_FALSE(sut_type{t_value, ""}.is_flag_token());
 }
 
-TEST_CASE("is_valid_flag_token should return true if the token is a flag token and it's args list "
-          "is not empty") {
+TEST_CASE(
+    "is_valid_flag_token should return true if the token is a flag token and it's args list "
+    "is not empty"
+) {
     CHECK_FALSE(sut_type{t_value, ""}.is_valid_flag_token());
 
     CHECK_FALSE(sut_type{t_flag_primary, ""}.is_valid_flag_token());

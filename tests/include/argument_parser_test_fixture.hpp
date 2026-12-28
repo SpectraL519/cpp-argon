@@ -88,8 +88,9 @@ struct argument_parser_test_fixture {
         return argv_vec;
     }
 
-    [[nodiscard]] char** init_argv(std::size_t n_positional_args, std::size_t n_optional_args)
-        const {
+    [[nodiscard]] char** init_argv(
+        std::size_t n_positional_args, std::size_t n_optional_args
+    ) const {
         return to_char_2d_array(init_argv_vec(n_positional_args, n_optional_args));
     }
 

@@ -10,8 +10,10 @@ int main(int argc, char** argv) {
     // Output mode selector arguments - exactly one argument must be used
     auto& out_mode =
         parser.add_group("Output Mode")
-            .description("Defines the possible output (logging) modes - exactly one must be "
-                         "selected")
+            .description(
+                "Defines the possible output (logging) modes - exactly one must be "
+                "selected"
+            )
             .required()
             .mutually_exclusive();
     parser.add_optional_argument(out_mode, "file", "f")

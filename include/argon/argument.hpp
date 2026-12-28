@@ -167,9 +167,11 @@ public:
     /// @throws argon::invalid_configuration if the argument is configured to be required.
     argument& suppress_arg_checks(const bool value = true) {
         if (value and this->_required)
-            throw invalid_configuration(std::format(
-                "A required argument [{}] cannot suppress argument checks!", this->_name.str()
-            ));
+            throw invalid_configuration(
+                std::format(
+                    "A required argument [{}] cannot suppress argument checks!", this->_name.str()
+                )
+            );
 
         this->_suppress_arg_checks = value;
         return *this;
@@ -181,9 +183,12 @@ public:
     /// @throws argon::invalid_configuration if the argument is configured to be required.
     argument& suppress_group_checks(const bool value = true) {
         if (value and this->_required)
-            throw invalid_configuration(std::format(
-                "A required argument [{}] cannot suppress argument group checks!", this->_name.str()
-            ));
+            throw invalid_configuration(
+                std::format(
+                    "A required argument [{}] cannot suppress argument group checks!",
+                    this->_name.str()
+                )
+            );
 
         this->_suppress_group_checks = value;
         return *this;
@@ -644,9 +649,11 @@ private:
         if constexpr (type == argument_type::optional) {
             if (this->is_used() and this->_last_flag_sign) {
                 if (this->_implicit_values.empty())
-                    throw(std::logic_error(std::format(
-                        "No implicit values specified for argument '{}'.", this->_name.str()
-                    )));
+                    throw(std::logic_error(
+                        std::format(
+                            "No implicit values specified for argument '{}'.", this->_name.str()
+                        )
+                    ));
 
                 return this->_implicit_values;
             }
@@ -674,11 +681,13 @@ private:
     bool _set_value_impl(const std::string& str_value)
     requires(traits::c_is_none<value_type>)
     {
-        throw parsing_failure(std::format(
-            "Cannot set values for a none-type argument '{}' (value: '{}')",
-            this->_name.str(),
-            str_value
-        ));
+        throw parsing_failure(
+            std::format(
+                "Cannot set values for a none-type argument '{}' (value: '{}')",
+                this->_name.str(),
+                str_value
+            )
+        );
     }
 
     bool _set_value_impl(const std::string& str_value)
@@ -692,10 +701,12 @@ private:
             value = value_type(str_value);
         }
         else {
-            if (not (std::istringstream(str_value) >> value))
-                throw parsing_failure(std::format(
-                    "Cannot parse value `{}` for argument [{}].", str_value, this->_name.str()
-                ));
+            if (not(std::istringstream(str_value) >> value))
+                throw parsing_failure(
+                    std::format(
+                        "Cannot parse value `{}` for argument [{}].", str_value, this->_name.str()
+                    )
+                );
         }
 
         if (not this->_is_valid_choice(value)) {
@@ -717,19 +728,23 @@ private:
                     );
                 }
 
-                throw parsing_failure(std::format(
-                    "Value `{}` is not a valid choice for argument [{}]. Valid choices are: {}",
-                    str_value,
-                    this->_name.str(),
-                    choices_str
-                ));
+                throw parsing_failure(
+                    std::format(
+                        "Value `{}` is not a valid choice for argument [{}]. Valid choices are: {}",
+                        str_value,
+                        this->_name.str(),
+                        choices_str
+                    )
+                );
             }
             else {
-                throw parsing_failure(std::format(
-                    "Value `{}` is not a valid choice for argument [{}].",
-                    str_value,
-                    this->_name.str()
-                ));
+                throw parsing_failure(
+                    std::format(
+                        "Value `{}` is not a valid choice for argument [{}].",
+                        str_value,
+                        this->_name.str()
+                    )
+                );
             }
         }
 

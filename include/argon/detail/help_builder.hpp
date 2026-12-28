@@ -54,8 +54,9 @@ public:
     }
 
     // Builds a basic element description string in the format "<indent><arg-name> : <help-msg>"
-    [[nodiscard]] std::string build_base(const format_config& fmt, const std::size_t align_to = 0)
-        const {
+    [[nodiscard]] std::string build_base(
+        const format_config& fmt, const std::size_t align_to = 0
+    ) const {
         std::ostringstream oss;
         const std::size_t name_width = std::max(align_to, this->name.length());
         const std::size_t prefix_len = fmt.indent_width + name_width + 3; // + len(" : ")
@@ -109,8 +110,9 @@ public:
     std::vector<parameter_descriptor> params;
 
 private:
-    [[nodiscard]] std::string _build_compact(const format_config& fmt, const std::size_t align_to)
-        const {
+    [[nodiscard]] std::string _build_compact(
+        const format_config& fmt, const std::size_t align_to
+    ) const {
         std::ostringstream oss;
         oss << this->build_base(fmt, align_to);
 
@@ -128,8 +130,9 @@ private:
         return oss.str();
     }
 
-    [[nodiscard]] std::string _build_verbose(const format_config& fmt, const std::size_t align_to)
-        const {
+    [[nodiscard]] std::string _build_verbose(
+        const format_config& fmt, const std::size_t align_to
+    ) const {
         std::ostringstream oss;
         oss << this->build_base(fmt, align_to);
 

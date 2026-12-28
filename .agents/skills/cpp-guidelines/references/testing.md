@@ -52,8 +52,9 @@ Prefer the most informative `doctest` macro available:
   #endif
   ```
 
-- Subclass the base fixture per test file only when adding suite-specific setup
-  helpers.
+- **Limit test suite / fixture inheritance:** Prefer flat `SUBCASE` blocks by
+  default. Subclass a base fixture only when avoiding inheritance would
+  otherwise force nested or repeated `SUBCASE` blocks across test cases.
 
 ## Edge-Case Coverage Checklist
 

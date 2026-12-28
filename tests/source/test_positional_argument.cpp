@@ -461,7 +461,7 @@ TEST_CASE_FIXTURE(argument_test_fixture, "set_value(any) should perform the spec
 
     SUBCASE("observe action") {
         const auto is_power_of_two = [](const sut_value_type n) {
-            if (not ((n > 0) and (n & (n - 1)) == 0)) {
+            if (not((n > 0) and (n & (n - 1)) == 0)) {
                 throw std::runtime_error(std::format("Value `{}` is not a power of 2", n));
             }
         };

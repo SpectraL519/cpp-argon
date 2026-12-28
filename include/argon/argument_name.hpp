@@ -45,8 +45,10 @@ public:
     )
     : _primary(std::move(primary)), _secondary(std::move(secondary)), _flag_char(flag_char) {
         if (this->_primary.empty() and this->_secondary.empty())
-            throw std::logic_error("An argument name cannot be empty! At least one of "
-                                   "primary/secondary must be specified");
+            throw std::logic_error(
+                "An argument name cannot be empty! At least one of "
+                "primary/secondary must be specified"
+            );
     }
 
     /// @brief Class destructor.
@@ -101,8 +103,10 @@ public:
     /// @throws std::logic_error if the argument does not have a primary name.
     argument_name& negative_prefix(std::string_view prefix) {
         if (not this->has_primary())
-            throw std::logic_error("Cannot add a negative prefix to an argument without a primary "
-                                   "name!");
+            throw std::logic_error(
+                "Cannot add a negative prefix to an argument without a primary "
+                "name!"
+            );
         this->_negative_prefix = prefix;
         return *this;
     }
@@ -111,8 +115,9 @@ public:
     /// @param arg_name The name string to match.
     /// @param m_type The match type used to find the argument.
     /// @return `true` if the given name matches the primary/secondary/negative name (depending on the match type).
-    [[nodiscard]] bool match(std::string_view arg_name, const match_type m_type = m_any)
-        const noexcept {
+    [[nodiscard]] bool match(
+        std::string_view arg_name, const match_type m_type = m_any
+    ) const noexcept {
         switch (m_type) {
         case m_any:
             return (this->has_primary() and this->_primary == arg_name)

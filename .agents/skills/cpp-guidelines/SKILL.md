@@ -42,9 +42,14 @@ automated formatters cannot enforce. Mechanical formatting belongs in
   code (standard `&&`, `||`, `!` only in preprocessor `#if`). Use trailing return
   types only if necessary. Always write `inline constexpr` (in that order) for
   header constants. Use `'\n'` instead of `std::endl`.
-- **Modern C++20:** Constrain templates with `concept` + `requires` and dispatch
-  with `if constexpr` (zero `std::enable_if` / SFINAE). Prefer `std::string_view`,
-  `std::span`, `std::optional`, `std::variant`, `std::format`, and `std::ranges`.
+- **Modern C++20:** Constrain templates with `concept` + `requires` (zero
+  `std::enable_if` / SFINAE): use mutually exclusive concept/`requires`
+  overloads when specializations have distinct behavior, and `if constexpr`
+  when implementations are mostly shared and only parts differ. Avoid
+  preprocessor macros at all costs (permitted only at the absolute minimum for
+  feature gates such as future C++26 reflection or test-only guards). Prefer
+  `std::string_view`, `std::span`, `std::optional`, `std::variant`,
+  `std::format`, and `std::ranges`.
 - **Safety & Contracts:** Apply `noexcept` strictly — never on functions that
   allocate, format, do I/O, or delegate to throwing calls. Never use exceptions
   for internal control flow. Omit top-level `const` on by-value parameters in
@@ -71,7 +76,8 @@ Before finalizing new C++ code or reviewing a diff, verify:
    - [ ] Zero reserved identifiers (`_Upper`, `__`, global `_leading`).
    - [ ] `and`/`or`/`not` used everywhere outside `#if`; no trailing return types; `inline constexpr` ordering; `'\n'` instead of `std::endl`.
 2. **Types, Safety & Contracts**
-   - [ ] Concepts match the exact semantic requirements (e.g., `forward_range` vs. `range`); zero SFINAE.
+   - [ ] Concepts match the exact semantic requirements (e.g., `forward_range` vs. `range`); zero SFINAE; constrained overloads used for distinct specializations and `if constexpr` for localized differences.
+   - [ ] Zero unnecessary preprocessor macros (only minimal feature gates or test-only guards).
    - [ ] Every `noexcept` function genuinely cannot throw (no hidden allocations, formatting, I/O, or throwing delegates).
    - [ ] No `try`/`catch` used for expected internal branching; domain exceptions follow the project hierarchy.
    - [ ] Single-argument constructors are `explicit` unless implicit conversion is intentional; `[[nodiscard]]` on getters/pure functions/factories (including virtual bases).

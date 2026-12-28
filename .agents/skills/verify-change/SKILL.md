@@ -3,7 +3,7 @@ name: verify-change
 description: >-
   Use before finishing any C++ or Python code change in cpp-argon to build and
   run CMake unit tests and examples in build-agent/, run clang-tidy on changed
-  C++ files, verify clang-format-18 and ruff formatting, and validate MIT
+  C++ files, verify clang-format-20 and ruff formatting, and validate MIT
   license headers.
 ---
 
@@ -25,21 +25,25 @@ cmake --build build-agent -j
 - All tests must pass with zero compiler warnings (CI enforces `-Werror` / `/WX`).
 - If new headers or examples were added or moved, verify `BUILD.bazel` and `MODULE.bazel` stay in sync with `CMakeLists.txt`.
 
-## 3. Run Static Analysis (`clang-tidy`) on Changed C++ Files
-If C++ files under `include/`, `tests/`, or `examples/` were modified, run `clang-tidy` against the generated `build-agent/compile_commands.json` on the affected translation units (for header edits, pass the corresponding test `.cpp` file(s) that include the header):
+## 3. Run Static Analysis (`clang-tidy-20`) on Changed C++ Files
+If C++ files under `include/`, `tests/`, or `examples/` were modified, run `clang-tidy-20` against the generated `build-agent/compile_commands.json` on the affected translation units (for header edits, pass the corresponding test `.cpp` file(s) that include the header):
 ```bash
-clang-tidy -p build-agent <changed_or_covering_cpp_files...>
+clang-tidy-20 -p build-agent <changed_or_covering_cpp_files...>
+```
+Or run across the whole project in parallel (matches CI's `lint` job):
+```bash
+run-clang-tidy-20 -p build-agent -clang-tidy-binary clang-tidy-20 -warnings-as-errors='*' -j "$(nproc)" -quiet
 ```
 - Fix all warnings introduced by your changes (rules are configured in `.clang-tidy`).
 
 ## 4. Check Formatting
-- C++ formatting (`clang-format-18`, covers `include/`, `tests/` excluding `tests/external/`, and `examples/`):
+- C++ formatting (`clang-format-20`, covers `include/`, `tests/` excluding `tests/external/`, and `examples/`):
   ```bash
-  uv run python scripts/format.py --check -exe clang-format-18
+  uv run python scripts/format.py --check -exe clang-format-20
   ```
   To auto-fix:
   ```bash
-  uv run python scripts/format.py -exe clang-format-18
+  uv run python scripts/format.py -exe clang-format-20
   ```
 - Python formatting (`ruff`):
   ```bash

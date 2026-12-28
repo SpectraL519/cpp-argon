@@ -11,9 +11,17 @@
 - **Consistent Overloads:** When multiple overloads represent the same operation
   (e.g., range, `std::initializer_list`, and variadic pack overloads), verify
   their `requires` constraints are consistent across all overloads.
-- **Conditional Members & Dispatch:** Use trailing `requires` clauses on member
-  functions to conditionally enable APIs by template parameter, and `if constexpr`
-  inside implementations for compile-time specialization.
+- **Constrained Overloads vs. `if constexpr`:**
+  - When a function has the same parameter list across template specializations
+    but **distinct behavior** depending on template parameters, specialize via
+    separate template overloads constrained with mutually exclusive concepts /
+    `requires` clauses instead of branching with `if constexpr` inside a single
+    function body.
+  - When the implementations are **mostly the same** and only a small portion
+    differs, keep a single function and use `if constexpr` for the diverging
+    part to avoid duplicating shared logic.
+  - Use trailing `requires` clauses on member functions to conditionally enable
+    APIs by template parameter.
 - **Abbreviated Function Templates:** Constrained `auto` parameters
   (`const std::convertible_to<value_type> auto&...`) are encouraged when they
   keep signatures clearer than an explicit `template <...>` list.
@@ -110,8 +118,16 @@ inline bool is_used(std::string_view name) const {
 }
 ```
 
-## Constructors, `[[nodiscard]]`, and Narrowing
+## Constructors, `[[nodiscard]]`, Macros, and Narrowing
 
+- **Avoid preprocessor macros at all costs:** Replace value, function, and
+  conditional-logic macros with `inline constexpr`, templates, `concept`, and
+  `if constexpr`. Macros are allowed **only** for:
+  - Enabling opt-in language/library features (e.g., future C++26 reflection
+    for static configuration definitions, feature-test macros).
+  - Minimal testing-specific definitions/declarations (e.g., `#ifdef <PROJECT>_TESTING`
+    befriending white-box test fixtures).
+  Keep both to the absolute minimum.
 - Mark single-argument constructors `explicit` unless implicit conversion is an
   intentional ergonomic feature (e.g., wrapper/view types).
 - Mark pure functions, getters, predicates, and factory functions `[[nodiscard]]`

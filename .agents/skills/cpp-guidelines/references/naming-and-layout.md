@@ -22,7 +22,7 @@
 | Scoped Enums | `enum class` `snake_case` | `enum class match_type : std::uint8_t` | Small explicit underlying type (`bool`, `std::uint8_t`) |
 | Enumerators (with `using enum`) | `<1-char>_` + `snake_case` | `m_any`, `m_primary`, `t_value`, `t_flag` | Prevents name collisions when brought into scope |
 | Enumerators (qualified only) | `snake_case` | `unknown_policy::fail`, `unknown_policy::warn` | No prefix needed when never `using enum`'d |
-| Macros (rare) | `UPPER_SNAKE_CASE` | `MY_LIB_TESTING` | Avoid macros except feature/test guards |
+| Macros (strictly restricted) | `UPPER_SNAKE_CASE` | `MY_LIB_TESTING` | Avoid at all costs; permitted only at the absolute minimum for feature gates or test-only guards |
 | Files | `snake_case.hpp` / `.cpp` | `argument_parser.hpp`, `test_string_util.cpp` | Match primary type or module |
 
 ## Reserved Identifier Guardrails

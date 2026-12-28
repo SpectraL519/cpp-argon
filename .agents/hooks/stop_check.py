@@ -91,7 +91,7 @@ def main() -> None:
 
     if cpp_changed:
         formatter = (
-            "clang-format-18" if shutil.which("clang-format-18") else "clang-format"
+            "clang-format-20" if shutil.which("clang-format-20") else "clang-format"
         )
         ok, out = run_check(
             [uv, "run", "python", "scripts/format.py", "--check", "-exe", formatter],
