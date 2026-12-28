@@ -19,7 +19,7 @@ if (NOT CMAKE_CXX_FLAGS)
     set(CMAKE_CXX_FLAGS "${DEFAULT_CXX_FLAGS}" CACHE STRING "Default C++ compiler flags" FORCE)
 endif()
 message(STATUS "[CMAKE_CXX_FLAGS = ${CMAKE_CXX_FLAGS}]")
-set(COMMON_COMPILE_DEFINITIONS "AP_TESTING")
+set(COMMON_COMPILE_DEFINITIONS "ARGON_TESTING")
 
 # Structure
 set(SOURCE_DIRS "source" "app")
@@ -42,5 +42,5 @@ set_target_properties(run_uts PROPERTIES
     CXX_EXTENSIONS NO
 )
 target_include_directories(run_uts PRIVATE ${INCLUDE_DIRS})
-target_compile_definitions(run_uts PRIVATE "AP_TESTING")
+target_compile_definitions(run_uts PRIVATE "ARGON_TESTING")
 target_link_libraries(run_uts PRIVATE cpp-argon)

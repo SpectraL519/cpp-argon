@@ -19,7 +19,7 @@
 #include <ranges>
 #include <span>
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
 
 namespace argon_testing {
 struct argument_parser_test_fixture;
@@ -976,7 +976,7 @@ public:
         return _assign_char;
     }
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
     friend struct ::argon_testing::argument_parser_test_fixture;
 #endif
 

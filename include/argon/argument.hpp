@@ -14,7 +14,7 @@
 #include "argon/traits.hpp"
 #include "argon/types.hpp"
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
 
 namespace argon_testing {
 struct argument_test_fixture;
@@ -488,7 +488,7 @@ public:
         return this->_values_impl();
     }
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
     friend struct ::argon_testing::argument_test_fixture;
 #endif
 

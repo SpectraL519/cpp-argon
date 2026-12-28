@@ -10,6 +10,15 @@
 - `docs/` — MkDocs Material site (`docs/pages/argon/`), Doxygen groups (`docs/config/groups.dox`), and concept doc generator (`docs/scripts/gen_concept_docs.py`)
 - `scripts/` — Repo automation (`format.py`, `check_license.py`, `check_version.py`); always run Python scripts via `uv run`
 
+## C++ Core Conventions
+
+Follow the `cpp-guidelines` skill for full C++20 authoring and code-review standards. Project-specific `cpp-argon` rules:
+
+- **Standard & layout:** Header-only C++20 strictly for core `include/argon/` headers (future C++26 reflection extensions must be opt-in and feature-test-macro guarded). Keep internal implementation details under `include/argon/detail/` (`namespace argon::detail`).
+- **Style & contracts:** STL-like `snake_case`, `c_` concepts, `_snake_case` strictly for `private` fields/methods + explicit `this->`, `and`/`or`/`not` tokens, trailing return types only when necessary, strict `noexcept` (never on allocating/formatting/throwing-delegating functions), omit top-level `const` on by-value parameter declarations, `inline constexpr`, `'\n'` over `std::endl`, no exception-driven internal control flow, and no reserved `_Upper`/`__` identifiers.
+- **Exceptions:** Domain errors belong under `argon::argument_parser_exception` (`invalid_configuration`, `parsing_failure`, `type_error`, `lookup_failure`) using static factory helpers.
+- **Testing & Doxygen:** White-box test fixtures live in `namespace argon_testing` and are befriended strictly under `#ifdef ARGON_TESTING`. Tag every public symbol with its Doxygen `@ingroup` (`argon-core`, `argon-actions`, `argon-traits`, `argon-exceptions`, `argon-util`).
+
 ## Engineering Rules
 
 - **Dedicated build directory:** Build CMake targets in `build-agent/` (never `build/`, so local IDE/user caches stay untouched). Rely on the environment's `CC`/`CXX` variables rather than hardcoding compiler paths.
@@ -23,7 +32,8 @@
 
 Use the project skills under `.agents/skills/` as the single source of truth for step-by-step procedures and commands:
 
-- **`verify-change`** — Run before finishing any C++ or Python change (build/run `build-agent/` tests & examples, check formatting and license headers).
+- **`cpp-guidelines`** — Run whenever authoring, refactoring, or reviewing C++ code (naming, C++20 idioms, strict `noexcept`/error contracts, performance/API design, `doctest` conventions).
+- **`verify-change`** — Run before finishing any C++ or Python change (build/run `build-agent/` tests & examples, run `clang-tidy` on changed files, check formatting and license headers).
 - **`update-docs`** — Run whenever a change affects the public API or user-visible behavior (Doxygen, `@ingroup`, MkDocs guides, `make build-docs`).
 - **`bump-version`** — Run when bumping or releasing a version (`CMakeLists.txt`, `Doxyfile`, `MODULE.bazel`, `pyproject.toml`, `scripts/check_version.py`).
 - **`git-workflow`** — Run whenever creating branches, committing changes, or opening a GitHub PR (`git` branching model, PR title/description format, `gh` usage).
