@@ -76,7 +76,7 @@ inline util::state_callable_type print_help(
     std::ostream& os = std::cout
 ) noexcept {
     return [&parser, &os, exit_code]() {
-        os << parser << std::endl;
+        os << parser << '\n';
         if (exit_code)
             std::exit(*exit_code);
     };
@@ -84,7 +84,7 @@ inline util::state_callable_type print_help(
 
 /// @brief Returns a value action callable which checks whether a file with the given path exists.
 /// @ingroup argon-actions
-inline auto check_file_exists() noexcept {
+inline auto check_file_exists() noexcept { // NOLINT(bugprone-exception-escape)
     return [](const std::string& file_path) {
         if (not std::filesystem::exists(file_path))
             throw std::filesystem::filesystem_error(
@@ -100,7 +100,7 @@ inline auto check_file_exists() noexcept {
 /// @param lower_bound The exclusive lower bound to validate against.
 /// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
-auto gt(const T lower_bound) noexcept {
+auto gt(const T lower_bound) noexcept { // NOLINT(bugprone-exception-escape)
     return [lower_bound](const T& value) {
         if (not(value > lower_bound))
             throw std::out_of_range(
@@ -114,7 +114,7 @@ auto gt(const T lower_bound) noexcept {
 /// @param lower_bound The inclusive lower bound to validate against.
 /// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
-auto geq(const T lower_bound) noexcept {
+auto geq(const T lower_bound) noexcept { // NOLINT(bugprone-exception-escape)
     return [lower_bound](const T& value) {
         if (not(value >= lower_bound))
             throw std::out_of_range(
@@ -128,7 +128,7 @@ auto geq(const T lower_bound) noexcept {
 /// @param upper_bound The exclusive upper bound to validate against.
 /// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
-auto lt(const T upper_bound) noexcept {
+auto lt(const T upper_bound) noexcept { // NOLINT(bugprone-exception-escape)
     return [upper_bound](const T& value) {
         if (not(value < upper_bound))
             throw std::out_of_range(
@@ -142,7 +142,7 @@ auto lt(const T upper_bound) noexcept {
 /// @param upper_bound The inclusive upper bound to validate against.
 /// @ingroup argon-actions
 template <argon::traits::c_arithmetic T>
-auto leq(const T upper_bound) noexcept {
+auto leq(const T upper_bound) noexcept { // NOLINT(bugprone-exception-escape)
     return [upper_bound](const T& value) {
         if (not(value <= upper_bound))
             throw std::out_of_range(
@@ -162,7 +162,7 @@ auto leq(const T upper_bound) noexcept {
 /// @param upper_bound The upper bound of the interval.
 /// @ingroup argon-actions
 template <traits::c_arithmetic T, bool LeftInclusive = true, bool RightInclusive = true>
-auto within(const T lower_bound, const T upper_bound) noexcept {
+auto within(const T lower_bound, const T upper_bound) noexcept { // NOLINT(bugprone-exception-escape)
     return [lower_bound, upper_bound](const T& value) {
         constexpr char left_brace = LeftInclusive ? '[' : '(';
         constexpr char right_brace = RightInclusive ? ']' : ')';

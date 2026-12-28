@@ -62,8 +62,8 @@ int main(int argc, char* argv[]) {
     git.try_parse_args(argc, argv);
 
     if (init.finalized()) {
-        std::cout << "Initializing " << (init.is_used("bare") ? "bare " : "") << "repository.."
-                  << std::endl;
+        std::cout
+            << "Initializing " << (init.is_used("bare") ? "bare " : "") << "repository.." << '\n';
         return 0;
     }
 
@@ -73,13 +73,13 @@ int main(int argc, char* argv[]) {
             std::cout << "Updating index at matching pathspec";
             if (not pathspec.empty())
                 std::cout << " from paths: " << argon::util::join(pathspec);
-            std::cout << std::endl;
+            std::cout << '\n';
         }
         else if (not pathspec.empty()) {
-            std::cout << "Adding files from pathspec: " << argon::util::join(pathspec) << std::endl;
+            std::cout << "Adding files from pathspec: " << argon::util::join(pathspec) << '\n';
         }
         else {
-            std::cout << "No pathspec specified. Nothing to add." << std::endl;
+            std::cout << "No pathspec specified. Nothing to add." << '\n';
         }
         return 0;
     }
@@ -96,7 +96,7 @@ int main(int argc, char* argv[]) {
         if (commit.value<bool>("amend"))
             std::cout << " (amending last commit)";
 
-        std::cout << std::endl;
+        std::cout << '\n';
         return 0;
     }
 
@@ -110,8 +110,8 @@ int main(int argc, char* argv[]) {
     }
 
     if (push.finalized()) {
-        std::cout << "Pushing branch " << push.value("branch") << " to " << push.value("remote")
-                  << std::endl;
+        std::cout
+            << "Pushing branch " << push.value("branch") << " to " << push.value("remote") << '\n';
         return 0;
     }
 

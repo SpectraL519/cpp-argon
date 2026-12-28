@@ -32,7 +32,7 @@ clang-tidy-20 -p build-agent <changed_or_covering_cpp_files...>
 ```
 Or run across the whole project in parallel (matches CI's `lint` job):
 ```bash
-run-clang-tidy-20 -p build-agent -clang-tidy-binary clang-tidy-20 -warnings-as-errors='*' -j "$(nproc)" -quiet
+run-clang-tidy-20 -p build-agent -warnings-as-errors='*' -j "$(nproc)" -quiet
 ```
 - Fix all warnings introduced by your changes (rules are configured in `.clang-tidy`).
 

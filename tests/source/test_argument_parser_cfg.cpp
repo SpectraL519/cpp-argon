@@ -191,9 +191,9 @@ TEST_CASE_FIXTURE(
     constexpr argon::format_config cfg{
         .indent_width = 2u,
         .max_line_width = 80ull,
-        .base_style = {.fg = {{200, 200, 200}}},
-        .header_style = {.fg = {{255, 200, 0}}, .bold = true},
-        .arg_style = {.fg = {{0, 255, 255}}}
+        .base_style = {.fg = {{.r = 200, .g = 200, .b = 200}}},
+        .header_style = {.fg = {{.r = 255, .g = 200, .b = 0}}, .bold = true},
+        .arg_style = {.fg = {{.r = 0, .g = 255, .b = 255}}}
     };
     sut.description("Sample parser description.");
     sut.add_positional_argument("input").help("Input file");

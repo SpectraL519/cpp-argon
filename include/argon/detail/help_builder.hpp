@@ -142,7 +142,7 @@ private:
 
         for (const auto& param : this->params) {
             oss << '\n'
-                << std::string(fmt.indent_width * 2, ' ')
+                << std::string(fmt.indent_width * 2ull, ' ')
                 << detail::apply_style("- ", fmt.base_style)
                 << detail::apply_style(param.name, fmt.param_style)
                 << std::string(max_param_name_len - param.name.size(), ' ')

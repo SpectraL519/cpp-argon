@@ -1,0 +1,1904 @@
+Running clang-tidy for 13 files out of 13 in compilation database ...
+[ 1/13][5.5s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_nargs_range.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+19493 warnings generated.
+
+[ 2/13][5.8s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_argument_name.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+20342 warnings generated.
+
+[ 3/13][6.0s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:9:34: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+    9 |     constexpr argon::rgb_color c1{10, 20, 30};
+      |                                  ^~~~~~~~~~~~
+      |                                   .r= .g= .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:10:34: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+   10 |     constexpr argon::rgb_color c2{10, 20, 30};
+      |                                  ^~~~~~~~~~~~
+      |                                   .r= .g= .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:11:34: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+   11 |     constexpr argon::rgb_color c3{10, 20, 31};
+      |                                  ^~~~~~~~~~~~
+      |                                   .r= .g= .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:38:16: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+   38 |         .fg = {{255, 128, 0}},
+      |                ^~~~~~~~~~~~~
+      |                 .r=  .g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:39:16: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+   39 |         .bg = {{10, 20, 30}},
+      |                ^~~~~~~~~~~~
+      |                 .r= .g= .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_ansi.cpp:52:47: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+   52 |     constexpr argon::text_style styled{.fg = {{255, 0, 0}}, .bold = true};
+      |                                               ^~~~~~~~~~~
+      |                                                .r=  .g=.b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+19973 warnings generated.
+
+[ 4/13][7.0s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_string_utility.cpp
+/home/spectral/coding/projects/cpp-argon/tests/source/test_string_utility.cpp:33:22: error: use designated initializer list to initialize 'dummy_writable' [modernize-use-designated-initializers,-warnings-as-errors]
+   33 |     dummy_writable dw{3, 14};
+      |                      ^~~~~~~
+      |                       .x=.y=
+/home/spectral/coding/projects/cpp-argon/tests/source/test_string_utility.cpp:17:1: note: aggregate type is defined here
+   17 | struct dummy_writable {
+      | ^
+27102 warnings generated.
+
+[ 5/13][7.3s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:18:19: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+   18 | const std::string empty_msg = "";
+      |                   ^~~~~~~~~~~~~~
+      |                   empty_msg
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:162:24: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  162 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:162:24: note: make conversion explicit to silence this warning
+    6 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        static_cast<size_type>(    )
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:162:24: note: perform multiplication in a wider type
+  162 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+      |                        static_cast<long>(     )
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:168:24: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  168 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:168:24: note: make conversion explicit to silence this warning
+  168 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        static_cast<size_type>(    )
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:168:24: note: perform multiplication in a wider type
+  168 |         << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+      |                        static_cast<long>(     )
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:181:31: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+  181 |         .base_style = {.fg = {{180, 180, 180}}},
+      |                               ^~~~~~~~~~~~~~~
+      |                                .r=  .g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:182:30: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+  182 |         .arg_style = {.fg = {{100, 220, 255}}, .bold = true},
+      |                              ^~~~~~~~~~~~~~~
+      |                               .r=  .g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:231:27: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  231 |             + std::string(styled_fmt.indent_width * 2, ' ')
+      |                           ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:231:27: note: make conversion explicit to silence this warning
+  231 |             + std::string(styled_fmt.indent_width * 2, ' ')
+      |                           ^
+      |                           static_cast<size_type>(
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:3017:40: note: expanded from macro 'CHECK_EQ'
+ 3017 | #define CHECK_EQ(...) DOCTEST_CHECK_EQ(__VA_ARGS__)
+      |                                        ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2456:70: note: expanded from macro 'DOCTEST_CHECK_EQ'
+ 2456 | #define DOCTEST_CHECK_EQ(...) DOCTEST_BINARY_ASSERT(DT_CHECK_EQ, eq, __VA_ARGS__)
+      |                                                                      ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2405:25: note: expanded from macro 'DOCTEST_BINARY_ASSERT'
+ 2405 |                         __VA_ARGS__))                                                              \
+      |                         ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2146:9: note: expanded from macro 'DOCTEST_WRAP_IN_TRY'
+ 2146 |         x;                                                                                         \
+      |         ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_help_builder.cpp:231:27: note: perform multiplication in a wider type
+  231 |             + std::string(styled_fmt.indent_width * 2, ' ')
+      |                           ^
+      |                           static_cast<long>(
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:3017:40: note: expanded from macro 'CHECK_EQ'
+ 3017 | #define CHECK_EQ(...) DOCTEST_CHECK_EQ(__VA_ARGS__)
+      |                                        ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2456:70: note: expanded from macro 'DOCTEST_CHECK_EQ'
+ 2456 | #define DOCTEST_CHECK_EQ(...) DOCTEST_BINARY_ASSERT(DT_CHECK_EQ, eq, __VA_ARGS__)
+      |                                                                      ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2405:25: note: expanded from macro 'DOCTEST_BINARY_ASSERT'
+ 2405 |                         __VA_ARGS__))                                                              \
+      |                         ^~~~~~~~~~~
+/home/spectral/coding/projects/cpp-argon/tests/external/doctest.h:2146:9: note: expanded from macro 'DOCTEST_WRAP_IN_TRY'
+ 2146 |         x;                                                                                         \
+      |         ^
+27430 warnings generated.
+
+[ 6/13][9.1s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_none_type_argument.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:70:5: error: function 'invalid_value_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     std::string invalid_value_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:74:5: error: function 'invalid_choice_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   74 |     std::string invalid_choice_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+36967 warnings generated.
+
+[ 7/13][9.2s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/app/main.cpp
+39467 warnings generated.
+
+[ 8/13][9.5s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_argument_token.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:54:24: error: initializer for member 'args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+   54 |     arg_ptr_vec_t args = {};
+      |                        ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_token.cpp:8:14: error: using decl 'argument_base' is unused [misc-unused-using-decls,-warnings-as-errors]
+    8 | using argon::argument_base;
+      |              ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_token.cpp:8:14: note: remove the using
+    8 | using argon::argument_base;
+      | ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+    9 | using argon::argument_name;
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_token.cpp:27:23: error: unused local variable 'test_value' of type 'const std::string' (aka 'const basic_string<char>') [bugprone-unused-local-non-trivial-variable,-warnings-as-errors]
+   27 |     const std::string test_value = "test-token";
+      |                       ^
+37182 warnings generated.
+
+[ 9/13][10.5s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_positional_argument.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:70:5: error: function 'invalid_value_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     std::string invalid_value_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:74:5: error: function 'invalid_choice_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   74 |     std::string invalid_choice_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/source/test_positional_argument.cpp:25:19: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+   25 | const std::string empty_str = "";
+      |                   ^~~~~~~~~~~~~~
+      |                   empty_str
+/home/spectral/coding/projects/cpp-argon/tests/source/test_positional_argument.cpp:464:17: error: boolean expression can be simplified by DeMorgan's theorem [readability-simplify-boolean-expr,-warnings-as-errors]
+  464 |             if (not((n > 0) and (n & (n - 1)) == 0)) {
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        <=   ||                !=
+37310 warnings generated.
+
+[10/13][11.1s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_optional_argument.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:70:5: error: function 'invalid_value_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     std::string invalid_value_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:74:5: error: function 'invalid_choice_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   74 |     std::string invalid_choice_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/source/test_optional_argument.cpp:33:19: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+   33 | const std::string empty_str = "";
+      |                   ^~~~~~~~~~~~~~
+      |                   empty_str
+/home/spectral/coding/projects/cpp-argon/tests/source/test_optional_argument.cpp:50:20: error: the const qualified variable 'name' is copy-constructed from a const reference; consider making it a const reference [performance-unnecessary-copy-initialization,-warnings-as-errors]
+   50 |         const auto name = sut.name();
+      |                    ^
+      |                   &
+/home/spectral/coding/projects/cpp-argon/tests/source/test_optional_argument.cpp:58:20: error: the const qualified variable 'name' is copy-constructed from a const reference; consider making it a const reference [performance-unnecessary-copy-initialization,-warnings-as-errors]
+   58 |         const auto name = sut.name();
+      |                    ^
+      |                   &
+/home/spectral/coding/projects/cpp-argon/tests/source/test_optional_argument.cpp:689:17: error: boolean expression can be simplified by DeMorgan's theorem [readability-simplify-boolean-expr,-warnings-as-errors]
+  689 |             if (not((n > 0) and (n & (n - 1)) == 0)) {
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                        <=   ||                !=
+37760 warnings generated.
+
+[11/13][11.5s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_cfg.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:199:44: error: invalid case style for private method 'create' [readability-identifier-naming,-warnings-as-errors]
+  199 |     static std::unique_ptr<argument_group> create(argument_parser& parser, std::string_view name) {
+      |                                            ^~~~~~
+      |                                            _create
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:210:31: error: an exception may be thrown in function '_format_arg_name' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  210 |     [[nodiscard]] std::string _format_arg_name(std::string_view arg_base_name) const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:217:30: error: initializer for member '_arguments' is redundant [readability-redundant-member-init,-warnings-as-errors]
+  217 |     arg_ptr_vec_t _arguments = {};
+      |                              ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:222:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  222 |     std::string _prefix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _prefix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:223:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  223 |     std::string _suffix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _suffix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:224:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  224 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:125:27: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  125 | void add_default_argument(const default_argument, argument_parser&) noexcept;
+      |                           ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:276:20: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  276 |         if (chr == this->_assign_char)
+      |                    ^~~~~~
+      |                    argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:283:50: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  283 |         this->_primary_flag_prefix = std::string(this->_primary_flag_prefix_length, chr);
+      |                                                  ^~~~~~
+      |                                                  argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:711:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  711 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:712:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  712 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:802:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  802 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:803:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  803 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:972:47: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  972 |             os << " (version unspecified)" << std::endl;
+      |                                               ^~~~~~~~~
+      |                                               '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:974:44: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  974 |             os << ' ' << this->_version << std::endl;
+      |                                            ^~~~~~~~~
+      |                                            '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1033:47: error: initializer for member 'unknown_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1033 |         std::vector<std::string> unknown_args = {};
+      |                                               ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1209:56: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1209 |             if (const auto assign_pos = arg_value.find(this->_assign_char);
+      |                                                        ^~~~~~
+      |                                                        argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1246:26: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+ 1246 |                       << std::endl;
+      |                          ^~~~~~~~~
+      |                          '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1395:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1395 |             return std::string_view(tok.value).substr(this->_primary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1397:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1397 |             return std::string_view(tok.value).substr(this->_secondary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1659:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1659 |     std::string _name = "";
+      |                 ^~~~~~~~~~
+      |                 _name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1660:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1660 |     std::string _full_name = ""; // Format: "<parent-parser-names>... <program-name>".
+      |                 ^~~~~~~~~~~~~~~
+      |                 _full_name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1661:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1661 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1662:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1662 |     std::string _version = "";
+      |                 ^~~~~~~~~~~~~
+      |                 _version
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1674:36: error: initializer for member '_positional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1674 |     arg_ptr_vec_t _positional_args = {};
+      |                                    ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1675:34: error: initializer for member '_optional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1675 |     arg_ptr_vec_t _optional_args = {};
+      |                                  ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1676:42: error: initializer for member '_argument_groups' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1676 |     arg_group_ptr_vec_t _argument_groups = {};
+      |                                          ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1679:38: error: initializer for member '_subparsers' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1679 |     arg_parser_ptr_vec_t _subparsers = {};
+      |                                      ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:54:24: error: initializer for member 'args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+   54 |     arg_ptr_vec_t args = {};
+      |                        ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:18:8: error: class 'argument_parser_test_fixture' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   18 | struct argument_parser_test_fixture {
+      |        ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:152:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  152 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(i)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:157:36: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  157 |             argument_token flag_tok{argument_token::t_flag_primary, init_arg_flag_primary(arg_idx)};
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                     .type=                          .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:163:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  163 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(arg_idx)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:185:5: error: function 'required_argument_not_parsed_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  185 |     std::string required_argument_not_parsed_msg(const argument_name& arg_name) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_cfg.cpp:194:31: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+  194 |         .base_style = {.fg = {{200, 200, 200}}},
+      |                               ^~~~~~~~~~~~~~~
+      |                                .r=  .g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_cfg.cpp:195:33: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+  195 |         .header_style = {.fg = {{255, 200, 0}}, .bold = true},
+      |                                 ^~~~~~~~~~~~~
+      |                                  .r=  .g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_cfg.cpp:196:30: error: use designated initializer list to initialize 'rgb_color' [modernize-use-designated-initializers,-warnings-as-errors]
+  196 |         .arg_style = {.fg = {{0, 255, 255}}}
+      |                              ^~~~~~~~~~~~~
+      |                               .r=.g=  .b=
+/home/spectral/coding/projects/cpp-argon/include/argon/types.hpp:34:1: note: aggregate type is defined here
+   34 | struct rgb_color {
+      | ^
+38214 warnings generated.
+
+[12/13][11.6s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_args_cfg.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:199:44: error: invalid case style for private method 'create' [readability-identifier-naming,-warnings-as-errors]
+  199 |     static std::unique_ptr<argument_group> create(argument_parser& parser, std::string_view name) {
+      |                                            ^~~~~~
+      |                                            _create
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:210:31: error: an exception may be thrown in function '_format_arg_name' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  210 |     [[nodiscard]] std::string _format_arg_name(std::string_view arg_base_name) const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:217:30: error: initializer for member '_arguments' is redundant [readability-redundant-member-init,-warnings-as-errors]
+  217 |     arg_ptr_vec_t _arguments = {};
+      |                              ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:222:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  222 |     std::string _prefix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _prefix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:223:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  223 |     std::string _suffix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _suffix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:224:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  224 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:125:27: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  125 | void add_default_argument(const default_argument, argument_parser&) noexcept;
+      |                           ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:276:20: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  276 |         if (chr == this->_assign_char)
+      |                    ^~~~~~
+      |                    argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:283:50: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  283 |         this->_primary_flag_prefix = std::string(this->_primary_flag_prefix_length, chr);
+      |                                                  ^~~~~~
+      |                                                  argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:711:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  711 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:712:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  712 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:802:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  802 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:803:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  803 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:972:47: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  972 |             os << " (version unspecified)" << std::endl;
+      |                                               ^~~~~~~~~
+      |                                               '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:974:44: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  974 |             os << ' ' << this->_version << std::endl;
+      |                                            ^~~~~~~~~
+      |                                            '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1033:47: error: initializer for member 'unknown_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1033 |         std::vector<std::string> unknown_args = {};
+      |                                               ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1209:56: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1209 |             if (const auto assign_pos = arg_value.find(this->_assign_char);
+      |                                                        ^~~~~~
+      |                                                        argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1246:26: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+ 1246 |                       << std::endl;
+      |                          ^~~~~~~~~
+      |                          '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1395:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1395 |             return std::string_view(tok.value).substr(this->_primary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1397:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1397 |             return std::string_view(tok.value).substr(this->_secondary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1659:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1659 |     std::string _name = "";
+      |                 ^~~~~~~~~~
+      |                 _name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1660:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1660 |     std::string _full_name = ""; // Format: "<parent-parser-names>... <program-name>".
+      |                 ^~~~~~~~~~~~~~~
+      |                 _full_name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1661:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1661 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1662:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1662 |     std::string _version = "";
+      |                 ^~~~~~~~~~~~~
+      |                 _version
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1674:36: error: initializer for member '_positional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1674 |     arg_ptr_vec_t _positional_args = {};
+      |                                    ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1675:34: error: initializer for member '_optional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1675 |     arg_ptr_vec_t _optional_args = {};
+      |                                  ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1676:42: error: initializer for member '_argument_groups' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1676 |     arg_group_ptr_vec_t _argument_groups = {};
+      |                                          ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1679:38: error: initializer for member '_subparsers' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1679 |     arg_parser_ptr_vec_t _subparsers = {};
+      |                                      ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:54:24: error: initializer for member 'args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+   54 |     arg_ptr_vec_t args = {};
+      |                        ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:18:8: error: class 'argument_parser_test_fixture' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   18 | struct argument_parser_test_fixture {
+      |        ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:152:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  152 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(i)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:157:36: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  157 |             argument_token flag_tok{argument_token::t_flag_primary, init_arg_flag_primary(arg_idx)};
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                     .type=                          .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:163:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  163 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(arg_idx)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:185:5: error: function 'required_argument_not_parsed_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  185 |     std::string required_argument_not_parsed_msg(const argument_name& arg_name) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:70:5: error: function 'invalid_value_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     std::string invalid_value_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_test_fixture.hpp:74:5: error: function 'invalid_choice_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   74 |     std::string invalid_choice_msg(const argument_name& arg_name, const std::string& value) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_args_cfg.cpp:7:14: error: using decl 'argument' is unused [misc-unused-using-decls,-warnings-as-errors]
+    7 | using argon::argument;
+      |              ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_args_cfg.cpp:7:14: note: remove the using
+    7 | using argon::argument;
+      | ~~~~~~~~~~~~~^~~~~~~~~
+    8 | using argon::argument_parser;
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_args_cfg.cpp:24:23: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+   24 |     const std::string invalid_name_empty = "";
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~
+      |                       invalid_name_empty
+38282 warnings generated.
+
+[13/13][13.3s] clang-tidy-20 -p=build -quiet --warnings-as-errors=* /home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:79:25: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+   79 |         os << parser << std::endl;
+      |                         ^~~~~~~~~
+      |                         '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:87:13: error: an exception may be thrown in function 'check_file_exists' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+   87 | inline auto check_file_exists() noexcept {
+      |             ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:103:6: error: an exception may be thrown in function 'gt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  103 | auto gt(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:117:6: error: an exception may be thrown in function 'geq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  117 | auto geq(const T lower_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:131:6: error: an exception may be thrown in function 'lt' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  131 | auto lt(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:145:6: error: an exception may be thrown in function 'leq' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  145 | auto leq(const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/action/predefined.hpp:165:6: error: an exception may be thrown in function 'within' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  165 | auto within(const T lower_bound, const T upper_bound) noexcept {
+      |      ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  504 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:504:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  508 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:508:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: declaration uses identifier '_T', which is a reserved identifier [bugprone-reserved-identifier,-warnings-as-errors]
+  512 |     template <typename _T>
+      |                        ^
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument.hpp:512:24: error: invalid case style for template parameter '_T' [readability-identifier-naming,-warnings-as-errors]
+note: this fix will not be applied because it overlaps with another fix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:25:7: error: class 'argument_base' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   25 | class argument_base {
+      |       ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:32:5: error: function 'is_positional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   32 |     virtual bool is_positional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:35:5: error: function 'is_optional' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   35 |     virtual bool is_optional() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:38:5: error: function 'name' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   38 |     virtual const argument_name& name() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:41:5: error: function 'help' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   41 |     virtual const std::string& help() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:44:5: error: function 'is_hidden' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   44 |     virtual bool is_hidden() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:47:5: error: function 'is_required' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   47 |     virtual bool is_required() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:50:5: error: function 'suppresses_arg_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   50 |     virtual bool suppresses_arg_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:53:5: error: function 'suppresses_group_checks' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   53 |     virtual bool suppresses_group_checks() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:56:5: error: function 'is_greedy' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   56 |     virtual bool is_greedy() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:61:5: error: function 'is_used' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   61 |     virtual bool is_used() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:64:5: error: function 'count' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   64 |     virtual std::size_t count() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:67:5: error: function 'has_value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   67 |     virtual bool has_value() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:70:5: error: function 'has_parsed_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   70 |     virtual bool has_parsed_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:73:5: error: function 'has_predefined_values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   73 |     virtual bool has_predefined_values() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:5: error: function 'help_builder' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:83:47: error: parameter 'verbose' is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+   83 |     virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+      |                                               ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:99:5: error: function 'nvalues_ordering' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+   99 |     virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:108:5: error: function 'value' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  108 |     virtual traits::argument_result_type<T> value() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_base.hpp:111:5: error: function 'values' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  111 |     virtual const std::vector<T>& values() const = 0;
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:199:44: error: invalid case style for private method 'create' [readability-identifier-naming,-warnings-as-errors]
+  199 |     static std::unique_ptr<argument_group> create(argument_parser& parser, std::string_view name) {
+      |                                            ^~~~~~
+      |                                            _create
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:210:31: error: an exception may be thrown in function '_format_arg_name' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  210 |     [[nodiscard]] std::string _format_arg_name(std::string_view arg_base_name) const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:217:30: error: initializer for member '_arguments' is redundant [readability-redundant-member-init,-warnings-as-errors]
+  217 |     arg_ptr_vec_t _arguments = {};
+      |                              ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:222:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  222 |     std::string _prefix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _prefix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:223:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  223 |     std::string _suffix = "";
+      |                 ^~~~~~~~~~~~
+      |                 _suffix
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_group.hpp:224:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+  224 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_name.hpp:156:31: error: an exception may be thrown in function 'str' which should not throw exceptions [bugprone-exception-escape,-warnings-as-errors]
+  156 |     [[nodiscard]] std::string str() const noexcept {
+      |                               ^
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:125:27: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  125 | void add_default_argument(const default_argument, argument_parser&) noexcept;
+      |                           ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:276:20: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  276 |         if (chr == this->_assign_char)
+      |                    ^~~~~~
+      |                    argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:283:50: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+  283 |         this->_primary_flag_prefix = std::string(this->_primary_flag_prefix_length, chr);
+      |                                                  ^~~~~~
+      |                                                  argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:711:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  711 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:712:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  712 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:802:61: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  802 |             std::cerr << "[argon::error] " << err.what() << std::endl
+      |                                                             ^~~~~~~~~
+      |                                                             '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:803:53: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  803 |                       << this->resolved_parser() << std::endl;
+      |                                                     ^~~~~~~~~
+      |                                                     '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:972:47: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  972 |             os << " (version unspecified)" << std::endl;
+      |                                               ^~~~~~~~~
+      |                                               '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:974:44: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+  974 |             os << ' ' << this->_version << std::endl;
+      |                                            ^~~~~~~~~
+      |                                            '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1033:47: error: initializer for member 'unknown_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1033 |         std::vector<std::string> unknown_args = {};
+      |                                               ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1209:56: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1209 |             if (const auto assign_pos = arg_value.find(this->_assign_char);
+      |                                                        ^~~~~~
+      |                                                        argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1246:26: error: do not use 'std::endl' with streams; use '\n' instead [performance-avoid-endl,-warnings-as-errors]
+ 1246 |                       << std::endl;
+      |                          ^~~~~~~~~
+      |                          '\n'
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1395:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1395 |             return std::string_view(tok.value).substr(this->_primary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1397:55: error: static member accessed through instance [readability-static-accessed-through-instance,-warnings-as-errors]
+ 1397 |             return std::string_view(tok.value).substr(this->_secondary_flag_prefix_length);
+      |                                                       ^~~~~~
+      |                                                       argon::argument_parser::
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1659:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1659 |     std::string _name = "";
+      |                 ^~~~~~~~~~
+      |                 _name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1660:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1660 |     std::string _full_name = ""; // Format: "<parent-parser-names>... <program-name>".
+      |                 ^~~~~~~~~~~~~~~
+      |                 _full_name
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1661:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1661 |     std::string _description = "";
+      |                 ^~~~~~~~~~~~~~~~~
+      |                 _description
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1662:17: error: redundant string initialization [readability-redundant-string-init,-warnings-as-errors]
+ 1662 |     std::string _version = "";
+      |                 ^~~~~~~~~~~~~
+      |                 _version
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1674:36: error: initializer for member '_positional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1674 |     arg_ptr_vec_t _positional_args = {};
+      |                                    ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1675:34: error: initializer for member '_optional_args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1675 |     arg_ptr_vec_t _optional_args = {};
+      |                                  ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1676:42: error: initializer for member '_argument_groups' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1676 |     arg_group_ptr_vec_t _argument_groups = {};
+      |                                          ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/argument_parser.hpp:1679:38: error: initializer for member '_subparsers' is redundant [readability-redundant-member-init,-warnings-as-errors]
+ 1679 |     arg_parser_ptr_vec_t _subparsers = {};
+      |                                      ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:54:24: error: initializer for member 'args' is redundant [readability-redundant-member-init,-warnings-as-errors]
+   54 |     arg_ptr_vec_t args = {};
+      |                        ^~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: error: performing an implicit widening conversion to type 'size_type' (aka 'unsigned long') of a multiplication performed in type 'int' [bugprone-implicit-widening-of-multiplication-result,-warnings-as-errors]
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: make conversion explicit to silence this warning
+   16 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~~~~~
+      |                                static_cast<size_type>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/help_builder.hpp:145:32: note: perform multiplication in a wider type
+  145 |                 << std::string(fmt.indent_width * 2, ' ')
+      |                                ^~~~~~~~~~~~~~~~
+      |                                static_cast<long>( )
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:111:37: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  111 |     friend constexpr range at_least(const count_type);
+      |                                     ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:112:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  112 |     friend constexpr range more_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:113:38: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  113 |     friend constexpr range less_than(const count_type);
+      |                                      ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:114:34: error: parameter 1 is const-qualified in the function declaration; const-qualification of parameters only has an effect in function definitions [readability-avoid-const-params-in-decls,-warnings-as-errors]
+  114 |     friend constexpr range up_to(const count_type);
+      |                                  ^~~~~
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:127:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  127 |     return range(n, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:135:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  135 |     return range(n + 1ull, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:143:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  143 |     return range(min_bound, n - 1ull);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:151:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  151 |     return range(min_bound, n);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/include/argon/nargs/range.hpp:158:12: error: avoid repeating the return type from the declaration; use a braced initializer list instead [modernize-return-braced-init-list,-warnings-as-errors]
+  158 |     return range(min_bound, max_bound);
+      |            ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:18:8: error: class 'argument_parser_test_fixture' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions,-warnings-as-errors]
+   18 | struct argument_parser_test_fixture {
+      |        ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:152:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  152 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(i)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:157:36: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  157 |             argument_token flag_tok{argument_token::t_flag_primary, init_arg_flag_primary(arg_idx)};
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                     .type=                          .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:163:48: error: use designated initializer list to initialize 'argument_token' [modernize-use-designated-initializers,-warnings-as-errors]
+  163 |             arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(arg_idx)});
+      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                 .type=                   .value=
+/home/spectral/coding/projects/cpp-argon/include/argon/detail/argument_token.hpp:18:1: note: aggregate type is defined here
+   18 | struct argument_token {
+      | ^
+/home/spectral/coding/projects/cpp-argon/tests/include/argument_parser_test_fixture.hpp:185:5: error: function 'required_argument_not_parsed_msg' should be marked [[nodiscard]] [modernize-use-nodiscard,-warnings-as-errors]
+  185 |     std::string required_argument_not_parsed_msg(const argument_name& arg_name) const {
+      |     ^
+      |     [[nodiscard]] 
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:35:32: error: initializer for member 'empty_str' is redundant [readability-redundant-member-init,-warnings-as-errors]
+   35 |     const std::string empty_str{};
+      |                                ^~
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:342:9: error: variable 'argc' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+  342 |     int argc;
+      |         ^   
+      |              = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:343:12: error: variable 'argv' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+  343 |     char** argv;
+      |            ^   
+      |                 = nullptr
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:356:56: error: redundant call to 'c_str' [readability-redundant-string-cstr,-warnings-as-errors]
+  356 |         argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total).c_str();
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                        init_arg_flag_primary(n_args_total)
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:357:56: error: redundant call to 'c_str' [readability-redundant-string-cstr,-warnings-as-errors]
+  357 |         argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total).c_str();
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                        init_arg_value(n_args_total)
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:502:9: error: variable 'argc' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+  502 |     int argc;
+      |         ^   
+      |              = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:503:12: error: variable 'argv' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+  503 |     char** argv;
+      |            ^   
+      |                 = nullptr
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:516:56: error: redundant call to 'c_str' [readability-redundant-string-cstr,-warnings-as-errors]
+  516 |         argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total).c_str();
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                        init_arg_flag_primary(n_args_total)
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:517:56: error: redundant call to 'c_str' [readability-redundant-string-cstr,-warnings-as-errors]
+  517 |         argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total).c_str();
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                        init_arg_value(n_args_total)
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:877:51: error: narrowing conversion from 'int' to signed type 'default_value_type' (aka 'short') is implementation-defined [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions,-warnings-as-errors]
+  877 |         const default_value_type fallback_value = 2 * static_cast<default_value_type>(i);
+      |                                                   ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:885:51: error: narrowing conversion from 'int' to signed type 'default_value_type' (aka 'short') is implementation-defined [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions,-warnings-as-errors]
+  885 |         const default_value_type fallback_value = 2 * static_cast<default_value_type>(i);
+      |                                                   ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:979:9: error: 'emplace_back' is called inside a loop; consider pre-allocating the container capacity before the loop [performance-inefficient-vector-operation,-warnings-as-errors]
+  978 |     for (std::size_t i = 0ull; i < n_positional_values; ++i)
+  979 |         positional_arg_values.emplace_back(std::format("positional_value_{}", i + 1ull));
+      |         ^
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1158:17: error: variable 'first_arg_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1158 |     std::size_t first_arg_count, second_arg_count, third_arg_count;
+      |                 ^              
+      |                                 = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1158:34: error: variable 'second_arg_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1158 |     std::size_t first_arg_count, second_arg_count, third_arg_count;
+      |                                  ^               
+      |                                                   = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1158:52: error: variable 'third_arg_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1158 |     std::size_t first_arg_count, second_arg_count, third_arg_count;
+      |                                                    ^              
+      |                                                                    = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1207:17: error: variable 'verbose_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1207 |     std::size_t verbose_count, quiet_count, debug_count;
+      |                 ^            
+      |                               = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1207:32: error: variable 'quiet_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1207 |     std::size_t verbose_count, quiet_count, debug_count;
+      |                                ^          
+      |                                            = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1207:45: error: variable 'debug_count' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1207 |     std::size_t verbose_count, quiet_count, debug_count;
+      |                                             ^          
+      |                                                         = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1699:17: error: variable 'used_arg_idx' is not initialized [cppcoreguidelines-init-variables,-warnings-as-errors]
+ 1699 |     std::size_t used_arg_idx;
+      |                 ^           
+      |                              = 0
+/home/spectral/coding/projects/cpp-argon/tests/source/test_argument_parser_parse_args.cpp:1962:39: error: escaped string literal can be written as a raw string literal [modernize-raw-string-literal,-warnings-as-errors]
+ 1962 |     std::vector<std::string> argv_vec{"C:\\Program Files\\App\\my_app.exe", "--help"};
+      |                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                       R"(C:\Program Files\App\my_app.exe)"
+38696 warnings generated.
+

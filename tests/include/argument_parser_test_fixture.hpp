@@ -25,6 +25,10 @@ struct argument_parser_test_fixture {
     using invalid_argument_value_type = int;
 
     argument_parser_test_fixture() = default;
+    argument_parser_test_fixture(const argument_parser_test_fixture&) = delete;
+    argument_parser_test_fixture& operator=(const argument_parser_test_fixture&) = delete;
+    argument_parser_test_fixture(argument_parser_test_fixture&&) = delete;
+    argument_parser_test_fixture& operator=(argument_parser_test_fixture&&) = delete;
     virtual ~argument_parser_test_fixture() = default;
 
     // test utility functions
@@ -149,18 +153,30 @@ struct argument_parser_test_fixture {
         arg_tokens.reserve(get_args_length(n_positional_args, n_optional_args));
 
         for (std::size_t i = 0ull; i < n_positional_args; ++i)
-            arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(i)});
+            arg_tokens.push_back(
+                argument_token{
+                    .type = argument_token::t_value, .value = init_arg_value(i), .args = {}
+                }
+            );
 
         for (std::size_t i = 0ull; i < n_optional_args; ++i) {
             const auto arg_idx = n_positional_args + i;
 
-            argument_token flag_tok{argument_token::t_flag_primary, init_arg_flag_primary(arg_idx)};
+            argument_token flag_tok{
+                .type = argument_token::t_flag_primary,
+                .value = init_arg_flag_primary(arg_idx),
+                .args = {}
+            };
             const auto opt_arg_it = this->sut._find_opt_arg(flag_tok);
             if (opt_arg_it != this->sut._optional_args.end())
                 flag_tok.args.emplace_back(*opt_arg_it);
 
             arg_tokens.push_back(std::move(flag_tok));
-            arg_tokens.push_back(argument_token{argument_token::t_value, init_arg_value(arg_idx)});
+            arg_tokens.push_back(
+                argument_token{
+                    .type = argument_token::t_value, .value = init_arg_value(arg_idx), .args = {}
+                }
+            );
         }
 
         return arg_tokens;
@@ -182,7 +198,7 @@ struct argument_parser_test_fixture {
     }
 
     // exception message builders
-    std::string required_argument_not_parsed_msg(const argument_name& arg_name) const {
+    [[nodiscard]] std::string required_argument_not_parsed_msg(const argument_name& arg_name) const {
         return std::format("No values parsed for a required argument [{}]", arg_name.str());
     }
 

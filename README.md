@@ -174,12 +174,34 @@ uv run python scripts/format.py --help
 
 #### C++ Linting
 
-Static analysis is configured via [.clang-tidy](.clang-tidy). Generate `compile_commands.json` and run `clang-tidy-20`:
+Static analysis is configured via [.clang-tidy](.clang-tidy) and run with `clang-tidy-20` / `run-clang-tidy-20`:
 
-```shell
-cmake -B build -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
-run-clang-tidy-20 -p build -clang-tidy-binary clang-tidy-20 -warnings-as-errors='*' -j "$(nproc)" -quiet
-```
+1. **Generate `compile_commands.json`**:
+
+   ```shell
+   cmake -B build \
+     -DBUILD_TESTS=ON \
+     -DBUILD_EXAMPLES=ON \
+     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+   ```
+
+2. **Run `run-clang-tidy-20` across the whole codebase** (matches CI):
+
+   ```shell
+   run-clang-tidy-20 -p build -warnings-as-errors='*' -j "$(nproc)" -quiet
+   ```
+
+3. **Check specific files** (pass a path or regex matching `.cpp` files in `compile_commands.json`; for header-only edits, pass a test or example `.cpp` that includes the header):
+
+   ```shell
+   run-clang-tidy-20 -p build -warnings-as-errors='*' -quiet tests/source/test_argument_name.cpp
+   ```
+
+4. **Auto-fix safe diagnostics** (without `-warnings-as-errors`):
+
+   ```shell
+   run-clang-tidy-20 -p build -fix -format -j "$(nproc)" -quiet
+   ```
 
 #### Python Formatting
 

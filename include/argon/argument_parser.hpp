@@ -122,7 +122,7 @@ enum class unknown_policy : std::uint8_t {
 
 namespace detail {
 
-void add_default_argument(const default_argument, argument_parser&) noexcept;
+void add_default_argument(default_argument, argument_parser&) noexcept;
 
 } // namespace detail
 
@@ -273,14 +273,14 @@ public:
         if (not std::isprint(static_cast<unsigned char>(chr)))
             throw invalid_configuration("The flag character must be a printable ASCII character!");
 
-        if (chr == this->_assign_char)
+        if (chr == _assign_char)
             throw invalid_configuration(
                 "The flag character cannot be the same as the assignment "
                 "character!"
             );
 
         this->_flag_char = chr;
-        this->_primary_flag_prefix = std::string(this->_primary_flag_prefix_length, chr);
+        this->_primary_flag_prefix = std::string(_primary_flag_prefix_length, chr);
         return *this;
     }
 
@@ -551,7 +551,7 @@ public:
     /// @param name Name of the group.
     /// @return Reference to the added argument group.
     argument_group& add_group(const std::string_view name) noexcept {
-        return *this->_argument_groups.emplace_back(argument_group::create(*this, name));
+        return *this->_argument_groups.emplace_back(argument_group::_create(*this, name));
     }
 
     /// @brief Retrieves an argument group by its name.
@@ -708,8 +708,7 @@ public:
             this->parse_args(argv_rng);
         }
         catch (const argon::argument_parser_exception& err) {
-            std::cerr << "[argon::error] " << err.what() << std::endl
-                      << this->resolved_parser() << std::endl;
+            std::cerr << "[argon::error] " << err.what() << '\n' << this->resolved_parser() << '\n';
             std::exit(EXIT_FAILURE);
         }
     }
@@ -799,8 +798,7 @@ public:
             return this->parse_known_args(argv_rng);
         }
         catch (const argon::argument_parser_exception& err) {
-            std::cerr << "[argon::error] " << err.what() << std::endl
-                      << this->resolved_parser() << std::endl;
+            std::cerr << "[argon::error] " << err.what() << '\n' << this->resolved_parser() << '\n';
             std::exit(EXIT_FAILURE);
         }
     }
@@ -969,9 +967,9 @@ public:
     void print_version(std::ostream& os = std::cout) const noexcept {
         os << this->_full_name;
         if (this->_version.empty())
-            os << " (version unspecified)" << std::endl;
+            os << " (version unspecified)" << '\n';
         else
-            os << ' ' << this->_version << std::endl;
+            os << ' ' << this->_version << '\n';
     }
 
     /// @brief Prints the argument parser's details to an output stream.
@@ -1030,7 +1028,7 @@ private:
         arg_ptr_t curr_arg;
         arg_ptr_vec_iter_t curr_pos_arg_it;
         const bool parse_known_only;
-        std::vector<std::string> unknown_args = {};
+        std::vector<std::string> unknown_args;
     };
 
     argument_parser(
@@ -1206,7 +1204,7 @@ private:
 
         // Split the token if it starts with a flag and contains the assignment character
         if (arg_value.starts_with(this->_flag_char)) {
-            if (const auto assign_pos = arg_value.find(this->_assign_char);
+            if (const auto assign_pos = arg_value.find(_assign_char);
                 assign_pos != std::string_view::npos) {
                 flag_str = arg_value.substr(0, assign_pos);
                 inline_value = arg_value.substr(assign_pos + 1);
@@ -1214,7 +1212,7 @@ private:
         }
 
         detail::argument_token tok{
-            .type = this->_deduce_token_type(flag_str), .value = std::string(flag_str)
+            .type = this->_deduce_token_type(flag_str), .value = std::string(flag_str), .args = {}
         };
 
         if (not tok.is_flag_token() or this->_validate_flag_token(tok)) {
@@ -1223,7 +1221,8 @@ private:
                 toks.emplace_back(
                     detail::argument_token{
                         .type = detail::argument_token::t_value,
-                        .value = std::string(inline_value.value())
+                        .value = std::string(inline_value.value()),
+                        .args = {}
                     }
                 );
             }
@@ -1243,7 +1242,7 @@ private:
             throw parsing_failure::unknown_argument(arg_value);
         case unknown_policy::warn:
             std::cerr << "[argon::warning] Unknown argument '" << arg_value << "' will be ignored."
-                      << std::endl;
+                      << '\n';
             [[fallthrough]];
         case unknown_policy::ignore:
             return;
@@ -1392,9 +1391,9 @@ private:
     ) const noexcept {
         switch (tok.type) {
         case detail::argument_token::t_flag_primary:
-            return std::string_view(tok.value).substr(this->_primary_flag_prefix_length);
+            return std::string_view(tok.value).substr(_primary_flag_prefix_length);
         case detail::argument_token::t_flag_secondary:
-            return std::string_view(tok.value).substr(this->_secondary_flag_prefix_length);
+            return std::string_view(tok.value).substr(_secondary_flag_prefix_length);
         default:
             return tok.value;
         }
@@ -1656,10 +1655,10 @@ private:
 
     // --- attributes ---
 
-    std::string _name = "";
-    std::string _full_name = ""; // Format: "<parent-parser-names>... <program-name>".
-    std::string _description = "";
-    std::string _version = "";
+    std::string _name;
+    std::string _full_name; // Format: "<parent-parser-names>... <program-name>".
+    std::string _description;
+    std::string _version;
 
     unknown_policy _unknown_policy = unknown_policy::fail;
 
@@ -1671,12 +1670,12 @@ private:
     // --- parsing cfg & state ---
 
     name_resolution _name_res = name_resolution::unresolved;
-    arg_ptr_vec_t _positional_args = {};
-    arg_ptr_vec_t _optional_args = {};
-    arg_group_ptr_vec_t _argument_groups = {};
+    arg_ptr_vec_t _positional_args;
+    arg_ptr_vec_t _optional_args;
+    arg_group_ptr_vec_t _argument_groups;
     argument_group& _gr_positional_args;
     argument_group& _gr_optional_args;
-    arg_parser_ptr_vec_t _subparsers = {};
+    arg_parser_ptr_vec_t _subparsers;
 
     // --- cfg flags ---
 

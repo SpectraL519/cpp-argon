@@ -153,7 +153,7 @@ public:
     }
 
     /// @brief Get a string representation of the argument_name.
-    [[nodiscard]] std::string str() const noexcept {
+    [[nodiscard]] std::string str() const {
         const std::string fc(
             static_cast<std::size_t>(this->_flag_char != flag_char_sentinel), this->_flag_char
         );

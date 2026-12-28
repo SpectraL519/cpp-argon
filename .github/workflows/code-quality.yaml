@@ -92,7 +92,6 @@ jobs:
         run: |
           run-clang-tidy-20 \
             -p build_lint \
-            -clang-tidy-binary clang-tidy-20 \
             -warnings-as-errors='*' \
             -j "$(nproc)" \
             -quiet

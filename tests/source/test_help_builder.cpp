@@ -15,7 +15,7 @@ namespace {
 
 const std::string arg_name = "test-arg";
 const std::string help_msg = "test-arg help message";
-const std::string empty_msg = "";
+const std::string empty_msg;
 
 constexpr argon::format_config default_fmt{.indent_width = 2u, .max_line_width = 0ull};
 constexpr std::size_t align_to = 15ull;
@@ -159,13 +159,13 @@ TEST_CASE("build should fall back to verbose multiline output if string is too w
 
     expected
         << "\n"
-        << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+        << std::string(narrow_fmt.indent_width * 2ull, ' ') << "- "
         << std::setw(static_cast<int>(max_param_len)) << std::left << param1_name << " = "
         << param1_value;
 
     expected
         << "\n"
-        << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+        << std::string(narrow_fmt.indent_width * 2ull, ' ') << "- "
         << std::setw(static_cast<int>(max_param_len)) << std::left << param2_name << " = "
         << param2_value;
 
@@ -178,8 +178,8 @@ TEST_CASE(
     constexpr argon::format_config styled_fmt{
         .indent_width = 2u,
         .max_line_width = 45ull,
-        .base_style = {.fg = {{180, 180, 180}}},
-        .arg_style = {.fg = {{100, 220, 255}}, .bold = true},
+        .base_style = {.fg = {{.r = 180, .g = 180, .b = 180}}},
+        .arg_style = {.fg = {{.r = 100, .g = 220, .b = 255}}, .bold = true},
         .param_style = {.italic = true}
     };
 
@@ -228,7 +228,7 @@ TEST_CASE(
             + argon::detail::apply_style(arg_name, styled_fmt.arg_style)
             + argon::detail::apply_style(" : ", styled_fmt.base_style)
             + argon::detail::apply_style(help_msg, styled_fmt.base_style) + "\n"
-            + std::string(styled_fmt.indent_width * 2, ' ')
+            + std::string(styled_fmt.indent_width * 2ull, ' ')
             + argon::detail::apply_style("- ", styled_fmt.base_style)
             + argon::detail::apply_style("default", styled_fmt.param_style)
             + argon::detail::apply_style(" = ", styled_fmt.base_style)

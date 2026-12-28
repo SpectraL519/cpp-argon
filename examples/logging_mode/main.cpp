@@ -1,9 +1,11 @@
 #include <argon/argument_parser.hpp>
 
-enum class logging_mode : uint16_t { quiet, normal, verbose };
+#include <cstdint>
+
+enum class logging_mode : std::uint8_t { quiet, normal, verbose };
 
 std::istream& operator>>(std::istream& is, logging_mode& mode) {
-    char mode_value;
+    char mode_value = 0;
     is >> mode_value;
 
     switch (mode_value) {
@@ -28,19 +30,19 @@ std::istream& operator>>(std::istream& is, logging_mode& mode) {
 void print_welcome_message(const logging_mode mode) {
     switch (mode) {
     case logging_mode::quiet:
-        std::cout << "Hi!" << std::endl;
+        std::cout << "Hi!" << '\n';
         break;
 
     case logging_mode::normal:
-        std::cout << "Welcome to CPP-ARGON demo: logging-mode!" << std::endl;
+        std::cout << "Welcome to CPP-ARGON demo: logging-mode!" << '\n';
         break;
 
     case logging_mode::verbose:
         std::cout
-            << "Welcome to the CPP-ARGON demo project: logging-mode!" << std::endl
+            << "Welcome to the CPP-ARGON demo project: logging-mode!" << '\n'
             << "This project demostrates how to use the "
                "argon::argument_parser class with custom types (like enums)"
-            << std::endl;
+            << '\n';
         break;
     }
 }

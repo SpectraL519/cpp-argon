@@ -35,17 +35,17 @@ int main(int argc, char** argv) {
 
     if (parser.has_value("file")) {
         std::ofstream out(parser.value("file"));
-        out << msg << std::endl;
-        std::cout << "Message written to file: " << parser.value("file") << std::endl;
+        out << msg << '\n';
+        std::cout << "Message written to file: " << parser.value("file") << '\n';
     }
     else if (parser.value<bool>("console")) {
-        std::cout << msg << std::endl;
+        std::cout << msg << '\n';
     }
     else if (parser.value<bool>("silent")) {
         // do nothing
     }
     else {
-        std::cout << "No output mode selected!" << std::endl;
+        std::cout << "No output mode selected!" << '\n';
         return 1;
     }
 

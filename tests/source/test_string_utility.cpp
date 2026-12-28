@@ -30,7 +30,7 @@ TEST_CASE("as_string should convert the given writable object to string") {
     int value = 5;
     CHECK_EQ(as_string(value), std::to_string(value));
 
-    dummy_writable dw{3, 14};
+    dummy_writable dw{.x = 3, .y = 14};
     std::ostringstream dw_oss;
     dw_oss << dw;
     CHECK_EQ(as_string(dw), dw_oss.str());
