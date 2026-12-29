@@ -1162,7 +1162,9 @@ private:
                 )
             );
 
-        return {.active_parser = state.active_parser, .unknown_args = std::move(state.unknown_args)};
+        return {
+            .active_parser = state.active_parser, .unknown_args = std::move(state.unknown_args)
+        };
     }
 
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
