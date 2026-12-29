@@ -1,0 +1,13 @@
+{
+  "tools": {
+    "core": [
+      "read_file",
+      "glob",
+      "grep_search",
+      "run_shell_command(gh pr view)",
+      "run_shell_command(gh pr diff)",
+      "run_shell_command(gh pr review)",
+      "run_shell_command(gh api)"
+    ]
+  }
+}

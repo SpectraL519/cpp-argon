@@ -1,0 +1,48 @@
+name: Gemini PR Review
+
+on:
+  pull_request:
+    branches:
+      - master
+      - cpp-argon-v*
+    types: [opened, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  review:
+    name: Review pull request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Skip external fork PRs where repository secrets are unavailable
+    if: github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run Gemini PR review
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: |
+            You are reviewing PR #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+
+            1. Read `AGENTS.md`, `.agents/skills/cpp-guidelines/SKILL.md`, and any relevant files in `.agents/skills/cpp-guidelines/references/`.
+            2. Inspect the PR metadata and diff using `gh pr view ${{ github.event.pull_request.number }}` and `gh pr diff ${{ github.event.pull_request.number }}`.
+            3. Review the changes strictly against the project's C++20 guidelines, naming conventions, strict `noexcept`/error contracts, performance/API rules, Doxygen/docs parity, and `doctest` coverage.
+            4. Post a concise, actionable review using `gh pr review ${{ github.event.pull_request.number }} --comment --body "..."` focusing only on real bugs, guideline violations, edge cases, or missing tests (skip formatting handled by `clang-format-20`).
+            5. Never approve, merge, or modify files/branches.
