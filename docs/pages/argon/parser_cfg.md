@@ -87,6 +87,16 @@ Each `*_style` member is an `argon::text_style` supporting:
 - `fg` / `bg`: Optional 24-bit RGB colors (`std::optional<argon::rgb_color>`).
 - `bold`, `italic`, `underline`, `dim`: Boolean text decoration flags.
 
+**Example rendered help output:**
+
+<div class="highlight"><pre><span></span><code><span id="__span-help-1"><span style="color: var(--argon-help-header); font-weight: bold;">Program: app v1.0.0</span></span>
+<span id="__span-help-2">&nbsp;</span>
+<span id="__span-help-3">    <span style="color: var(--argon-help-base);">An example application</span></span>
+<span id="__span-help-4">&nbsp;</span>
+<span id="__span-help-5"><span style="color: var(--argon-help-header); font-weight: bold;">Optional Arguments:</span></span>
+<span id="__span-help-6">&nbsp;</span>
+<span id="__span-help-7">    <span style="color: var(--argon-help-arg); font-weight: bold;">--help, -h</span> <span style="color: var(--argon-help-base);">: Display the help message</span> <span style="color: var(--argon-help-base);">(</span><span style="color: var(--argon-help-param); font-style: italic; opacity: 0.7;">nargs: 0</span><span style="color: var(--argon-help-base);">)</span></span></code></pre></div>
+
 > [!NOTE]
 >
 > - Setting `max_line_width` to `0` disables automatic text wrapping entirely.
@@ -189,3 +199,32 @@ parser.parse_args(cli_args);
 // parser.count("verbose") == 3
 // parser.values("tag") == {"release", "v5"}
 ```
+
+---
+
+## Post-Parsing Handlers
+
+You can attach a callback to any `argument_parser` (including [subparsers](subparsers.md)) using `.handler()`, which accepts an `argon::argument_parser::handler_type` (`std::function<void(argon::argument_parser&)>`):
+
+```cpp
+argon::argument_parser parser("app");
+
+auto& build = parser.add_subparser("build");
+build.add_flag("release", "r");
+build.handler([](argon::argument_parser& p) {
+    if (p.value<bool>("release"))
+        std::cout << "Building in release mode...\n";
+    else
+        std::cout << "Building in debug mode...\n";
+});
+
+parser.try_parse_args(argc, argv); // automatically invokes `build`'s handler if selected
+```
+
+> [!NOTE]
+>
+> - Both `parse_args()` / `try_parse_args()` and `parse_known_args()` / `try_parse_known_args()` automatically invoke the handler once parsing and validation succeed.
+> - Only the handler of the **deepest invoked parser** from the current parsing pass (`resolved_parser()`) is executed.
+> - If a subparser is invoked and has no handler configured, its parent parser's handler is **not** called.
+> - In `try_parse_args()` and `try_parse_known_args()`, the handler runs **outside** the internal `try`/`catch` block—so any exceptions thrown by your handler (including `argon::argument_parser_exception`) propagate normally to the caller instead of triggering a CLI error exit.
+> - Calling `reset()` preserves configured handlers. Passing `nullptr` to `handler()` clears an existing handler.
