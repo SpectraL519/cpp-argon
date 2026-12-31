@@ -4,7 +4,6 @@
 #include "utility.hpp"
 
 using namespace argon_testing;
-using argon::argument;
 using argon::argument_parser;
 using argon::default_argument;
 using argon::invalid_configuration;
@@ -21,7 +20,7 @@ struct test_argument_parser_args_cfg : public argument_parser_test_fixture {
     const std::string primary_name_2 = "primary_name_2";
     const std::string secondary_name_2 = "s2";
 
-    const std::string invalid_name_empty = "";
+    const std::string invalid_name_empty;
     const std::string invalid_name_whitespace = "invalid name";
     const std::string invalid_name_flag_prefix = "-invalid";
     const std::string invalid_name_digit = "1invalid";

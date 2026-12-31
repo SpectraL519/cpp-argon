@@ -7,12 +7,12 @@
 void convert_to_binary(const std::vector<std::size_t>& numbers) {
     constexpr std::size_t nbits = sizeof(std::size_t) * 8;
     for (const auto n : numbers)
-        std::cout << n << " = (" << std::bitset<nbits>(n) << ")_2" << std::endl;
+        std::cout << n << " = (" << std::bitset<nbits>(n) << ")_2" << '\n';
 }
 
 void convert_to_decimal(const std::vector<std::size_t>& numbers) {
     for (const auto n : numbers)
-        std::cout << n << " = (" << n << ")_10" << std::endl;
+        std::cout << n << " = (" << n << ")_10" << '\n';
 }
 
 void convert_to_hex(const std::vector<std::size_t>& numbers) {
@@ -20,7 +20,7 @@ void convert_to_hex(const std::vector<std::size_t>& numbers) {
     ss << std::hex;
     for (const auto n : numbers) {
         ss << n;
-        std::cout << n << " = (" << ss.str() << ")_16" << std::endl;
+        std::cout << n << " = (" << ss.str() << ")_16" << '\n';
         ss.str(std::string());
     }
 }

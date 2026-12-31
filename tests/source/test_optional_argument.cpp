@@ -30,7 +30,7 @@ using sut_value_type = int;
 using invalid_value_type = double;
 using sut_type = optional_argument<sut_value_type>;
 
-const std::string empty_str = "";
+const std::string empty_str;
 const std::string invalid_value_str = "invalid_value";
 
 constexpr sut_value_type arbitrary_value = 1;
@@ -47,7 +47,7 @@ const range non_default_range = range{1ull, choices.size()};
 TEST_CASE_FIXTURE(argument_test_fixture, "name() should return the proper argument_name instance") {
     SUBCASE("initialized with the primary name only") {
         const auto sut = sut_type(arg_name_primary);
-        const auto name = sut.name();
+        const auto& name = sut.name();
 
         CHECK(name.match(primary_name));
         CHECK_FALSE(name.match(secondary_name));
@@ -55,7 +55,7 @@ TEST_CASE_FIXTURE(argument_test_fixture, "name() should return the proper argume
 
     SUBCASE("initialized with the primary and secondary names") {
         const auto sut = sut_type(arg_name);
-        const auto name = sut.name();
+        const auto& name = sut.name();
 
         CHECK(name.match(primary_name));
         CHECK(name.match(secondary_name));
@@ -360,7 +360,7 @@ TEST_CASE_FIXTURE(
     mark_used(sut); // trigger the on-flag action
 
     REQUIRE(sut.has_parsed_values());
-    CHECK_EQ(sut.values(), (std::vector<sut_value_type>{10, 20, 30}));
+    CHECK_EQ(sut.values(), std::vector<sut_value_type>{10, 20, 30});
 }
 
 TEST_CASE_FIXTURE(
@@ -686,7 +686,7 @@ TEST_CASE_FIXTURE(
 
     SUBCASE("observe action") {
         const auto is_power_of_two = [](const sut_value_type n) {
-            if (not ((n > 0) and (n & (n - 1)) == 0)) {
+            if (n <= 0 or (n & (n - 1)) != 0) {
                 throw std::runtime_error(std::format("Value `{}` is not a power of 2", n));
             }
         };
@@ -714,8 +714,9 @@ TEST_CASE_FIXTURE(
 
     SUBCASE("multiple mixed actions execute sequentially") {
         sut_value_type capture = 0;
-        sut.actions<argon::action::on_flag>([&]() { capture = 100; }
-        ) // Only executes on flag parsing.actions
+        sut.actions<argon::action::on_flag>([&]() {
+               capture = 100;
+           }) // Only executes on flag parsing.actions
             .actions(
                 [&](const sut_value_type& v) { capture += v; },
                 [](sut_value_type& v) { v += 1; },

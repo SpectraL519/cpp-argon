@@ -76,20 +76,24 @@ struct type_error : public argument_parser_exception {
     static type_error invalid_value_type(
         const argument_name& arg_name, const std::type_info& value_type
     ) noexcept {
-        return type_error(std::format(
-            "Invalid value type specified for argument [{}] = {}.",
-            arg_name.str(),
-            value_type.name()
-        ));
+        return type_error(
+            std::format(
+                "Invalid value type specified for argument [{}] = {}.",
+                arg_name.str(),
+                value_type.name()
+            )
+        );
     }
 
     template <typename InvalidType>
     static type_error invalid_value_type(const argument_name& arg_name) noexcept {
-        return type_error(std::format(
-            "Invalid value type specified for argument [{}] = {}.",
-            arg_name.str(),
-            util::demangled_type_name<InvalidType>()
-        ));
+        return type_error(
+            std::format(
+                "Invalid value type specified for argument [{}] = {}.",
+                arg_name.str(),
+                util::demangled_type_name<InvalidType>()
+            )
+        );
     }
 };
 

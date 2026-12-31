@@ -14,7 +14,7 @@
 #include "argon/traits.hpp"
 #include "argon/types.hpp"
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
 
 namespace argon_testing {
 struct argument_test_fixture;
@@ -167,9 +167,11 @@ public:
     /// @throws argon::invalid_configuration if the argument is configured to be required.
     argument& suppress_arg_checks(const bool value = true) {
         if (value and this->_required)
-            throw invalid_configuration(std::format(
-                "A required argument [{}] cannot suppress argument checks!", this->_name.str()
-            ));
+            throw invalid_configuration(
+                std::format(
+                    "A required argument [{}] cannot suppress argument checks!", this->_name.str()
+                )
+            );
 
         this->_suppress_arg_checks = value;
         return *this;
@@ -181,9 +183,12 @@ public:
     /// @throws argon::invalid_configuration if the argument is configured to be required.
     argument& suppress_group_checks(const bool value = true) {
         if (value and this->_required)
-            throw invalid_configuration(std::format(
-                "A required argument [{}] cannot suppress argument group checks!", this->_name.str()
-            ));
+            throw invalid_configuration(
+                std::format(
+                    "A required argument [{}] cannot suppress argument group checks!",
+                    this->_name.str()
+                )
+            );
 
         this->_suppress_group_checks = value;
         return *this;
@@ -488,7 +493,7 @@ public:
         return this->_values_impl();
     }
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
     friend struct ::argon_testing::argument_test_fixture;
 #endif
 
@@ -496,17 +501,17 @@ private:
     using value_action_type = action::util::value_action_variant_type<T>;
     using state_action_type = action::util::state_callable_type;
 
-    template <typename _T>
-    using value_arg_specific_type =
-        std::conditional_t<traits::c_is_none<value_type>, none_type, _T>;
+    template <typename MemberT>
+    using value_arg_only_type =
+        std::conditional_t<traits::c_is_none<value_type>, none_type, MemberT>;
 
-    template <typename _T>
-    using positional_specific_type =
-        std::conditional_t<type == argument_type::positional, _T, none_type>;
+    template <typename MemberT>
+    using positional_only_type =
+        std::conditional_t<type == argument_type::positional, MemberT, none_type>;
 
-    template <typename _T>
-    using optional_specific_type =
-        std::conditional_t<type == argument_type::optional, _T, none_type>;
+    template <typename MemberT>
+    using optional_only_type =
+        std::conditional_t<type == argument_type::optional, MemberT, none_type>;
 
     void reset() noexcept override {
         this->_values.clear();
@@ -644,9 +649,11 @@ private:
         if constexpr (type == argument_type::optional) {
             if (this->is_used() and this->_last_flag_sign) {
                 if (this->_implicit_values.empty())
-                    throw(std::logic_error(std::format(
-                        "No implicit values specified for argument '{}'.", this->_name.str()
-                    )));
+                    throw(std::logic_error(
+                        std::format(
+                            "No implicit values specified for argument '{}'.", this->_name.str()
+                        )
+                    ));
 
                 return this->_implicit_values;
             }
@@ -674,11 +681,13 @@ private:
     bool _set_value_impl(const std::string& str_value)
     requires(traits::c_is_none<value_type>)
     {
-        throw parsing_failure(std::format(
-            "Cannot set values for a none-type argument '{}' (value: '{}')",
-            this->_name.str(),
-            str_value
-        ));
+        throw parsing_failure(
+            std::format(
+                "Cannot set values for a none-type argument '{}' (value: '{}')",
+                this->_name.str(),
+                str_value
+            )
+        );
     }
 
     bool _set_value_impl(const std::string& str_value)
@@ -692,10 +701,12 @@ private:
             value = value_type(str_value);
         }
         else {
-            if (not (std::istringstream(str_value) >> value))
-                throw parsing_failure(std::format(
-                    "Cannot parse value `{}` for argument [{}].", str_value, this->_name.str()
-                ));
+            if (not(std::istringstream(str_value) >> value))
+                throw parsing_failure(
+                    std::format(
+                        "Cannot parse value `{}` for argument [{}].", str_value, this->_name.str()
+                    )
+                );
         }
 
         if (not this->_is_valid_choice(value)) {
@@ -717,19 +728,23 @@ private:
                     );
                 }
 
-                throw parsing_failure(std::format(
-                    "Value `{}` is not a valid choice for argument [{}]. Valid choices are: {}",
-                    str_value,
-                    this->_name.str(),
-                    choices_str
-                ));
+                throw parsing_failure(
+                    std::format(
+                        "Value `{}` is not a valid choice for argument [{}]. Valid choices are: {}",
+                        str_value,
+                        this->_name.str(),
+                        choices_str
+                    )
+                );
             }
             else {
-                throw parsing_failure(std::format(
-                    "Value `{}` is not a valid choice for argument [{}].",
-                    str_value,
-                    this->_name.str()
-                ));
+                throw parsing_failure(
+                    std::format(
+                        "Value `{}` is not a valid choice for argument [{}].",
+                        str_value,
+                        this->_name.str()
+                    )
+                );
             }
         }
 
@@ -797,13 +812,13 @@ private:
     std::string _help_msg;
 
     nargs::range _nargs_range;
-    [[no_unique_address]] value_arg_specific_type<std::vector<value_type>> _default_values;
-    [[no_unique_address]] value_arg_specific_type<optional_specific_type<std::vector<value_type>>>
+    [[no_unique_address]] value_arg_only_type<std::vector<value_type>> _default_values;
+    [[no_unique_address]] value_arg_only_type<optional_only_type<std::vector<value_type>>>
         _implicit_values;
-    [[no_unique_address]] value_arg_specific_type<std::vector<value_type>> _choices;
-    [[no_unique_address]] value_arg_specific_type<std::vector<value_action_type>> _value_actions;
-    [[no_unique_address]] optional_specific_type<std::vector<state_action_type>> _state_actions;
-    [[no_unique_address]] optional_specific_type<std::vector<state_action_type>> _neg_state_actions;
+    [[no_unique_address]] value_arg_only_type<std::vector<value_type>> _choices;
+    [[no_unique_address]] value_arg_only_type<std::vector<value_action_type>> _value_actions;
+    [[no_unique_address]] optional_only_type<std::vector<state_action_type>> _state_actions;
+    [[no_unique_address]] optional_only_type<std::vector<state_action_type>> _neg_state_actions;
 
     bool _required : 1;
     bool _suppress_arg_checks : 1 = false;
@@ -816,7 +831,7 @@ private:
         false; // Tracks the sign of the last flag used (true for positive, false for negative).
     bool _ignore_predefined : 1 = false;
 
-    [[no_unique_address]] optional_specific_type<std::size_t> _count;
+    [[no_unique_address]] optional_only_type<std::size_t> _count;
     [[no_unique_address]] std::size_t _parsed_nvalues = 0ull;
     std::vector<value_type> _values;
 
