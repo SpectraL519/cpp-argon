@@ -2,10 +2,10 @@
 
 int main(int argc, char* argv[]) {
     constexpr argon::format_config help_fmt{
-        .base_style = {.fg = {{190, 195, 200}}},
-        .header_style = {.fg = {{95, 175, 115}}, .bold = true},
-        .arg_style = {.fg = {{45, 135, 140}}, .bold = true},
-        .param_style = {.fg = {{140, 155, 165}}, .italic = true, .dim = true}
+        .base_style = {.fg = {{.r = 190, .g = 195, .b = 200}}},
+        .header_style = {.fg = {{.r = 95, .g = 175, .b = 115}}, .bold = true},
+        .arg_style = {.fg = {{.r = 45, .g = 135, .b = 140}}, .bold = true},
+        .param_style = {.fg = {{.r = 140, .g = 155, .b = 165}}, .italic = true, .dim = true}
     };
 
     // top-level git parser
@@ -23,7 +23,7 @@ int main(int argc, char* argv[]) {
             .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
                 std::cout << "Initializing " << (p.is_used("bare") ? "bare " : "") << "repository.."
-                          << std::endl;
+                          << '\n';
             });
     init.add_optional_argument<argon::none_type>("bare").help("Create a bare repository");
 
@@ -39,14 +39,14 @@ int main(int argc, char* argv[]) {
                     std::cout << "Updating index at matching pathspec";
                     if (not pathspec.empty())
                         std::cout << " from paths: " << argon::util::join(pathspec);
-                    std::cout << std::endl;
+                    std::cout << '\n';
                 }
                 else if (not pathspec.empty()) {
-                    std::cout << "Adding files from pathspec: " << argon::util::join(pathspec)
-                              << std::endl;
+                    std::cout
+                        << "Adding files from pathspec: " << argon::util::join(pathspec) << '\n';
                 }
                 else {
-                    std::cout << "No pathspec specified. Nothing to add." << std::endl;
+                    std::cout << "No pathspec specified. Nothing to add." << '\n';
                 }
             });
     auto& add_pathspec_args = add.add_group("Pathspec Arguments").required();
@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
                 if (p.value<bool>("amend"))
                     std::cout << " (amending last commit)";
 
-                std::cout << std::endl;
+                std::cout << '\n';
             });
     commit.add_optional_argument("message", "m")
         .nargs(1)
@@ -106,7 +106,7 @@ int main(int argc, char* argv[]) {
             .formatting(help_fmt)
             .handler([](argon::argument_parser& p) {
                 std::cout << "Pushing branch " << p.value("branch") << " to " << p.value("remote")
-                          << std::endl;
+                          << '\n';
             });
     push.add_positional_argument("remote").required(false).default_values("origin").help(
         "Remote repository (e.g. origin)"

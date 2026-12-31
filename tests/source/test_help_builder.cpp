@@ -15,7 +15,7 @@ namespace {
 
 const std::string arg_name = "test-arg";
 const std::string help_msg = "test-arg help message";
-const std::string empty_msg = "";
+const std::string empty_msg;
 
 constexpr argon::format_config default_fmt{.indent_width = 2u, .max_line_width = 0ull};
 constexpr std::size_t align_to = 15ull;
@@ -159,20 +159,21 @@ TEST_CASE("build should fall back to verbose multiline output if string is too w
 
     expected
         << "\n"
-        << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+        << std::string(narrow_fmt.indent_width * 2ull, ' ') << "- "
         << std::setw(static_cast<int>(max_param_len)) << std::left << param1_name << " = "
         << param1_value;
 
     expected
         << "\n"
-        << std::string(narrow_fmt.indent_width * 2, ' ') << "- "
+        << std::string(narrow_fmt.indent_width * 2ull, ' ') << "- "
         << std::setw(static_cast<int>(max_param_len)) << std::left << param2_name << " = "
         << param2_value;
 
     CHECK_EQ(sut.build(narrow_fmt), expected.str());
 }
 
-TEST_CASE("build_base and build should apply arg, base, and param styles without breaking alignment"
+TEST_CASE(
+    "build_base and build should apply arg, base, and param styles without breaking alignment"
 ) {
     constexpr argon::format_config styled_fmt{
         .indent_width = 2u,
@@ -227,7 +228,7 @@ TEST_CASE("build_base and build should apply arg, base, and param styles without
             + argon::detail::apply_style(arg_name, styled_fmt.arg_style)
             + argon::detail::apply_style(" : ", styled_fmt.base_style)
             + argon::detail::apply_style(help_msg, styled_fmt.base_style) + "\n"
-            + std::string(styled_fmt.indent_width * 2, ' ')
+            + std::string(styled_fmt.indent_width * 2ull, ' ')
             + argon::detail::apply_style("- ", styled_fmt.base_style)
             + argon::detail::apply_style("default", styled_fmt.param_style)
             + argon::detail::apply_style(" = ", styled_fmt.base_style)

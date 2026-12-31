@@ -60,17 +60,22 @@ struct argument_test_fixture {
     }
 
     template <argument_type ArgT, c_argument_value_type T>
-    [[nodiscard]] help_builder get_help_builder(const argument<ArgT, T>& arg, const bool verbose)
-        const {
+    [[nodiscard]] help_builder get_help_builder(
+        const argument<ArgT, T>& arg, const bool verbose
+    ) const {
         return arg.help_builder(verbose);
     }
 
     // exception message builders
-    std::string invalid_value_msg(const argument_name& arg_name, const std::string& value) const {
+    [[nodiscard]] std::string invalid_value_msg(
+        const argument_name& arg_name, const std::string& value
+    ) const {
         return std::format("Cannot parse value `{}` for argument [{}].", value, arg_name.str());
     }
 
-    std::string invalid_choice_msg(const argument_name& arg_name, const std::string& value) const {
+    [[nodiscard]] std::string invalid_choice_msg(
+        const argument_name& arg_name, const std::string& value
+    ) const {
         return std::format(
             "Value `{}` is not a valid choice for argument [{}].", value, arg_name.str()
         );

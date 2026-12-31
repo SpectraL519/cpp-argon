@@ -22,7 +22,7 @@ int main(int argc, char* argv[]) {
     const std::vector<int>& exponent_values = parser.values<int>("exponent");
 
     for (const int exponent : exponent_values) {
-        std::cout << base << " ^ " << exponent << " = " << std::pow(base, exponent) << std::endl;
+        std::cout << base << " ^ " << exponent << " = " << std::pow(base, exponent) << '\n';
     }
 
     return 0;

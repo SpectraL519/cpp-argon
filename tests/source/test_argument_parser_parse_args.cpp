@@ -32,7 +32,7 @@ struct test_argument_parser_parse_args : public argument_parser_test_fixture {
 
     const char flag_char = '-';
 
-    const std::string empty_str{};
+    const std::string empty_str;
 };
 
 // _tokenize
@@ -339,8 +339,8 @@ TEST_CASE_FIXTURE(
     const auto required_arg_name = init_arg_name(n_args_total);
     sut.add_optional_argument(required_arg_name.primary(), required_arg_name.secondary()).required();
 
-    int argc;
-    char** argv;
+    int argc = 0;
+    char** argv = nullptr;
 
     SUBCASE("all arguments have values") {
         const auto n_optional_args_curr = n_optional_args + 1ull;
@@ -353,8 +353,8 @@ TEST_CASE_FIXTURE(
         argc = get_argc(n_positional_args, n_optional_args_curr);
 
         auto argv_vec = init_argv_vec(n_positional_args, n_optional_args_curr);
-        argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total).c_str();
-        argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total).c_str();
+        argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total);
+        argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total);
 
         argv = to_char_2d_array(argv_vec);
     }
@@ -499,8 +499,8 @@ TEST_CASE_FIXTURE(
     const auto required_arg_name = init_arg_name(n_args_total);
     sut.add_optional_argument(required_arg_name.primary(), required_arg_name.secondary()).required();
 
-    int argc;
-    char** argv;
+    int argc = 0;
+    char** argv = nullptr;
 
     SUBCASE("all arguments have values") {
         const auto n_optional_args_curr = n_optional_args + 1ull;
@@ -513,8 +513,8 @@ TEST_CASE_FIXTURE(
         argc = get_argc(n_positional_args, n_optional_args_curr);
 
         auto argv_vec = init_argv_vec(n_positional_args, n_optional_args_curr);
-        argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total).c_str();
-        argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total).c_str();
+        argv_vec[static_cast<std::size_t>(argc - 2)] = init_arg_flag_primary(n_args_total);
+        argv_vec[static_cast<std::size_t>(argc - 1)] = init_arg_value(n_args_total);
 
         argv = to_char_2d_array(argv_vec);
     }
@@ -874,7 +874,7 @@ TEST_CASE_FIXTURE(
     add_arguments<value_type>(n_positional_args, n_optional_args);
 
     for (std::size_t i = 0ull; i < n_positional_args; ++i) {
-        const default_value_type fallback_value = 2 * static_cast<default_value_type>(i);
+        const auto fallback_value = static_cast<default_value_type>(2 * i);
         CHECK_EQ(
             sut.value_or<value_type>(init_arg_name_primary(i), fallback_value), fallback_value
         );
@@ -882,7 +882,7 @@ TEST_CASE_FIXTURE(
 
     for (std::size_t i = first_opt_arg_idx; i < n_args_total; ++i) {
         const auto arg_name = init_arg_name(i);
-        const default_value_type fallback_value = 2 * static_cast<default_value_type>(i);
+        const auto fallback_value = static_cast<default_value_type>(2 * i);
 
         CHECK_EQ(sut.value_or<value_type>(arg_name.primary(), fallback_value), fallback_value);
         CHECK_EQ(sut.value_or<value_type>(arg_name.secondary(), fallback_value), fallback_value);
@@ -975,6 +975,7 @@ TEST_CASE_FIXTURE(
     // prepare argc & argv
     const std::size_t n_positional_values = 3ull;
     std::vector<std::string> positional_arg_values;
+    positional_arg_values.reserve(n_positional_values);
     for (std::size_t i = 0ull; i < n_positional_values; ++i)
         positional_arg_values.emplace_back(std::format("positional_value_{}", i + 1ull));
 
@@ -1155,7 +1156,9 @@ TEST_CASE_FIXTURE(
     sut.add_optional_argument("second-arg", "s");
     sut.add_optional_argument("third-arg", "t");
 
-    std::size_t first_arg_count, second_arg_count, third_arg_count;
+    std::size_t first_arg_count = 0ull;
+    std::size_t second_arg_count = 0ull;
+    std::size_t third_arg_count = 0ull;
     std::string compound_flag;
 
     // prepare argc & argv
@@ -1204,7 +1207,9 @@ TEST_CASE_FIXTURE(
     sut.add_optional_argument(group, "quiet", "q");
     sut.add_optional_argument(group, "debug", "d");
 
-    std::size_t verbose_count, quiet_count, debug_count;
+    std::size_t verbose_count = 0ull;
+    std::size_t quiet_count = 0ull;
+    std::size_t debug_count = 0ull;
     std::string compound_flag;
 
     SUBCASE("one usage of each group argument") {
@@ -1696,7 +1701,7 @@ TEST_CASE_FIXTURE(
     // required group: >= 1 argument must be used
     // mutually exclusive group: <= 1 argument can be used
     // together: exactly one argument can be used
-    std::size_t used_arg_idx;
+    std::size_t used_arg_idx = 0ull;
     SUBCASE("used arg = 0") {
         used_arg_idx = 0;
     }
@@ -1855,7 +1860,7 @@ TEST_CASE_FIXTURE(
     CHECK_EQ(group.count(opt_base_name), 1ull); // Used once (one flag provided)
     CHECK_EQ(group.value(opt_base_name), opt_val1);
     CHECK_EQ(group.value_or(opt_base_name, fallback_str), opt_val1);
-    CHECK_EQ(group.values(opt_base_name), (std::vector<std::string>{opt_val1, opt_val2}));
+    CHECK_EQ(group.values(opt_base_name), std::vector<std::string>{opt_val1, opt_val2});
 
     // Verify group getters for a boolean flag
     CHECK(group.has_value(flag_base_name));
@@ -1959,7 +1964,7 @@ TEST_CASE_FIXTURE(
     argon::argument_parser dynamic_parser(argon::dynamic_name);
     dynamic_parser.add_flag("help");
 
-    std::vector<std::string> argv_vec{"C:\\Program Files\\App\\my_app.exe", "--help"};
+    std::vector<std::string> argv_vec{R"(C:\Program Files\App\my_app.exe)", "--help"};
     const int argc = static_cast<int>(argv_vec.size());
     auto argv = to_char_2d_array(argv_vec);
 

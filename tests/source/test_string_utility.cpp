@@ -36,8 +36,10 @@ TEST_CASE("as_string should convert the given writable object to string") {
     CHECK_EQ(as_string(dw), dw_oss.str());
 }
 
-TEST_CASE("contains_whitespace should return true for strings containing at least one whitespace "
-          "characted") {
+TEST_CASE(
+    "contains_whitespace should return true for strings containing at least one whitespace "
+    "characted"
+) {
     CHECK_FALSE(contains_whitespaces("str-without-whitespaces"));
 
     constexpr std::array<char, 6> whitespace_chars = {' ', '\t', '\n', '\v', '\f', '\r'};

@@ -22,7 +22,7 @@ const argument_name arg_name{name_value};
 using sut_value_type = int;
 using sut_type = positional_argument<sut_value_type>;
 
-const std::string empty_str = "";
+const std::string empty_str;
 const std::string invalid_value_str = "invalid value";
 
 constexpr sut_value_type default_value = 0;
@@ -461,7 +461,7 @@ TEST_CASE_FIXTURE(argument_test_fixture, "set_value(any) should perform the spec
 
     SUBCASE("observe action") {
         const auto is_power_of_two = [](const sut_value_type n) {
-            if (not ((n > 0) and (n & (n - 1)) == 0)) {
+            if (n <= 0 or (n & (n - 1)) != 0) {
                 throw std::runtime_error(std::format("Value `{}` is not a power of 2", n));
             }
         };

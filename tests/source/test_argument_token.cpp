@@ -5,7 +5,6 @@
 
 using sut_type = argon::detail::argument_token;
 using enum sut_type::token_type;
-using argon::argument_base;
 using argon::argument_name;
 using argon::optional_argument;
 
@@ -19,12 +18,11 @@ const std::string token_value_2 = "tok-val-2";
 } // namespace
 
 TEST_CASE("argument tokens should not be equal if either their types or values do not match") {
-    CHECK_NE(sut_type{t_value, token_value_1}, sut_type{t_value, token_value_2});
-    CHECK_NE(sut_type{t_value, token_value_1}, sut_type{t_flag_primary, token_value_1});
+    CHECK_NE(sut_type{t_value, token_value_1, {}}, sut_type{t_value, token_value_2, {}});
+    CHECK_NE(sut_type{t_value, token_value_1, {}}, sut_type{t_flag_primary, token_value_1, {}});
 }
 
 TEST_CASE("argument tokens should be equal if their types and values match") {
-    const std::string test_value = "test-token";
     const std::pair<sut_type::token_type, std::string> test_cases[] = {
         {         t_value, token_value_1},
         {  t_flag_primary, token_value_1},
@@ -39,26 +37,28 @@ TEST_CASE("argument tokens should be equal if their types and values match") {
     for (const auto& [token_type, value] : test_cases) {
         CAPTURE(token_type);
         CAPTURE(value);
-        CHECK_EQ(sut_type{token_type, value}, sut_type{token_type, value});
+        CHECK_EQ(sut_type{token_type, value, {}}, sut_type{token_type, value, {}});
     }
 }
 
 TEST_CASE("is_flag_token should return true if the token's type is a flag") {
-    CHECK(sut_type{t_flag_primary, ""}.is_flag_token());
-    CHECK(sut_type{t_flag_secondary, ""}.is_flag_token());
-    CHECK(sut_type{t_flag_compound, ""}.is_flag_token());
-    CHECK(sut_type{t_flag_negative, ""}.is_flag_token());
+    CHECK(sut_type{t_flag_primary, "", {}}.is_flag_token());
+    CHECK(sut_type{t_flag_secondary, "", {}}.is_flag_token());
+    CHECK(sut_type{t_flag_compound, "", {}}.is_flag_token());
+    CHECK(sut_type{t_flag_negative, "", {}}.is_flag_token());
 
-    CHECK_FALSE(sut_type{t_value, ""}.is_flag_token());
+    CHECK_FALSE(sut_type{t_value, "", {}}.is_flag_token());
 }
 
-TEST_CASE("is_valid_flag_token should return true if the token is a flag token and it's args list "
-          "is not empty") {
-    CHECK_FALSE(sut_type{t_value, ""}.is_valid_flag_token());
+TEST_CASE(
+    "is_valid_flag_token should return true if the token is a flag token and it's args list "
+    "is not empty"
+) {
+    CHECK_FALSE(sut_type{t_value, "", {}}.is_valid_flag_token());
 
-    CHECK_FALSE(sut_type{t_flag_primary, ""}.is_valid_flag_token());
-    CHECK_FALSE(sut_type{t_flag_secondary, ""}.is_valid_flag_token());
-    CHECK_FALSE(sut_type{t_flag_negative, ""}.is_valid_flag_token());
+    CHECK_FALSE(sut_type{t_flag_primary, "", {}}.is_valid_flag_token());
+    CHECK_FALSE(sut_type{t_flag_secondary, "", {}}.is_valid_flag_token());
+    CHECK_FALSE(sut_type{t_flag_negative, "", {}}.is_valid_flag_token());
 
     auto arg_ptr = std::make_shared<optional_argument<>>(argument_name{"name"});
 

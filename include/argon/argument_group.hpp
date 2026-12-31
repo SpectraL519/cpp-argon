@@ -196,7 +196,7 @@ private:
     using arg_ptr_t = std::shared_ptr<argument_base>;
     using arg_ptr_vec_t = std::vector<arg_ptr_t>;
 
-    static std::unique_ptr<argument_group> create(argument_parser& parser, std::string_view name) {
+    static std::unique_ptr<argument_group> _create(argument_parser& parser, std::string_view name) {
         return std::unique_ptr<argument_group>(new argument_group(parser, name));
     }
 
@@ -207,21 +207,21 @@ private:
         this->_arguments.emplace_back(std::move(arg));
     }
 
-    [[nodiscard]] std::string _format_arg_name(std::string_view arg_base_name) const noexcept {
+    [[nodiscard]] std::string _format_arg_name(std::string_view arg_base_name) const {
         return std::format("{}{}{}", this->_prefix, arg_base_name, this->_suffix);
     }
 
     // --- element references ---
 
     argument_parser* _parser; // The owning parser.
-    arg_ptr_vec_t _arguments = {};
+    arg_ptr_vec_t _arguments;
 
     // --- attributes ---
 
     std::string _name;
-    std::string _prefix = "";
-    std::string _suffix = "";
-    std::string _description = "";
+    std::string _prefix;
+    std::string _suffix;
+    std::string _description;
 
     bool _hidden : 1 = false;
     bool _required : 1 = false;

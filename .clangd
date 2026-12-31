@@ -1,6 +1,6 @@
 CompileFlags:
   Add:
-    - -std=c++23
+    - -std=c++20
     - -xc++-header
     - -Iinclude
     - -Itests/include
@@ -11,13 +11,6 @@ CompileFlags:
 
 Diagnostics:
   UnusedIncludes: None
-  ClangTidy:
-    Add:
-      - bugprone-*
-      - modernize-*
-      - performance-*
-    Remove:
-      - modernize-use-trailing-return-type
 
 Index:
   Background: Build

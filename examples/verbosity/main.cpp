@@ -3,16 +3,16 @@
 void print_welcome_message(const std::size_t verbosity) {
     switch (verbosity) {
     case 0ull:
-        std::cout << "Hi!" << std::endl;
+        std::cout << "Hi!" << '\n';
         break;
 
     case 1ull:
-        std::cout << "Welcome to CPP-ARGON demo: verbosity!" << std::endl;
+        std::cout << "Welcome to CPP-ARGON demo: verbosity!" << '\n';
         break;
 
     default:
-        std::cout << "Welcome to the CPP-ARGON demo project: verbosity!" << std::endl
-                  << "This project demostrates how to use compound argument flags" << std::endl;
+        std::cout << "Welcome to the CPP-ARGON demo project: verbosity!" << '\n'
+                  << "This project demostrates how to use compound argument flags" << '\n';
         break;
     }
 }

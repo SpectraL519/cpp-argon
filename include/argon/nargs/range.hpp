@@ -108,10 +108,10 @@ public:
         return os;
     }
 
-    friend constexpr range at_least(const count_type);
-    friend constexpr range more_than(const count_type);
-    friend constexpr range less_than(const count_type);
-    friend constexpr range up_to(const count_type);
+    friend constexpr range at_least(count_type);
+    friend constexpr range more_than(count_type);
+    friend constexpr range less_than(count_type);
+    friend constexpr range up_to(count_type);
     friend constexpr range any();
 
 private:
@@ -124,7 +124,7 @@ private:
 /// @return Built `range` class instance.
 /// @ingroup argon-core
 [[nodiscard]] constexpr range at_least(const count_type n) {
-    return range(n, max_bound);
+    return {n, max_bound};
 }
 
 /// @brief `range` class builder function. Creates a range [n + 1, inf).
@@ -132,7 +132,7 @@ private:
 /// @return Built `range` class instance.
 /// @ingroup argon-core
 [[nodiscard]] constexpr range more_than(const count_type n) {
-    return range(n + 1ull, max_bound);
+    return {n + 1ull, max_bound};
 }
 
 /// @brief `range` class builder function. Creates a range [0, n - 1].
@@ -140,7 +140,7 @@ private:
 /// @return Built `range` class instance.
 /// @ingroup argon-core
 [[nodiscard]] constexpr range less_than(const count_type n) {
-    return range(min_bound, n - 1ull);
+    return {min_bound, n - 1ull};
 }
 
 /// @brief `range` class builder function. Creates a range [0, n].
@@ -148,14 +148,14 @@ private:
 /// @return Built `range` class instance.
 /// @ingroup argon-core
 [[nodiscard]] constexpr range up_to(const count_type n) {
-    return range(min_bound, n);
+    return {min_bound, n};
 }
 
 /// @brief `range` class builder function. Creates a range [0, inf].
 /// @return Built `range` class instance.
 /// @ingroup argon-core
 [[nodiscard]] constexpr range any() {
-    return range(min_bound, max_bound);
+    return {min_bound, max_bound};
 }
 
 } // namespace argon::nargs

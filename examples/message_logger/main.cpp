@@ -10,8 +10,9 @@ int main(int argc, char** argv) {
     // Output mode selector arguments - exactly one argument must be used
     auto& out_mode =
         parser.add_group("Output Mode")
-            .description("Defines the possible output (logging) modes - exactly one must be "
-                         "selected")
+            .description(
+                "Defines the possible output (logging) modes - exactly one must be selected"
+            )
             .required()
             .mutually_exclusive();
     parser.add_optional_argument(out_mode, "file", "f")
@@ -33,17 +34,17 @@ int main(int argc, char** argv) {
 
     if (parser.has_value("file")) {
         std::ofstream out(parser.value("file"));
-        out << msg << std::endl;
-        std::cout << "Message written to file: " << parser.value("file") << std::endl;
+        out << msg << '\n';
+        std::cout << "Message written to file: " << parser.value("file") << '\n';
     }
     else if (parser.value<bool>("console")) {
-        std::cout << msg << std::endl;
+        std::cout << msg << '\n';
     }
     else if (parser.value<bool>("silent")) {
         // do nothing
     }
     else {
-        std::cout << "No output mode selected!" << std::endl;
+        std::cout << "No output mode selected!" << '\n';
         return 1;
     }
 

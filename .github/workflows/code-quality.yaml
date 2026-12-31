@@ -1,0 +1,98 @@
+name: Code Quality
+on:
+  push:
+    branches:
+      - "*"
+    paths:
+      - .github/workflows/code-quality.yaml
+      - .clang-format
+      - .clang-tidy
+      - CMakeLists.txt
+      - pyproject.toml
+      - scripts/**
+      - docs/scripts/**
+      - include/**
+      - examples/**
+      - tests/.clang-tidy
+      - tests/CMakeLists.txt
+      - tests/include/**
+      - tests/source/**
+      - tests/app/**
+  pull_request:
+    branches:
+      - master
+      - cpp-argon-v*
+
+jobs:
+  format:
+    name: Check code formatting
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install clang-format-20
+        shell: bash
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc > /dev/null
+          echo "deb https://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm-20.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-format-20
+
+      - name: Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies (uv)
+        run: |
+          pip install uv
+          uv sync
+
+      - name: Check C++ formatting
+        shell: bash
+        run: |
+          uv run python scripts/format.py --check -exe clang-format-20
+
+      - name: Check Python formatting
+        shell: bash
+        run: |
+          uv run ruff format --check
+
+  lint:
+    name: Run clang-tidy
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install clang-20 and clang-tidy-20
+        shell: bash
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc > /dev/null
+          echo "deb https://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm-20.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang-20 clang-tidy-20
+
+      - name: Configure CMake (compile_commands.json)
+        env:
+          CC: clang-20
+          CXX: clang++-20
+        run: |
+          cmake -B build_lint \
+            -DBUILD_TESTS=ON \
+            -DBUILD_EXAMPLES=ON \
+            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+            -DCMAKE_C_COMPILER=$CC \
+            -DCMAKE_CXX_COMPILER=$CXX
+
+      - name: Run clang-tidy-20
+        shell: bash
+        run: |
+          run-clang-tidy-20 \
+            -p build_lint \
+            -warnings-as-errors='*' \
+            -j "$(nproc)" \
+            -quiet

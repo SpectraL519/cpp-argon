@@ -29,58 +29,64 @@ public:
     // --- attribute getters ---
 
     /// @return `true` if the argument is a positional argument instance, `false` otherwise.
-    virtual bool is_positional() const noexcept = 0;
+    [[nodiscard]] virtual bool is_positional() const noexcept = 0;
 
     /// @return `true` if the argument is an optional argument instance, `false` otherwise.
-    virtual bool is_optional() const noexcept = 0;
+    [[nodiscard]] virtual bool is_optional() const noexcept = 0;
 
     /// @return Returns the argument's name.
-    virtual const argument_name& name() const noexcept = 0;
+    [[nodiscard]] virtual const argument_name& name() const noexcept = 0;
 
     /// @return Returns the argument's help message.
-    virtual const std::string& help() const noexcept = 0;
+    [[nodiscard]] virtual const std::string& help() const noexcept = 0;
 
     /// @return `true` if the argument is hidden from help output, `false` otherwise.
-    virtual bool is_hidden() const noexcept = 0;
+    [[nodiscard]] virtual bool is_hidden() const noexcept = 0;
 
     /// @return `true` if the argument is required, `false` otherwise.
-    virtual bool is_required() const noexcept = 0;
+    [[nodiscard]] virtual bool is_required() const noexcept = 0;
 
     /// @return `true` if argument checks suppressing is enabled for the argument, `false` otherwise.
-    virtual bool suppresses_arg_checks() const noexcept = 0;
+    [[nodiscard]] virtual bool suppresses_arg_checks() const noexcept = 0;
 
     /// @return `true` if argument group checks suppressing is enabled for the argument, `false` otherwise.
-    virtual bool suppresses_group_checks() const noexcept = 0;
+    [[nodiscard]] virtual bool suppresses_group_checks() const noexcept = 0;
 
     /// @return `true` if the argument is greedy, `false` otherwise.
-    virtual bool is_greedy() const noexcept = 0;
+    [[nodiscard]] virtual bool is_greedy() const noexcept = 0;
 
     // --- state getters ---
 
     /// @return `true` if the argument has been used, `false` otherwise.
-    virtual bool is_used() const noexcept = 0;
+    [[nodiscard]] virtual bool is_used() const noexcept = 0;
 
     /// @return The number of times an argument has been used.
-    virtual std::size_t count() const noexcept = 0;
+    [[nodiscard]] virtual std::size_t count() const noexcept = 0;
 
     /// @return `true` if the argument has a value, `false` otherwise.
-    virtual bool has_value() const noexcept = 0;
+    [[nodiscard]] virtual bool has_value() const noexcept = 0;
 
     /// @return `true` if the argument has parsed values., `false` otherwise.
-    virtual bool has_parsed_values() const noexcept = 0;
+    [[nodiscard]] virtual bool has_parsed_values() const noexcept = 0;
 
     /// @return `true` if the argument has predefined values, `false` otherwise.
-    virtual bool has_predefined_values() const noexcept = 0;
+    [[nodiscard]] virtual bool has_predefined_values() const noexcept = 0;
 
     friend class ::argon::argument_parser;
 
 protected:
+    argument_base() = default;
+    argument_base(const argument_base&) = default;
+    argument_base& operator=(const argument_base&) = default;
+    argument_base(argument_base&&) = default;
+    argument_base& operator=(argument_base&&) = default;
+
     /// @brief Reset the argument's state, clearing parsed values and resetting counters.
     virtual void reset() noexcept = 0;
 
     /// @param verbose The verbosity mode value. If `true` all non-default parameters will be included in the output.
     /// @return A help message builder object for the argument.
-    virtual detail::help_builder help_builder(const bool verbose) const noexcept = 0;
+    [[nodiscard]] virtual detail::help_builder help_builder(bool verbose) const noexcept = 0;
 
     /// @brief Mark the argument as used.
     /// @return `true` if the argument accepts further values, `false` otherwise.
@@ -96,7 +102,7 @@ protected:
     virtual bool set_value(const std::string& value) = 0;
 
     /// @return The ordering relationship of argument range.
-    virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
+    [[nodiscard]] virtual std::weak_ordering nvalues_ordering() const noexcept = 0;
 };
 
 /// @brief Strongly-typed intermediate argument interface
@@ -105,10 +111,10 @@ template <traits::c_argument_value_type T>
 class typed_argument_base : public argument_base {
 public:
     /// @return Reference to the stored value of the argument.
-    virtual traits::argument_result_type<T> value() const = 0;
+    [[nodiscard]] virtual traits::argument_result_type<T> value() const = 0;
 
     /// @return Reference to the vector of parsed values of the argument.
-    virtual const std::vector<T>& values() const = 0;
+    [[nodiscard]] virtual const std::vector<T>& values() const = 0;
 };
 
 } // namespace argon

@@ -45,8 +45,10 @@ TEST_CASE("argument_name members should be initialzed properly") {
     CHECK_EQ(arg_name_full_1.secondary(), secondary_1);
 }
 
-TEST_CASE("operator==(argument_name) should return true only if both primary and secondary names "
-          "have the same values (or no values)") {
+TEST_CASE(
+    "operator==(argument_name) should return true only if both primary and secondary names "
+    "have the same values (or no values)"
+) {
     // exact match
     CHECK_EQ(arg_name_primary_1, arg_name_primary_1);
     CHECK_EQ(arg_name_secondary_1, arg_name_secondary_1);
@@ -90,7 +92,8 @@ TEST_CASE("has_negative() and negative_prefix() should correctly reflect the nam
     CHECK_EQ(arg.negative_prefix(), "no-");
 }
 
-TEST_CASE("match(string_view, any) should return true if the given string matches at least one name"
+TEST_CASE(
+    "match(string_view, any) should return true if the given string matches at least one name"
 ) {
     // argument_name with primary name only
     CHECK(arg_name_primary_1.match(primary_1));
@@ -122,8 +125,10 @@ TEST_CASE("match(string_view, any) should return false if the given string dosn'
     CHECK_FALSE(arg_name_full_1.match(secondary_2));
 }
 
-TEST_CASE("match(string_view, primary) should return true only if the given string matches the "
-          "primary name") {
+TEST_CASE(
+    "match(string_view, primary) should return true only if the given string matches the "
+    "primary name"
+) {
     // argument_name with primary name only
     CHECK(arg_name_primary_1.match(primary_1, argument_name::m_primary));
     CHECK_FALSE(arg_name_primary_1.match(secondary_1, argument_name::m_primary));
@@ -137,8 +142,10 @@ TEST_CASE("match(string_view, primary) should return true only if the given stri
     CHECK_FALSE(arg_name_full_1.match(secondary_1, argument_name::m_primary));
 }
 
-TEST_CASE("match(string_view, secondary) should return true only if the given string matches the "
-          "secondary name") {
+TEST_CASE(
+    "match(string_view, secondary) should return true only if the given string matches the "
+    "secondary name"
+) {
     // argument_name with primary name only
     CHECK_FALSE(arg_name_primary_1.match(primary_1, argument_name::m_secondary));
     CHECK_FALSE(arg_name_primary_1.match(secondary_1, argument_name::m_secondary));
@@ -152,8 +159,10 @@ TEST_CASE("match(string_view, secondary) should return true only if the given st
     CHECK(arg_name_full_1.match(secondary_1, argument_name::m_secondary));
 }
 
-TEST_CASE("match(string_view, negative) should return true only if the string matches the negative "
-          "name") {
+TEST_CASE(
+    "match(string_view, negative) should return true only if the string matches the negative "
+    "name"
+) {
     argument_name arg{"prim", "s"};
     arg.negative_prefix("no-");
 
@@ -162,8 +171,10 @@ TEST_CASE("match(string_view, negative) should return true only if the string ma
     CHECK_FALSE(arg.match("no-s", argument_name::m_negative));
 }
 
-TEST_CASE("match(argument_name) should return true if either the primary or the secondary name of "
-          "the passed argument_name matches at least one name") {
+TEST_CASE(
+    "match(argument_name) should return true if either the primary or the secondary name of "
+    "the passed argument_name matches at least one name"
+) {
     // argument_name with primary name only
     CHECK(arg_name_primary_1.match(arg_name_primary_1));
     CHECK(arg_name_primary_1.match(argument_name{primary_2, primary_1}));
@@ -179,8 +190,10 @@ TEST_CASE("match(argument_name) should return true if either the primary or the 
     CHECK(arg_name_full_1.match(argument_name{primary_2, secondary_1}));
 }
 
-TEST_CASE("match(argument_name) should return false if neither the primary nor the secondary name "
-          "of the passed argument_name matches at least one name") {
+TEST_CASE(
+    "match(argument_name) should return false if neither the primary nor the secondary name "
+    "of the passed argument_name matches at least one name"
+) {
     CHECK_FALSE(arg_name_primary_1.match(arg_name_full_2));
     CHECK_FALSE(arg_name_secondary_1.match(arg_name_full_2));
     CHECK_FALSE(arg_name_full_1.match(arg_name_full_2));

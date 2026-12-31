@@ -20,7 +20,7 @@
 #include <ranges>
 #include <span>
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
 
 namespace argon_testing {
 struct argument_parser_test_fixture;
@@ -123,7 +123,7 @@ enum class unknown_policy : std::uint8_t {
 
 namespace detail {
 
-void add_default_argument(const default_argument, argument_parser&) noexcept;
+void add_default_argument(default_argument, argument_parser&) noexcept;
 
 } // namespace detail
 
@@ -206,8 +206,10 @@ public:
     argument_parser& version(std::string_view version) {
         for (const char c : version)
             if (std::iscntrl(static_cast<unsigned char>(c)))
-                throw invalid_configuration("The program version cannot contain control characters "
-                                            "(line breaks, tabs, etc.)!");
+                throw invalid_configuration(
+                    "The program version cannot contain control characters "
+                    "(line breaks, tabs, etc.)!"
+                );
 
         this->_version = version;
         return *this;
@@ -267,18 +269,20 @@ public:
     /// @note The default flag character is `'-'`.
     argument_parser& flag_char(const char chr) {
         if (not this->_positional_args.empty() or not this->_optional_args.empty())
-            throw invalid_configuration("The flag character must be set before adding any "
-                                        "arguments!");
+            throw invalid_configuration(
+                "The flag character must be set before adding any arguments!"
+            );
 
         if (not std::isprint(static_cast<unsigned char>(chr)))
             throw invalid_configuration("The flag character must be a printable ASCII character!");
 
-        if (chr == this->_assign_char)
-            throw invalid_configuration("The flag character cannot be the same as the assignment "
-                                        "character!");
+        if (chr == _assign_char)
+            throw invalid_configuration(
+                "The flag character cannot be the same as the assignment character!"
+            );
 
         this->_flag_char = chr;
-        this->_primary_flag_prefix = std::string(this->_primary_flag_prefix_length, chr);
+        this->_primary_flag_prefix = std::string(_primary_flag_prefix_length, chr);
         return *this;
     }
 
@@ -566,7 +570,7 @@ public:
     /// @param name Name of the group.
     /// @return Reference to the added argument group.
     argument_group& add_group(const std::string_view name) noexcept {
-        return *this->_argument_groups.emplace_back(argument_group::create(*this, name));
+        return *this->_argument_groups.emplace_back(argument_group::_create(*this, name));
     }
 
     /// @brief Retrieves an argument group by its name.
@@ -578,7 +582,8 @@ public:
             return grp->_name == name;
         });
         if (it == this->_argument_groups.end())
-            throw lookup_failure(std::format("Argument group with given name [{}] not found.", name)
+            throw lookup_failure(
+                std::format("Argument group with given name [{}] not found.", name)
             );
         return **it;
     }
@@ -592,7 +597,8 @@ public:
             return grp->_name == name;
         });
         if (it == this->_argument_groups.end())
-            throw lookup_failure(std::format("Argument group with given name [{}] not found.", name)
+            throw lookup_failure(
+                std::format("Argument group with given name [{}] not found.", name)
             );
         return **it;
     }
@@ -605,11 +611,13 @@ public:
             this->_subparsers, name, [](const auto& subparser) { return subparser->_name; }
         );
         if (subparser_it != this->_subparsers.end())
-            throw std::logic_error(std::format(
-                "A subparser with the given name ({}) already exists in parser '{}'",
-                (*subparser_it)->_name,
-                this->_full_name
-            ));
+            throw std::logic_error(
+                std::format(
+                    "A subparser with the given name ({}) already exists in parser '{}'",
+                    (*subparser_it)->_name,
+                    this->_full_name
+                )
+            );
 
         return *this->_subparsers.emplace_back(
             std::unique_ptr<argument_parser>(new argument_parser(name, this->_full_name, false))
@@ -951,9 +959,9 @@ public:
     void print_version(std::ostream& os = std::cout) const noexcept {
         os << this->_full_name;
         if (this->_version.empty())
-            os << " (version unspecified)" << std::endl;
+            os << " (version unspecified)" << '\n';
         else
-            os << ' ' << this->_version << std::endl;
+            os << ' ' << this->_version << '\n';
     }
 
     /// @brief Prints the argument parser's details to an output stream.
@@ -974,7 +982,7 @@ public:
         return _assign_char;
     }
 
-#ifdef AP_TESTING
+#ifdef ARGON_TESTING
     friend struct ::argon_testing::argument_parser_test_fixture;
 #endif
 
@@ -1015,12 +1023,12 @@ private:
         arg_ptr_t curr_arg;
         arg_ptr_vec_iter_t curr_pos_arg_it;
         const bool parse_known_only;
-        std::vector<std::string> unknown_args = {};
+        std::vector<std::string> unknown_args;
     };
 
     struct parse_result {
         argument_parser* active_parser = nullptr;
-        std::vector<std::string> unknown_args = {};
+        std::vector<std::string> unknown_args;
     };
 
     argument_parser(
@@ -1040,7 +1048,8 @@ private:
                 throw invalid_configuration("The program name cannot be empty!");
 
             if (util::contains_whitespaces(name))
-                throw invalid_configuration("The program name cannot contain whitespace characters!"
+                throw invalid_configuration(
+                    "The program name cannot contain whitespace characters!"
                 );
         }
     }
@@ -1121,9 +1130,11 @@ private:
 
     void _validate_group(const argument_group& group) {
         if (group._parser != this)
-            throw std::logic_error(std::format(
-                "An argument group '{}' does not belong to the given parser.", group._name
-            ));
+            throw std::logic_error(
+                std::format(
+                    "An argument group '{}' does not belong to the given parser.", group._name
+                )
+            );
     }
 
     static void _invoke_handler(argument_parser& resolved) {
@@ -1134,18 +1145,24 @@ private:
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
     parse_result _parse(const ArgvRange& argv_rng, const bool parse_known_only) {
         if (this->_name_res == name_resolution::unresolved)
-            throw std::logic_error("Dynamic program name must be resolved before calling parsing "
-                                   "the program's arguments");
+            throw std::logic_error(
+                "Dynamic program name must be resolved before calling parsing "
+                "the program's arguments"
+            );
 
         parsing_state state(*this, parse_known_only);
         this->_parse_args_impl(std::ranges::begin(argv_rng), std::ranges::end(argv_rng), state);
 
         if (not parse_known_only and not state.unknown_args.empty())
-            throw parsing_failure(std::format(
-                "Failed to deduce the argument for values [{}]", util::join(state.unknown_args)
-            ));
+            throw parsing_failure(
+                std::format(
+                    "Failed to deduce the argument for values [{}]", util::join(state.unknown_args)
+                )
+            );
 
-        return {state.active_parser, std::move(state.unknown_args)};
+        return {
+            .active_parser = state.active_parser, .unknown_args = std::move(state.unknown_args)
+        };
     }
 
     template <traits::c_forward_range_of<std::string, traits::type_validator::convertible> ArgvRange>
@@ -1154,8 +1171,7 @@ private:
             return this->_parse(argv_rng, parse_known_only);
         }
         catch (const argon::argument_parser_exception& err) {
-            std::cerr << "[argon::error] " << err.what() << std::endl
-                      << this->resolved_parser() << std::endl;
+            std::cerr << "[argon::error] " << err.what() << '\n' << this->resolved_parser() << '\n';
             std::exit(EXIT_FAILURE);
         }
     }
@@ -1199,12 +1215,14 @@ private:
             }
 
             if (non_required_arg and arg->is_required())
-                throw invalid_configuration(std::format(
-                    "Required positional argument [{}] cannot be defined after a non-required "
-                    "positional argument [{}].",
-                    arg->name().str(),
-                    non_required_arg->name().str()
-                ));
+                throw invalid_configuration(
+                    std::format(
+                        "Required positional argument [{}] cannot be defined after a non-required "
+                        "positional argument [{}].",
+                        arg->name().str(),
+                        non_required_arg->name().str()
+                    )
+                );
         }
     }
 
@@ -1228,7 +1246,7 @@ private:
 
         // Split the token if it starts with a flag and contains the assignment character
         if (arg_value.starts_with(this->_flag_char)) {
-            if (const auto assign_pos = arg_value.find(this->_assign_char);
+            if (const auto assign_pos = arg_value.find(_assign_char);
                 assign_pos != std::string_view::npos) {
                 flag_str = arg_value.substr(0, assign_pos);
                 inline_value = arg_value.substr(assign_pos + 1);
@@ -1236,16 +1254,19 @@ private:
         }
 
         detail::argument_token tok{
-            .type = this->_deduce_token_type(flag_str), .value = std::string(flag_str)
+            .type = this->_deduce_token_type(flag_str), .value = std::string(flag_str), .args = {}
         };
 
         if (not tok.is_flag_token() or this->_validate_flag_token(tok)) {
             toks.emplace_back(std::move(tok));
             if (inline_value.has_value()) { // push the additional value token
-                toks.emplace_back(detail::argument_token{
-                    .type = detail::argument_token::t_value,
-                    .value = std::string(inline_value.value())
-                });
+                toks.emplace_back(
+                    detail::argument_token{
+                        .type = detail::argument_token::t_value,
+                        .value = std::string(inline_value.value()),
+                        .args = {}
+                    }
+                );
             }
             return;
         }
@@ -1263,7 +1284,7 @@ private:
             throw parsing_failure::unknown_argument(arg_value);
         case unknown_policy::warn:
             std::cerr << "[argon::warning] Unknown argument '" << arg_value << "' will be ignored."
-                      << std::endl;
+                      << '\n';
             [[fallthrough]];
         case unknown_policy::ignore:
             return;
@@ -1321,10 +1342,8 @@ private:
                 continue;
 
             // The token must correctly start and end with the group's affixes
-            if (not (
-                    actual_tok_value.starts_with(group->_prefix)
-                    and actual_tok_value.ends_with(group->_suffix)
-                ))
+            if (not(actual_tok_value.starts_with(group->_prefix)
+                    and actual_tok_value.ends_with(group->_suffix)))
                 continue;
 
             // Extract the middle characters which represent the actual compound flag
@@ -1409,13 +1428,14 @@ private:
         );
     }
 
-    [[nodiscard]] std::string_view _strip_flag_prefix(const detail::argument_token& tok
+    [[nodiscard]] std::string_view _strip_flag_prefix(
+        const detail::argument_token& tok
     ) const noexcept {
         switch (tok.type) {
         case detail::argument_token::t_flag_primary:
-            return std::string_view(tok.value).substr(this->_primary_flag_prefix_length);
+            return std::string_view(tok.value).substr(_primary_flag_prefix_length);
         case detail::argument_token::t_flag_secondary:
-            return std::string_view(tok.value).substr(this->_secondary_flag_prefix_length);
+            return std::string_view(tok.value).substr(_secondary_flag_prefix_length);
         default:
             return tok.value;
         }
@@ -1526,10 +1546,13 @@ private:
 
             if (group._mutually_exclusive) {
                 if (n_used_args > 1ull)
-                    throw parsing_failure(std::format(
-                        "At most one argument from the mutually exclusive group '{}' can be used",
-                        group._name
-                    ));
+                    throw parsing_failure(
+                        std::format(
+                            "At most one argument from the mutually exclusive group '{}' can be "
+                            "used",
+                            group._name
+                        )
+                    );
 
                 const auto used_arg_it = std::ranges::find_if(
                     group._arguments, [](const auto& arg) { return arg->is_used(); }
@@ -1543,9 +1566,12 @@ private:
             }
 
             if (group._required and n_used_args == 0ull)
-                throw parsing_failure(std::format(
-                    "At least one argument from the required group '{}' must be used", group._name
-                ));
+                throw parsing_failure(
+                    std::format(
+                        "At least one argument from the required group '{}' must be used",
+                        group._name
+                    )
+                );
         }
 
         // all arguments in the group have to be validated
@@ -1605,8 +1631,9 @@ private:
     }
 
     // NOTE: A group is only printed if it's not hidden and has at least one visible argument
-    void _print_group(std::ostream& os, const argument_group& group, const bool verbose)
-        const noexcept {
+    void _print_group(
+        std::ostream& os, const argument_group& group, const bool verbose
+    ) const noexcept {
         if (group._hidden)
             return;
 
@@ -1670,10 +1697,10 @@ private:
 
     // --- attributes ---
 
-    std::string _name = "";
-    std::string _full_name = ""; // Format: "<parent-parser-names>... <program-name>".
-    std::string _description = "";
-    std::string _version = "";
+    std::string _name;
+    std::string _full_name; // Format: "<parent-parser-names>... <program-name>".
+    std::string _description;
+    std::string _version;
 
     unknown_policy _unknown_policy = unknown_policy::fail;
 
@@ -1681,17 +1708,17 @@ private:
     std::string _primary_flag_prefix = "--";
 
     format_config _format_cfg{};
-    handler_type _handler{};
+    handler_type _handler;
 
     // --- parsing cfg & state ---
 
     name_resolution _name_res = name_resolution::unresolved;
-    arg_ptr_vec_t _positional_args = {};
-    arg_ptr_vec_t _optional_args = {};
-    arg_group_ptr_vec_t _argument_groups = {};
+    arg_ptr_vec_t _positional_args;
+    arg_ptr_vec_t _optional_args;
+    arg_group_ptr_vec_t _argument_groups;
     argument_group& _gr_positional_args;
     argument_group& _gr_optional_args;
-    arg_parser_ptr_vec_t _subparsers = {};
+    arg_parser_ptr_vec_t _subparsers;
     argument_parser* _last_resolved = nullptr;
 
     // --- cfg flags ---

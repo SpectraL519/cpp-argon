@@ -51,7 +51,7 @@ struct argument_token {
 
     token_type type;
     std::string value;
-    arg_ptr_vec_t args = {};
+    arg_ptr_vec_t args;
 };
 
 } // namespace argon::detail

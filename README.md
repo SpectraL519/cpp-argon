@@ -16,7 +16,7 @@
 
 <div align="center">
 
-[![Code Formatting](https://github.com/SpectraL519/cpp-argon/actions/workflows/format.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/format)
+[![Code Quality](https://github.com/SpectraL519/cpp-argon/actions/workflows/code-quality.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/code-quality.yaml)
 [![Examples](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/examples)
 [![Documentation](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation.yaml/badge.svg)](https://github.com/SpectraL519/cpp-argon/actions/workflows/documentation)
 [![Changelog](https://img.shields.io/badge/changelog-blue.svg?logo=github)](https://github.com/SpectraL519/cpp-argon/releases)
@@ -150,20 +150,20 @@ See [examples/README.md](examples/README.md) for the list of example projects an
 
 <br/>
 
-### Formatting
+### Formatting & Linting
 
-#### C++
+#### C++ Formatting
 
 > [!NOTE]
 >
-> The project uses `clang-format-18` which is natively available on the `Ubuntu-24.04 LTS` system.
+> The project uses `clang-format-20` and `clang-tidy-20` from the `llvm-20` toolchain.
 >
-> If the `llvm-18` toolchain isn't available on your system, the installation instructions can be found on the [llvm apt](https://apt.llvm.org/) page. After installing the toolchain run `sudo apt install clang-format-18`.
+> If the `llvm-20` toolchain isn't available on your system, installation instructions can be found on the [llvm apt](https://apt.llvm.org/) page. After adding the repository, run `sudo apt install clang-20 clang-format-20 clang-tidy-20`.
 
-You can format the C++ code manually using `clang-format-18` or you can use the prepared python script:
+You can format the C++ code manually using `clang-format-20` or use the prepared Python script:
 
 ```shell
-uv run python scripts/format.py
+uv run python scripts/format.py -exe clang-format-20
 ```
 
 To inspect all the script's options and usage, run:
@@ -172,7 +172,38 @@ To inspect all the script's options and usage, run:
 uv run python scripts/format.py --help
 ```
 
-#### Python
+#### C++ Linting
+
+Static analysis is configured via [.clang-tidy](.clang-tidy) and run with `clang-tidy-20` / `run-clang-tidy-20`:
+
+1. **Generate `compile_commands.json`**:
+
+   ```shell
+   cmake -B build \
+     -DBUILD_TESTS=ON \
+     -DBUILD_EXAMPLES=ON \
+     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+   ```
+
+2. **Run `run-clang-tidy-20` across the whole codebase** (matches CI):
+
+   ```shell
+   run-clang-tidy-20 -p build -warnings-as-errors='*' -j "$(nproc)" -quiet
+   ```
+
+3. **Check specific files** (pass a path or regex matching `.cpp` files in `compile_commands.json`; for header-only edits, pass a test or example `.cpp` that includes the header):
+
+   ```shell
+   run-clang-tidy-20 -p build -warnings-as-errors='*' -quiet tests/source/test_argument_name.cpp
+   ```
+
+4. **Auto-fix safe diagnostics** (without `-warnings-as-errors`):
+
+   ```shell
+   run-clang-tidy-20 -p build -fix -format -j "$(nproc)" -quiet
+   ```
+
+#### Python Formatting
 
 Python scripts are formatted using [Ruff](https://docs.astral.sh/ruff/). You can format or check Python files with:
 
